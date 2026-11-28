@@ -545,9 +545,8 @@
     transform:rotate(1.2deg);
   }
   .form-note__quote { padding-top:24px; }
-  .form-note__quote::before, .form-note__quote::after { font-size:74px; }
+  .form-note__quote::before { font-size:74px; }
   .form-note__quote::before { top:-19px; }
-  .form-note__quote::after { bottom:-58px; right:35px; }
   .form-note__saying { font-size:var(--text-body); padding-right:17px; }
   .form-note__mascot { width:min(108%,250px); right:-13px; bottom:3px; }
   .form-board__intro { font-size:var(--text-ui); }

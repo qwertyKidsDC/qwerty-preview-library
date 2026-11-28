@@ -39,7 +39,7 @@
   root.classList.add('brand-cursor');
 })();
 
-/* Holler mascots: one announcement, one link, one expiry.
+/* Holler mascots: one announcement, two age-group links, one expiry.
    The same element moves between the inline slot and its own desktop rail.
    Nothing floats over the site, and there is no scroll animation. */
 "use strict";

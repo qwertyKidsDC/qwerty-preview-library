@@ -120,8 +120,8 @@
       (isCamp ?
         campDays() :
         select('class-time','Preferred class',[
-          ['monday','Monday 4:45–6:00 pm'],['tuesday','Tuesday 5:15–6:30 pm'],
-          ['sat-9','Saturday 9:00–10:15 am'],['sat-1030','Saturday 10:30–11:45 am'],
+          ['monday','Monday 4:45–6:00 pm — Waiting list for new students'],['tuesday','Tuesday 5:15–6:30 pm'],
+          ['sat-9','Saturday 9:00–10:15 am'],['sat-1030','Saturday 10:30–11:45 am — Waiting list for new students'],
           ['sat-1215','Saturday 12:15–1:30 pm']
         ],true)) +
       '</section>';
@@ -145,7 +145,7 @@
       field('medical-details','Medical information','textarea',true,'Include relevant medication, allergies or action plans.') + '</div>' +
       '<fieldset class="form-fieldset"><legend>Permissions</legend>' +
       checkbox('medical-consent','I authorise Qwerty to seek emergency medical assistance if needed and understand that I will be contacted as soon as practicable.',true) + '</fieldset>' +
-      radioChoices('photos','May we use photos or video from the programme for Qwerty communications?',[
+      radioChoices('photos','May we use photos or video from the program for Qwerty communications?',[
         ['yes','Yes'],['no','No']
       ],true) +
       checkbox('terms-consent','I agree to the <a href="info/booking-terms.html">Booking Terms</a> and acknowledge the <a href="info/privacy.html">Privacy Policy</a>.',true) +
@@ -164,7 +164,7 @@
       '<button type="button" class="form-quiet-button" id="form-remove-child" hidden>Remove last child</button></div></section>' +
       (isCamp ? '<section><h3>Camp hours</h3>' +
         '<p class="form-hint" id="kids-camp-hours">Kids: 9:30 am–3:30 pm, arrive from 9 am.</p>' +
-        '<p class="form-hint" id="teens-camp-hours">Teens: 11 am–5 pm, arrive from 10 am.</p>' +
+        '<p class="form-hint" id="teens-camp-hours">Teens: 11 am–5 pm, arrive from 10 am. Collection 5–5:30 pm for teens not making their own way home. Independent departure requires prior parent or carer authorisation.</p>' +
         '<fieldset class="form-fieldset" id="kids-extended-hours" hidden><legend>Extended hours (kids only)</legend>' +
         checkbox('extended-hours','I would like extended hours for a child aged 7–12 (8 am–5:30 pm).',false) + '</fieldset></section>' : '') +
       grownups() +
@@ -176,7 +176,7 @@
         'Friday 4:00–5:15 pm — Proposed new class',
         ...(isTeenClassInterest ? [] : ['Monday 4:45–6:00 pm — Waiting list (full)']),
         'Saturday 10:30–11:45 am — Waiting list (full)',
-        'Another day or time — Explore future demand'
+        'Another day or time'
       ],true) +
       '<div data-when="class-preferences-' + (isTeenClassInterest ? 3 : 4) + '" data-match="yes" hidden>' +
       field('different-time','What day or time could work?','textarea',true) + '</div>' +
