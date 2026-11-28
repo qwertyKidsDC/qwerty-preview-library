@@ -13,9 +13,9 @@
     <link rel="icon" type="image/png" href="assets/design/favicon-d1.png">
     <meta
       name="description"
-      content="Project Code Cloud by Zach and Chloe at Qwerty Labs. A Raspberry Pi, lights and buttons make invisible code visible."
+      content="Explore student projects at Qwerty Labs: playable games, AI-assisted coding, micro:bit radio and Project Code Cloud."
     >
-    <title>Project Code Cloud — Qwerty Labs</title>
+    <title>Student Projects — Qwerty Labs</title>
     <!-- Shared typefaces and stylesheets. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,21 @@
     >
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
+    <style>
+      /* Gallery extends the existing subpage and cardboard frame styles. */
+      .student-projects.subpage-section__copy { width: 100%; }
+      .student-projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 26px; align-items: start; margin: 26px 0 40px; }
+      .student-project { min-width: 0; }
+      .student-project--wide { grid-column: 1 / -1; }
+      .student-project h3 { color: var(--brand-accent); font-size: var(--text-subheading); line-height: 1.2; margin: 0 0 8px; }
+      .student-project h4 { margin: 0 0 14px; }
+      .student-project p { font-size: var(--text-body); line-height: 1.5; margin: 0 0 14px; }
+      .student-project .student-project__credit { font-size: var(--text-ui); font-weight: 700; }
+      .student-project .project-video__frame { box-sizing: border-box; margin: 18px 0; transform: none; }
+      .student-project pre { overflow-x: auto; max-width: 100%; padding: 12px; background: var(--color-ink); color: var(--color-ivory); font-size: var(--text-ui); }
+      .student-project summary { cursor: pointer; margin-bottom: 14px; font-weight: 700; }
+      @media (max-width: 760px) { .student-projects__grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
+    </style>
     <script src="assets/js/script.js" defer></script>
   </head>
   <body>
@@ -102,7 +117,7 @@
               <div class="hero-copy">
                 <div class="hero-paper">
                   <img class="paper-bg" src="assets/design/hero-paper.svg" alt="" fetchpriority="high">
-                  <h1><span class="hero-title">projects</span><span class="hero-tagline">a thing we made</span></h1>
+                  <h1><span class="hero-title">projects</span><span class="hero-tagline">things we made</span></h1>
                 </div>
               </div>
               <img class="hero-mascots" src="assets/mascots/hero/led-electronics.webp" alt="Q Key, D1 and Six Pin building an LED electronics project on a cardboard workbench" width="1240" height="955" fetchpriority="high">
@@ -115,6 +130,7 @@
                   <h2 id="cloud-intro-title">CODE CLOUD</h2>
                   <p>Where does your code go after you click Download?</p>
                   <p>Zach and Chloe built a cloud full of lights, buttons and sounds to make the journey visible.</p>
+                  <p><a href="#cloud-story">Read the Cloud story</a> · <a href="#student-projects">Explore more projects</a></p>
                 </div>
               </div>
               <figure class="photo-collage">
@@ -126,6 +142,106 @@
                 </button>
                 <img class="featured-photo-frame" src="assets/design/cardboard-photo-frame.webp" alt="">
               </figure>
+            </section>
+
+            <!-- Student exhibition: playable originals, not screenshots. -->
+            <section class="subpage-board" id="student-projects" aria-labelledby="student-projects-title">
+              <section class="subpage-section subpage-section--natural-height">
+                <img class="subpage-section__tape" src="assets/design/footer-blue-tape.svg" alt="">
+                <h2 class="subpage-section__heading" id="student-projects-title">MADE IN THE LAB</h2>
+                <div class="subpage-section__copy student-projects">
+                  <p>Some things we've made. Some you can play, some you can try on real hardware.</p>
+                  <div class="student-projects__grid">
+                  <article class="student-project">
+                    <h3>Fish Stealer</h3>
+                    <p class="student-project__credit">By Darcy · Flowlab · Game design</p>
+                    <p>A game made in Flowlab. Have a go!</p>
+                    <figure class="project-video__frame photo-frame--cardboard-offset">
+                      <iframe src="https://flowlab.io/game/embed/2864926?responsive=true" title="Fish Stealer by Darcy" loading="lazy" style="aspect-ratio:800 / 672" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                    </figure>
+                    <p><a href="https://flowlab.io/game/play/2864926">Open game separately</a></p>
+                  </article>
+                  <article class="student-project">
+                    <h3>Strawberry Pickr</h3>
+                    <p class="student-project__credit">By Carlene · GameGo · MakeCode Arcade · Blocks</p>
+                    <p>Collect as much food as you can before time runs out. Press A to start.</p>
+                    <figure class="project-video__frame photo-frame--cardboard-offset">
+                      <iframe src="https://arcade.makecode.com/S11459-48552-01981-73031" title="Strawberry Pickr by Carlene" loading="lazy" style="aspect-ratio:560 / 680" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                    </figure>
+                    <p><a href="https://arcade.makecode.com/S11459-48552-01981-73031">Open game separately</a></p>
+                  </article>
+                  <article class="student-project">
+                    <h3>Eat Ice Cream. Save the World</h3>
+                    <p class="student-project__credit">By Rowan · Scratch · Blocks</p>
+                    <p>An excellent excuse to eat ice cream. Play Rowan's Scratch game.</p>
+                    <figure class="project-video__frame photo-frame--cardboard-offset">
+                      <iframe src="https://scratch.mit.edu/projects/1386872237/embed" title="Eat Ice Cream. Save the World by Rowan" loading="lazy" style="aspect-ratio:485 / 402" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                    </figure>
+                    <p><a href="https://scratch.mit.edu/projects/1386872237/">Open game separately</a></p>
+                  </article>
+                  <article class="student-project">
+                    <h3>Parkour Ninja</h3>
+                    <p class="student-project__credit">By Atlas · Vibe coding with AI · HTML, CSS &amp; JavaScript</p>
+                    <p>Jump across three worlds, battle monsters and make it to the flag. You'll need a keyboard.</p>
+                    <figure class="project-video__frame photo-frame--cardboard-offset">
+                      <iframe src="parkour-ninja.html" title="Parkour Ninja by Atlas" loading="lazy" style="aspect-ratio:900 / 690" sandbox="allow-scripts allow-modals" allowfullscreen></iframe>
+                    </figure>
+                    <p><a href="parkour-ninja.html">Open game separately</a></p>
+                  </article>
+                    <article class="student-project student-project--wide">
+                      <h3>Teleporting Duck</h3>
+                      <p class="student-project__credit">Group project · BBC micro:bit · Blocks and Python</p>
+                      <p>One duck, seven micro:bits. Shake the micro:bit holding the duck and it can teleport to another device using radio. Beginners made it with blocks; intermediate coders used Python.</p>
+                      <div class="student-projects__grid">
+                        <div>
+                          <h4>Blocks</h4>
+                          <figure class="project-video__frame photo-frame--cardboard-offset">
+                            <iframe src="https://makecode.microbit.org/25185-37553-83464-49359" title="Teleporting Duck — MakeCode Blocks" loading="lazy" style="aspect-ratio:4 / 5" allowfullscreen></iframe>
+                          </figure>
+                          <p><a href="https://makecode.microbit.org/25185-37553-83464-49359">Open the Blocks project</a></p>
+                        </div>
+                        <div>
+                          <h4>Python</h4>
+                          <p>The intermediate version uses radio messages, a device ID and a randomly chosen recipient. Try it on a set of physical micro:bits.</p>
+                          <details>
+                            <summary>See the Python code</summary>
+                            <pre><code>from microbit import *
+import radio
+import random
+
+radio.config(group=42)
+players = 7
+ID = 7
+display.show(ID)
+if ID == 1:
+    hasDuck = True
+else:
+    hasDuck = False
+radio.on()
+
+while True:
+    message = radio.receive()
+    if accelerometer.was_gesture('shake'):
+        if hasDuck:
+            sendTo = random.randint(1, players)
+            if sendTo != ID:
+                display.clear()
+                radio.send(str(sendTo))
+    if message:
+        if message == str(ID):
+            hasDuck = True
+            display.show(Image.DUCK)
+        else:
+            hasDuck = False</code></pre>
+                          </details>
+                          <p><a href="https://sites.google.com/view/coding-for-kids-sydney/ai/october-1">See the original lab project</a></p>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                  <p><a href="#cloud-story">Back to the story of Project Code Cloud</a></p>
+                </div>
+              </section>
             </section>
 
             <section class="subpage-board" id="cloud-story" aria-label="The story of Project Code Cloud">
@@ -189,7 +305,7 @@
                 <img class="subpage-section__tape" src="assets/design/footer-blue-tape.svg" alt="">
                 <h2 class="subpage-section__heading" id="cloud-video-title">WATCH IT IN ACTION</h2>
                 <div class="subpage-section__copy">
-                  <p>Zach and Chloe explain why they built Project Code Cloud and demonstrate how it works. <a href="https://www.youtube.com/watch">Watch on YouTube</a>.</p>
+                  <p>Zach and Chloe explain why they built Project Code Cloud and demonstrate how it works. <a href="https://www.youtube.com/watch?v=TazozCBl_V8">Watch on YouTube</a>.</p>
                   <figure class="project-video__frame photo-frame--cardboard-offset">
                     <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/TazozCBl_V8" title="Project Code Cloud — full presentation by Zach and Chloe" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                   </figure>
