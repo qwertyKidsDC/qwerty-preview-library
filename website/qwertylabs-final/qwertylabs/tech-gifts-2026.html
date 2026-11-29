@@ -42,23 +42,6 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
     <!-- Gift artwork starts beside each product heading, rather than floating halfway down the copy. -->
-    <style>
-      @media (min-width: 760.02px) {
-        #our-picks > .subpage-section:has(> .subpage-art--level) {
-          min-height: calc(370 * var(--u));
-        }
-        #our-picks > .subpage-section--plain:has(> .subpage-art--level) {
-          min-height: calc(280 * var(--u));
-        }
-        #our-picks > .subpage-section > .subpage-art--level {
-          top: calc(87 * var(--u));
-          transform: rotate(var(--frame-tilt, 2deg));
-        }
-        #our-picks > .subpage-section--plain > .subpage-art--level {
-          top: 0;
-        }
-      }
-    </style>
     <script src="assets/js/script.js" defer></script>
   </head>
   <body>
@@ -166,7 +149,7 @@
               </figure>
             </section>
 
-            <section class="subpage-board" id="our-picks">
+            <section class="subpage-board gift-picks" id="our-picks">
               <section class="subpage-section" id="gift-1">
                 <img class="subpage-section__tape" src="assets/design/footer-blue-tape.webp" alt="">
                 <h2 class="subpage-section__heading">OUR PICKS</h2>

@@ -2256,3 +2256,41 @@ body.form-page .cardboard-page { overflow: clip; }
   .footer-card-links > div > div > span[aria-hidden="true"] { display: none; }
 }
 
+
+/* Student project gallery. The extra .student-project selectors keep these
+   embeds square-on and evenly spaced inside the shared cardboard frame. */
+.student-projects.subpage-section__copy { width: 100%; }
+.student-projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(44px, 5vw, 80px); align-items: start; margin: 26px 0 40px; }
+.student-project { min-width: 0; }
+.student-project--wide { grid-column: 1 / -1; }
+.student-project h3 { color: var(--brand-accent); font-size: var(--text-subheading); line-height: 1.2; margin: 0 0 8px; }
+.student-project h4 { margin: 0 0 14px; }
+.student-project p { font-size: var(--text-body); line-height: 1.5; margin: 0 0 14px; }
+.student-project .student-project__credit { font-size: var(--text-ui); font-weight: 700; }
+.student-project .project-video__frame { box-sizing: border-box; margin: 18px 0; transform: none; }
+.student-project pre { overflow-x: auto; max-width: 100%; padding: 12px; background: var(--color-ink); color: var(--color-ivory); font-size: var(--text-ui); }
+.student-project summary { cursor: pointer; margin-bottom: 14px; font-weight: 700; }
+
+/* Each game player has its own shape (width / height). */
+.project-video__frame .project-embed--flowlab { aspect-ratio: 800 / 672; }
+.project-video__frame .project-embed--arcade { aspect-ratio: 560 / 680; }
+.project-video__frame .project-embed--scratch { aspect-ratio: 485 / 402; }
+.project-video__frame .project-embed--parkour { aspect-ratio: 900 / 690; }
+.project-video__frame .project-embed--makecode { aspect-ratio: 4 / 5; }
+
+/* Gift guide: level product frames sit beside the top of each description. */
+@media (min-width: 760.02px) {
+  .gift-picks > .subpage-section:has(> .subpage-art--level) {
+    min-height: calc(370 * var(--u));
+  }
+  .gift-picks > .subpage-section--plain:has(> .subpage-art--level) {
+    min-height: calc(280 * var(--u));
+  }
+  .gift-picks > .subpage-section > .subpage-art--level {
+    top: calc(87 * var(--u));
+    transform: rotate(var(--frame-tilt, 2deg));
+  }
+  .gift-picks > .subpage-section--plain > .subpage-art--level {
+    top: 0;
+  }
+}

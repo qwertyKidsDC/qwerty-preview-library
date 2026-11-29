@@ -41,21 +41,6 @@
     >
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
-    <style>
-      /* Gallery extends the existing subpage and cardboard frame styles. */
-      .student-projects.subpage-section__copy { width: 100%; }
-      .student-projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(44px, 5vw, 80px); align-items: start; margin: 26px 0 40px; }
-      .student-project { min-width: 0; }
-      .student-project--wide { grid-column: 1 / -1; }
-      .student-project h3 { color: var(--brand-accent); font-size: var(--text-subheading); line-height: 1.2; margin: 0 0 8px; }
-      .student-project h4 { margin: 0 0 14px; }
-      .student-project p { font-size: var(--text-body); line-height: 1.5; margin: 0 0 14px; }
-      .student-project .student-project__credit { font-size: var(--text-ui); font-weight: 700; }
-      .student-project .project-video__frame { box-sizing: border-box; margin: 18px 0; transform: none; }
-      .student-project pre { overflow-x: auto; max-width: 100%; padding: 12px; background: var(--color-ink); color: var(--color-ivory); font-size: var(--text-ui); }
-      .student-project summary { cursor: pointer; margin-bottom: 14px; font-weight: 700; }
-      @media (max-width: 760px) { .student-projects__grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
-    </style>
     <script src="assets/js/script.js" defer></script>
   </head>
   <body>
@@ -252,7 +237,7 @@
                     <p class="student-project__credit">By Darcy · Flowlab · Game design</p>
                     <p>A game made in Flowlab. Have a go!</p>
                     <figure class="project-video__frame photo-frame--cardboard-offset">
-                      <iframe src="https://flowlab.io/game/embed/2864926?responsive=true" title="Fish Stealer by Darcy" loading="lazy" style="aspect-ratio:800 / 672" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                      <iframe src="https://flowlab.io/game/embed/2864926?responsive=true" title="Fish Stealer by Darcy" loading="lazy" class="project-embed--flowlab" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
                     </figure>
                   </article>
                   <article class="student-project">
@@ -260,7 +245,7 @@
                     <p class="student-project__credit">By Carlene · GameGo · MakeCode Arcade · Blocks</p>
                     <p>Collect as much food as you can before time runs out. Press A to start.</p>
                     <figure class="project-video__frame photo-frame--cardboard-offset">
-                      <iframe src="https://arcade.makecode.com/S11459-48552-01981-73031" title="Strawberry Pickr by Carlene" loading="lazy" style="aspect-ratio:560 / 680" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                      <iframe src="https://arcade.makecode.com/S11459-48552-01981-73031" title="Strawberry Pickr by Carlene" loading="lazy" class="project-embed--arcade" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
                     </figure>
                   </article>
                   <article class="student-project">
@@ -268,7 +253,7 @@
                     <p class="student-project__credit">By Rowan · Scratch · Blocks</p>
                     <p>An excellent excuse to eat ice cream. Play Rowan's Scratch game.</p>
                     <figure class="project-video__frame photo-frame--cardboard-offset">
-                      <iframe src="https://scratch.mit.edu/projects/1386872237/embed" title="Eat Ice Cream. Save the World by Rowan" loading="lazy" style="aspect-ratio:485 / 402" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+                      <iframe src="https://scratch.mit.edu/projects/1386872237/embed" title="Eat Ice Cream. Save the World by Rowan" loading="lazy" class="project-embed--scratch" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
                     </figure>
                   </article>
                   <article class="student-project">
@@ -276,7 +261,7 @@
                     <p class="student-project__credit">By Atlas · Vibe coding with AI · HTML, CSS &amp; JavaScript</p>
                     <p>Jump across three worlds, battle monsters and make it to the flag. You'll need a keyboard.</p>
                     <figure class="project-video__frame photo-frame--cardboard-offset">
-                      <iframe src="parkour-ninja.html" title="Parkour Ninja by Atlas" loading="lazy" style="aspect-ratio:900 / 690" sandbox="allow-scripts allow-modals" allowfullscreen></iframe>
+                      <iframe src="parkour-ninja.html" title="Parkour Ninja by Atlas" loading="lazy" class="project-embed--parkour" sandbox="allow-scripts allow-modals" allowfullscreen></iframe>
                     </figure>
                   </article>
                     <article class="student-project student-project--wide">
@@ -287,7 +272,7 @@
                         <div>
                           <h4>Blocks</h4>
                           <figure class="project-video__frame photo-frame--cardboard-offset">
-                            <iframe src="https://makecode.microbit.org/25185-37553-83464-49359" title="Teleporting Duck — MakeCode Blocks" loading="lazy" style="aspect-ratio:4 / 5" allowfullscreen></iframe>
+                            <iframe src="https://makecode.microbit.org/25185-37553-83464-49359" title="Teleporting Duck — MakeCode Blocks" loading="lazy" class="project-embed--makecode" allowfullscreen></iframe>
                           </figure>
                         </div>
                         <div>
