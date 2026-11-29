@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Made at Qwerty Labs. Student project by Atlas: Vibe Coding with AI. -->
+<html lang="en-AU">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Parkour Ninja — Atlas</title>
+<style>
+body{background:#111;color:white;text-align:center;font-family:monospace;margin:8px}
+h1{font-size:clamp(18px,4vw,30px);margin:8px 0}p{margin:8px 0;line-height:1.4}
+canvas{display:block;width:100%;max-width:900px;height:auto;box-sizing:border-box;margin:auto;border:4px solid white;background:#87ceeb}
+</style></head>
+<body>
+<h1>🥷 Parkour Ninja</h1>
+<p>❤️ Health: <span id="health">100</span> | 💀 Kills: <span id="kills">0</span> | ⭐ Level: <span id="level">1</span></p>
+<canvas id="game" width="900" height="500" aria-label="Parkour Ninja game"></canvas>
+<p>A/D Move | W Jump | J Punch | K Kick | L Frontflip | SPACE Fireball</p>
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+let keys={},kills=0,level=1;
+let player={x:80,y:300,width:35,height:60,speed:5,health:100,velocityY:0,jump:false,attack:""};
+// PARKOUR MAPS
+let maps=[
+{name:"Forest",color:"#4caf50",platforms:[{x:0,y:430,w:300,h:70},{x:380,y:360,w:150,h:20},{x:600,y:280,w:150,h:20},{x:820,y:350,w:150,h:20}],goal:{x:850,y:300}},
+{name:"Temple",color:"#777",platforms:[{x:0,y:430,w:200,h:70},{x:300,y:350,w:120,h:20},{x:500,y:250,w:120,h:20},{x:720,y:180,w:150,h:20}],goal:{x:780,y:120}},
+{name:"Volcano",color:"#8b0000",platforms:[{x:0,y:430,w:250,h:70},{x:350,y:320,w:120,h:20},{x:550,y:220,w:120,h:20},{x:780,y:300,w:150,h:20}],goal:{x:850,y:240}}
+];
+let currentMap=0,monsters=[],fireballs=[];
+function loadLevel(){
+ player.x=80;player.y=300;player.health=100;monsters=[];
+ for(let i=0;i<3+level;i++){monsters.push({x:450+i*100,y:330,health:100,speed:1+level*0.2});}
+}
+loadLevel();
+document.addEventListener("keydown",e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key.toLowerCase()=="j")player.attack="punch";
+ if(e.key.toLowerCase()=="k")player.attack="kick";
+ if(e.key.toLowerCase()=="l")player.attack="flip";
+ if(e.code=="Space"){e.preventDefault();fireballs.push({x:player.x+40,y:player.y+20});}
+ if(e.key.toLowerCase()=="w"&&!player.jump){player.velocityY=-12;player.jump=true;}
+});
+document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;player.attack="";});
+function updatePlayer(){
+ if(keys["a"])player.x-=player.speed;
+ if(keys["d"])player.x+=player.speed;
+ player.velocityY+=0.5;player.y+=player.velocityY;player.jump=true;
+ for(let p of maps[currentMap].platforms){
+ if(player.x<p.x+p.w&&player.x+player.width>p.x&&player.y+player.height<p.y+20&&player.y+player.height>p.y){player.y=p.y-player.height;player.velocityY=0;player.jump=false;}
+ }
+ if(player.y>500){player.health-=20;player.x=80;player.y=300;}
+}
+// DRAWING + GAME SYSTEM
+function drawWorld(){
+ let map=maps[currentMap];ctx.fillStyle=map.color;ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#654321";map.platforms.forEach(p=>ctx.fillRect(p.x,p.y,p.w,p.h));
+ ctx.fillStyle="white";ctx.fillRect(map.goal.x,map.goal.y,5,80);
+ ctx.fillStyle="yellow";ctx.beginPath();ctx.moveTo(map.goal.x+5,map.goal.y);ctx.lineTo(map.goal.x+50,map.goal.y+20);ctx.lineTo(map.goal.x+5,map.goal.y+40);ctx.fill();
+}
+function drawPlayer(){
+ ctx.fillStyle="rgba(0,0,0,0.3)";ctx.fillRect(player.x,player.y+65,40,8);
+ ctx.fillStyle="black";ctx.beginPath();ctx.arc(player.x+18,player.y,18,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="blue";ctx.fillRect(player.x,player.y+15,35,40);
+ ctx.fillStyle="darkblue";ctx.fillRect(player.x+5,player.y+55,10,25);ctx.fillRect(player.x+22,player.y+55,10,25);
+ if(player.attack!=""){ctx.fillStyle="yellow";ctx.fillRect(player.x+35,player.y+25,45,10);}
+}
+function updateMonsters(){
+ monsters.forEach(m=>{if(m.x>player.x)m.x-=m.speed;else m.x+=m.speed;if(Math.abs(m.x-player.x)<40)player.health-=0.5;});
+ monsters=monsters.filter(m=>{if(m.health<=0){kills++;return false;}return true;});
+}
+function drawMonsters(){
+ monsters.forEach(m=>{ctx.fillStyle="red";ctx.fillRect(m.x,m.y,45,50);ctx.fillStyle="yellow";ctx.fillRect(m.x+10,m.y+10,8,8);ctx.fillRect(m.x+30,m.y+10,8,8);ctx.fillStyle="brown";ctx.fillRect(m.x+5,m.y+50,12,25);ctx.fillRect(m.x+28,m.y+50,12,25);});
+}
+function attack(){
+ if(player.attack=="")return;
+ monsters.forEach(m=>{if(Math.abs(player.x-m.x)<80){if(player.attack=="punch")m.health-=20;if(player.attack=="kick")m.health-=35;if(player.attack=="flip")m.health-=60;}});
+}
+function updateFireballs(){
+ fireballs.forEach(f=>{f.x+=10;monsters.forEach(m=>{if(f.x>m.x&&f.x<m.x+45){m.health-=50;f.dead=true;}});});
+ fireballs=fireballs.filter(f=>!f.dead);
+}
+function drawFireballs(){
+ fireballs.forEach(f=>{ctx.fillStyle="orange";ctx.beginPath();ctx.arc(f.x,f.y,10,0,Math.PI*2);ctx.fill();});
+}
+function checkGoal(){
+ let goal=maps[currentMap].goal;
+ if(player.x>goal.x-20&&player.y<goal.y+80){currentMap++;level++;if(currentMap>=maps.length){alert("You completed all parkour levels!");currentMap=0;level=1;}loadLevel();}
+}
+function gameLoop(){
+ updatePlayer();attack();updateMonsters();updateFireballs();checkGoal();
+ drawWorld();drawPlayer();drawMonsters();drawFireballs();
+ document.getElementById("health").innerHTML=Math.floor(player.health);
+ document.getElementById("kills").innerHTML=kills;
+ document.getElementById("level").innerHTML=level;
+ if(player.health<=0){alert("Game Over!");location.reload();}
+ requestAnimationFrame(gameLoop);
+}
+// Start only when the visitor chooses to play; avoid game-over dialogs while reading the gallery.
+const start=document.createElement("button");
+start.textContent="Start game";start.style.cssText="font:inherit;padding:8px 16px;cursor:pointer";
+canvas.before(start);
+drawWorld();drawPlayer();drawMonsters();
+start.addEventListener("click",()=>{start.remove();gameLoop();},{once:true});
+</script></body></html>
