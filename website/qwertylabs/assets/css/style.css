@@ -1555,6 +1555,51 @@ html:not(.has-mobile-menu) .navigation-group:focus-within .navigation-submenu,
   height: 100%;
 }
 
+/* The Qwerty gift guide uses the standard hero-paper geometry, but its
+   compact title needs a single line at all sizes. The large subpage
+   mobile title rule must not push it under the mascots. */
+.hero.gift-guide-hero h1 {
+  width: 380px;
+  font-size: 36px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  :where(html[data-layout="subpage"]) .hero.gift-guide-hero h1 {
+    width: calc(100% - 75px);
+    font-size: clamp(25px, 7vw, 36px);
+  }
+}
+
+/* Gift-guide product photography sits on a deeper kraft-paper surface,
+   rather than a plain white rectangle. The approved cardboard-photo-frame
+   artwork remains untouched. Changes apply only to this gift-guide page. */
+.gift-guide-page .subpage-art__media--product,
+.gift-guide-page .featured-section--subpage .photo-collage {
+  isolation: isolate;
+}
+.gift-guide-page .subpage-art__media--product::before,
+.gift-guide-page .featured-section--subpage .photo-collage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 7%;
+  left: 3%;
+  width: 91.5%;
+  height: 85%;
+  background-color: #b9936a;
+  background-image: url("../design/cardboard-texture.svg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  pointer-events: none;
+}
+.gift-guide-page .featured-section--subpage .featured-photo,
+.gift-guide-page .subpage-art__media--product .featured-photo {
+  background: transparent;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+
 /* The original approved rectangle mascot artwork supplies its own paper and
    corrugated trim. The live map sits within that frame's inner opening. */
 :where(html[data-layout="subpage"]) .subpage-art__media--map {
