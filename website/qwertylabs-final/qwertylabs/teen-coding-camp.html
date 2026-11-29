@@ -1,0 +1,381 @@
+<!doctype html>
+<!-- Made at Qwerty Labs.
+     Curious how it works? You're in the right place.
+     CTRL + ALT + CREATE -->
+<html lang="en-AU" data-brand="teens" data-layout="subpage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script>
+      /* Runs before anything is drawn, so the phone menu can start closed.
+         If the main script never arrives, take the class away and show every link. */
+      document.documentElement.classList.add('js');
+      addEventListener('load', () => {
+        if (!window.menuReady) document.documentElement.classList.remove('js');
+      });
+    </script>
+    <!-- Staging only: remove noindex/nofollow before public launch. -->
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="canonical" href="https://qwertylabs.au/teen-coding-camp.html">
+    <meta name="theme-color" content="#020020">
+    <link rel="icon" type="image/png" href="assets/design/favicon-d1.png">
+    <link rel="apple-touch-icon" href="assets/design/apple-touch-icon.png">
+    <meta
+      name="description"
+      content="School holiday coding, robotics, AI and creative technology camps for teens aged 13–17 in Marrickville, Sydney. Qwerty Labs."
+    >
+    <title>School Holiday Coding Camps for Teens 13–17 in Marrickville — Qwerty Labs</title>
+    <!-- Sharing preview: what messaging apps show when someone sends this page to a friend. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Qwerty Labs">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="School Holiday Coding Camps for Teens 13–17 in Marrickville — Qwerty Labs">
+    <meta property="og:description" content="School holiday coding, robotics, AI and creative technology camps for teens aged 13–17 in Marrickville, Sydney. Qwerty Labs.">
+    <meta property="og:url" content="https://qwertylabs.au/teen-coding-camp.html">
+    <!-- Shared typefaces and stylesheets. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap"
+    >
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
+    <script src="assets/js/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main">Skip to content</a>
+    <div class="site">
+      <!-- Decorative workshop photography and lighting. -->
+      <div aria-hidden="true" class="ambient-light"></div>
+      <div aria-hidden="true" class="workshop-background">
+        <div class="workshop-background__photo"></div>
+        <div class="workshop-background__tones"></div>
+        <div class="workshop-background__vignette"></div>
+      </div>
+      <div aria-hidden="true" class="workshop-background-footer">
+        <div class="workshop-background-footer__photo"></div>
+        <div class="workshop-background-footer__tones"></div>
+      </div>
+      <div class="cardboard-stage">
+        <div class="cardboard-page" id="top">
+          <header class="header">
+            <a href="index.html" class="logo" aria-label="Qwerty Labs home">
+              <img src="assets/design/wordmark-labs-orange.webp" alt="Qwerty Labs" width="440" height="101">
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+            <nav class="navigation" id="site-navigation" aria-label="Main navigation">
+              <div class="navigation-group navigation-group--kids">
+                <a href="kids.html">Kids</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Kids pages" aria-expanded="false" aria-controls="nav-kids"></button>
+                <div class="navigation-submenu" id="nav-kids">
+                  <div class="navigation-submenu__links">
+                    <a href="kids.html">About Kids</a>
+                    <a href="kids-coding-classes.html">Weekly classes</a>
+                    <a href="coding-camp.html">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--adults">
+                <a href="adults.html">Adults</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Adults pages" aria-expanded="false" aria-controls="nav-adults"></button>
+                <div class="navigation-submenu" id="nav-adults">
+                  <div class="navigation-submenu__links">
+                    <a href="adults.html">About Adults</a>
+                    <a href="adults.html#form-adult">Register interest</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--teens">
+                <a href="teens.html" class="navigation-current">Teens</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Teens pages" aria-expanded="false" aria-controls="nav-teens"></button>
+                <div class="navigation-submenu" id="nav-teens">
+                  <div class="navigation-submenu__links">
+                    <a href="teens.html">About Teens</a>
+                    <a href="teen-coding-classes.html">Weekly classes</a>
+                    <a href="teen-coding-camp.html" aria-current="page">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--lab">
+                <a href="thelab.html">The Lab</a>
+                <button class="navigation-toggle" type="button" aria-label="Show The Lab pages" aria-expanded="false" aria-controls="nav-lab"></button>
+                <div class="navigation-submenu" id="nav-lab">
+                  <div class="navigation-submenu__links">
+                    <a href="thelab.html">About the Lab</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="kit-and-code.html">Kit &amp; Code</a>
+                    <a href="a-kids-pov.html">A Kid's POV</a>
+                    <a href="project-code-cloud.html">Projects</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--enrol">
+                <button class="navigation-menu-label" type="button" aria-expanded="false" aria-controls="nav-enrol">Enrol</button>
+                <button class="navigation-toggle" type="button" aria-label="Show Enrol pages" aria-expanded="false" aria-controls="nav-enrol"></button>
+                <div class="navigation-submenu" id="nav-enrol">
+                  <div class="navigation-submenu__links">
+                    <a href="enrol/classes.html">Weekly classes</a>
+                    <a href="enrol/camps.html">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </header>
+
+          <main id="main">
+            <!-- Hero -->
+            <section class="hero">
+              <div class="hero-copy">
+                <div class="hero-paper">
+                  <img class="paper-bg" src="assets/design/hero-paper-orange.webp" alt="" fetchpriority="high">
+                  <h1><span class="hero-title">camps</span><span class="hero-tagline">a day to experiment</span></h1>
+                </div>
+              </div>
+              <p class="hero-description">
+                <span>School holiday camps for teenagers who want to try new technology or get stuck into a project.</span>
+              </p>
+              <img
+                class="hero-mascots"
+                src="assets/mascots/hero/robot-car.webp"
+                alt="Q Key, Six Pin and D1 building a wheeled electronics project on cardboard"
+                width="1240" height="955" fetchpriority="high"
+              >
+            </section>
+
+            <!-- Programme introduction: approved programme photo and orange paper card. -->
+            <section class="featured-section featured-section--subpage" id="camp-programmes">
+              <div class="subpage-intro">
+                <img class="subpage-intro__art" src="assets/design/teens-orange-panel.webp" alt="">
+                <div class="subpage-intro__copy">
+                  <h2 id="camp-programmes-title">Ages 13–17</h2>
+                  <p>You've got a day, a studio full of technology and people who know how to use it. What would you like to try?</p>
+                  <p>Beginners welcome. Bring an idea or discover one here. Come for one day or several.</p>
+                </div>
+              </div>
+              <figure class="photo-collage">
+                <img
+                  class="featured-photo"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/photos/teen-holiday-camps-shared-phone.webp"
+                  alt="Two teenagers sharing a moment of excitement over a smartphone"
+                  width="1100"
+                  height="736"
+                >
+                <img class="featured-photo-frame" src="assets/design/cardboard-photo-frame.webp" alt="">
+              </figure>
+            </section>
+
+            <!-- Programme questions on the approved cardboard-trim board, with orange labels and testimonial. -->
+            <section class="subpage-board" id="camp-editorial">
+              <section class="subpage-section" id="who">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-who">Who?</h2>
+                <div class="subpage-section__copy">
+                  <p>For ages 13–17, whether you're completely new to coding or already making things at home.</p>
+                  <p>Come with a friend or on your own. Many of our makers return during the holidays.</p>
+                  <p>Our general camps are shared with <a href="coding-camp.html">children aged 7–12</a>, but teens have their own work area and projects suited to their interests and experience. You might be the only teen camper on a particular day.</p>
+                </div>
+              </section>
+
+              <section class="subpage-section" id="when">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-when">When?</h2>
+                <div class="subpage-section__copy">
+                  <div class="subpage-section__option">
+                    <h3>Summer camps · January 2027</h3>
+                    <p>Choose one day or several, in any order. Different projects run on different days.</p>
+                    <p><strong>Week 1:</strong> Tue 12 · Wed 13 · Thu 14 · Fri 15</p>
+                    <p><strong>Week 2:</strong> Mon 18 · Tue 19 · Wed 20 · Thu 21</p>
+                    <p><strong>Week 3:</strong> Wed 27 · Thu 28 · Fri 29</p>
+                  </div>
+                  <div class="subpage-section__option">
+                    <h3>Daily hours</h3>
+                    <ul>
+                      <li>Camp: 11:00 am–5:00 pm</li>
+                      <li>Arrive from 10:00 am</li>
+                    </ul>
+                    
+                  </div>
+                  <div class="subpage-section__option">
+                    <h3>Fees and enrolment</h3>
+                    <ul>
+                      <li>First day: $145</li>
+                      <li>Additional days: $130 each</li>
+                    </ul>
+                    <a href="enrol/camps.html">Enrol in holiday camps</a>
+                  </div>
+                </div>
+                <figure class="subpage-art subpage-art--landscape">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/six-pin-raspberry-pi-rectangle.webp" alt="Six Pin with a Raspberry Pi" width="971" height="715" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="where">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-where">Where?</h2>
+                <div class="subpage-section__copy">
+                  <p>Upstairs in Marrickville, Sydney's Inner West.</p>
+                  <p>Level 1, 230 Marrickville Road, Marrickville NSW 2204.</p>
+                  <p>We're next to Pizza Hut, near Victoria Road. Our studio is full of computers, robots, electronics, components and projects in various stages of becoming something.</p>
+                  <p>Every student has their own computer, and all project equipment is provided.</p>
+                </div>
+                <figure class="subpage-art subpage-art--landscape">
+                  <span class="subpage-art__media subpage-art__media--map">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-six-pin-traffic-light-rectangle.webp" alt="" aria-hidden="true" width="971" height="715" loading="lazy" decoding="async">
+                    <iframe title="Map of the Qwerty Labs studio (listed as QwertyKids), Level 1, 230 Marrickville Road, Marrickville" src="https://www.google.com/maps?q=QwertyKids%2C+Level+1%2F230+Marrickville+Road%2C+Marrickville+NSW+2204&amp;z=17&amp;output=embed" width="971" height="715" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=QwertyKids%2C+Level+1%2F230+Marrickville+Road%2C+Marrickville+NSW+2204" aria-label="Get directions to Qwerty Labs in Google Maps">Get directions</a>
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="what">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-what">What?</h2>
+                <div class="subpage-section__copy">
+                  <p>Experiment with AI, build a sensor-controlled gadget, make a game prototype or explore how a website works.</p>
+                  <p>You might try two or three smaller projects to get to know a technology, or spend the day developing and testing one idea. If you've already got some experience, we'll help you find a challenge worth getting stuck into.</p>
+                  <p>There's a different selection of projects on different days. You can also bring ideas for something you'd like to build and we'll help you work out what's possible with the time and equipment available.</p>
+                </div>
+                <figure class="subpage-art subpage-art--clockwise">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/six-pin-drone-rectangle.webp" alt="Six Pin with a drone" width="971" height="715" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="why">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-why">Why?</h2>
+                <div class="subpage-section__copy">
+                  <p>Ever wanted to try something but didn't have the kit, the time or someone to show you how to get started?</p>
+                  <p>Spend a day exploring a new interest without having to commit to a whole term. Or give yourself a stretch of time to make progress on an idea that needs more than a quick tutorial.</p>
+                  <p>You might get a prototype working. Or you might spend the afternoon figuring out how something works. Both are worthwhile.</p>
+                  <p><a href="kit-and-code.html">Explore technology</a> you might not have access to at home.</p>
+                </div>
+                <figure class="subpage-art subpage-art--level">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-six-pin-microbit-rectangle.webp" alt="Q Key and Six Pin with a BBC micro:bit" width="971" height="715" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="how">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="camp-how">How?</h2>
+                <div class="subpage-section__copy">
+                  <p>The day starts with ideas. We'll help you choose from the <a href="kit-and-code.html">available projects and technologies</a> or talk through something of your own.</p>
+                  <p>If you're just starting, we'll guide you through the unfamiliar bits. If you've got more experience, we can suggest ways to extend a project, test an approach or investigate a problem yourself.</p>
+                  <p>You don't have to follow someone else's project at someone else's pace. With around one tutor for seven students, there's practical help throughout the day and room to make your own decisions.</p>
+                  <p>Tell us when booking if there's anything that would help you work comfortably in the studio.</p>
+                  <p><strong><a href="enrol/camps.html">Enrol in holiday camps</a></strong></p>
+                </div>
+                <figure class="subpage-art subpage-art--counterclockwise">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/d1-gamego.webp" alt="D1 with a GameGo handheld" width="1084" height="1084" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <!-- Camp testimonial from the original QwertyKids coding camps page: https://qwertykids.com/coding-camp/ -->
+              <aside class="subpage-callout" aria-label="General holiday camp testimonial">
+                <div class="subpage-callout__body">
+                  <blockquote class="subpage-callout__quote">
+                    <p>“A huge step up from other coding camps. Smaller sessions, expert tutors, and ready-to-go technology.”</p>
+                    <cite>Michael · Camp testimonial</cite>
+                  </blockquote>
+                </div>
+              </aside>
+            </section>
+          </main>
+
+          <footer class="site-footer">
+            <!-- Footer navigation, useful links and studio contact details -->
+            <section class="footer-paper-cards footer-nav-cards">
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-get-making.webp" alt="">
+                <h2 id="footer-join-title">Get making</h2>
+                <nav class="footer-card-links" aria-label="Programs and enrolment">
+                  <div>
+                    <strong><a href="kids.html">Kids</a></strong>
+                    <div><a href="kids-coding-classes.html" aria-label="Kids weekly classes">Weekly classes</a><span aria-hidden="true"> · </span><a href="coding-camp.html" aria-label="Kids holiday camps">Holiday camps</a></div>
+                  </div>
+                  <div>
+                    <strong><a href="adults.html">Adults</a></strong>
+                    <div><a href="adults.html#workshops">Workshops</a><span aria-hidden="true"> · </span><a href="adults.html#online-mentoring">Mentoring</a></div>
+                  </div>
+                  <div>
+                    <strong><a href="teens.html">Teens</a></strong>
+                    <div><a href="teen-coding-classes.html" aria-label="Teens weekly classes">Weekly classes</a><span aria-hidden="true"> · </span><a href="teen-coding-camp.html" aria-label="Teens holiday camps">Holiday camps</a></div>
+                  </div>
+                  <div>
+                    <strong>Enrol</strong>
+                    <div><a href="enrol/classes.html">Weekly classes</a><span aria-hidden="true"> · </span><a href="enrol/camps.html">Holiday camps</a></div>
+                  </div>
+                </nav>
+              </section>
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-explore.webp" alt="">
+                <h2 id="footer-explore-title">Explore</h2>
+                <nav class="footer-card-links" aria-label="Explore Qwerty Labs">
+                  <div>
+                    <div><a href="index.html">Home</a><span aria-hidden="true"> · </span><a href="thelab.html">The Lab</a><span aria-hidden="true"> · </span><a href="kit-and-code.html">Kit &amp; Code</a></div>
+                    <div><a href="a-kids-pov.html">A Kid's POV</a><span aria-hidden="true"> · </span><a href="project-code-cloud.html">Projects</a></div>
+                  </div>
+                </nav>
+                <form class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+                  <h3 id="footer-newsletter-title">Stay in the loop</h3>
+                  <label>Name <input type="text" autocomplete="name" required></label>
+                  <label>Email <input type="email" autocomplete="email" required></label>
+                  <button type="submit" disabled>Subscribe</button>
+                  <output role="status"></output>
+                </form>
+              </section>
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-find-us.webp" alt="">
+                <h2 id="footer-find-title">Find us</h2>
+                <div class="footer-card-links">
+                  <address class="footer-card-address">Level 1<br>230 Marrickville Road<br>Marrickville NSW 2204</address>
+                  <a href="tel:+61405950850">0405 950 850</a>
+                  <!-- Proposed public email: show as text until the new mailbox is confirmed live. -->
+                  <span class="footer-email">make@qwertylabs.au</span>
+                  <a href="contact.html">Contact</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=230+Marrickville+Road%2C+Marrickville+NSW+2204">Directions</a>
+                </div>
+              </section>
+            </section>
+
+          <!-- Acknowledgement of Country and policies -->
+            <div id="bottom" class="lab-footer">
+              <section class="country-ack">
+                <h2 id="country-ack-heading">Acknowledgement of Country</h2>
+                <p>We create and learn on the unceded lands of the Gadigal and Wangal peoples of the Eora Nation. Led by our Kamilaroi founder, we pay our respects to Elders past and present and honour the continuing knowledge, cultures and creativity of First Nations peoples.</p>
+                <img class="country-ack__mascot" src="assets/mascots/footer/q-key-skateboard.webp" alt="" width="110" height="110" loading="lazy" decoding="async">
+              </section>
+
+              <!-- The studio signature follows the left guide; policies follow the right. -->
+              <div class="footer-legal">
+                <div class="footer-legal-signature">
+                  <span class="footer-copyright">© <span id="copyright-year">2026</span></span>
+                  <a class="footer-wordmark" href="#top" aria-label="Qwerty Labs — back to top">
+                    <img src="assets/design/wordmark-labs-orange.webp" alt="" width="2013" height="460">
+                  </a>
+                  <span class="footer-legal-separator" aria-hidden="true">|</span>
+                  <span class="footer-founder-credit">Our founder built this website. She couldn't help herself.</span>
+                </div>
+                <nav class="footer-legal-links" aria-label="Policies">
+                  <a href="info/child-safety.html">Child Safety</a>
+                  <a href="info/privacy.html">Privacy</a>
+                  <a href="info/booking-terms.html">Booking Terms</a>
+                </nav>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

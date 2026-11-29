@@ -1,0 +1,520 @@
+<!doctype html>
+<!-- Made at Qwerty Labs.
+     Curious how it works? You're in the right place.
+     CTRL + ALT + CREATE -->
+<html lang="en-AU" data-brand="teens" data-layout="subpage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script>
+      /* Runs before anything is drawn, so the phone menu can start closed.
+         If the main script never arrives, take the class away and show every link. */
+      document.documentElement.classList.add('js');
+      addEventListener('load', () => {
+        if (!window.menuReady) document.documentElement.classList.remove('js');
+      });
+    </script>
+    <!-- Staging only: remove noindex/nofollow before public launch. -->
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="canonical" href="https://qwertylabs.au/teen-coding-classes.html">
+    <meta name="theme-color" content="#020020">
+    <link rel="icon" type="image/png" href="assets/design/favicon-d1.png">
+    <link rel="apple-touch-icon" href="assets/design/apple-touch-icon.png">
+    <meta
+      name="description"
+      content="Weekly coding and creative technology classes for teens aged 13–17 in Marrickville, Sydney. Games, robots, electronics and project-led learning at Qwerty Labs."
+    >
+    <title>Coding Classes for Teens 13–17 in Marrickville — Qwerty Labs</title>
+    <!-- Sharing preview: what messaging apps show when someone sends this page to a friend. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Qwerty Labs">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="Coding Classes for Teens 13–17 in Marrickville — Qwerty Labs">
+    <meta property="og:description" content="Weekly coding and creative technology classes for teens aged 13–17 in Marrickville, Sydney. Games, robots, electronics and project-led learning at Qwerty Labs.">
+    <meta property="og:url" content="https://qwertylabs.au/teen-coding-classes.html">
+    <!-- Shared typefaces and stylesheets. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap"
+    >
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
+    <script src="assets/js/script.js" defer></script>
+    <script src="assets/js/forms.js" defer></script>
+  </head>
+  <body class="form-page">
+    <a class="skip-to-content" href="#main">Skip to content</a>
+    <div class="site">
+      <!-- Decorative workshop photography and lighting. -->
+      <div aria-hidden="true" class="ambient-light"></div>
+      <div aria-hidden="true" class="workshop-background">
+        <div class="workshop-background__photo"></div>
+        <div class="workshop-background__tones"></div>
+        <div class="workshop-background__vignette"></div>
+      </div>
+      <div aria-hidden="true" class="workshop-background-footer">
+        <div class="workshop-background-footer__photo"></div>
+        <div class="workshop-background-footer__tones"></div>
+      </div>
+      <div class="cardboard-stage">
+        <div class="cardboard-page" id="top">
+          <header class="header">
+            <a href="index.html" class="logo" aria-label="Qwerty Labs home">
+              <img src="assets/design/wordmark-labs-orange.webp" alt="Qwerty Labs" width="440" height="101">
+            </a>
+            <button class="mobile-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+            <nav class="navigation" id="site-navigation" aria-label="Main navigation">
+              <div class="navigation-group navigation-group--kids">
+                <a href="kids.html">Kids</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Kids pages" aria-expanded="false" aria-controls="nav-kids"></button>
+                <div class="navigation-submenu" id="nav-kids">
+                  <div class="navigation-submenu__links">
+                    <a href="kids.html">About Kids</a>
+                    <a href="kids-coding-classes.html">Weekly classes</a>
+                    <a href="coding-camp.html">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--adults">
+                <a href="adults.html">Adults</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Adults pages" aria-expanded="false" aria-controls="nav-adults"></button>
+                <div class="navigation-submenu" id="nav-adults">
+                  <div class="navigation-submenu__links">
+                    <a href="adults.html">About Adults</a>
+                    <a href="adults.html#form-adult">Register interest</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--teens">
+                <a href="teens.html" class="navigation-current">Teens</a>
+                <button class="navigation-toggle" type="button" aria-label="Show Teens pages" aria-expanded="false" aria-controls="nav-teens"></button>
+                <div class="navigation-submenu" id="nav-teens">
+                  <div class="navigation-submenu__links">
+                    <a href="teens.html">About Teens</a>
+                    <a href="teen-coding-classes.html" aria-current="page">Weekly classes</a>
+                    <a href="teen-coding-camp.html">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--lab">
+                <a href="thelab.html">The Lab</a>
+                <button class="navigation-toggle" type="button" aria-label="Show The Lab pages" aria-expanded="false" aria-controls="nav-lab"></button>
+                <div class="navigation-submenu" id="nav-lab">
+                  <div class="navigation-submenu__links">
+                    <a href="thelab.html">About the Lab</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="kit-and-code.html">Kit &amp; Code</a>
+                    <a href="a-kids-pov.html">A Kid's POV</a>
+                    <a href="project-code-cloud.html">Projects</a>
+                  </div>
+                </div>
+              </div>
+              <div class="navigation-group navigation-group--enrol">
+                <button class="navigation-menu-label" type="button" aria-expanded="false" aria-controls="nav-enrol">Enrol</button>
+                <button class="navigation-toggle" type="button" aria-label="Show Enrol pages" aria-expanded="false" aria-controls="nav-enrol"></button>
+                <div class="navigation-submenu" id="nav-enrol">
+                  <div class="navigation-submenu__links">
+                    <a href="enrol/classes.html">Weekly classes</a>
+                    <a href="enrol/camps.html">Holiday camps</a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </header>
+
+          <main id="main">
+            <!-- Hero -->
+            <section class="hero">
+              <div class="hero-copy">
+                <div class="hero-paper">
+                  <img class="paper-bg" src="assets/design/hero-paper-orange.webp" alt="" fetchpriority="high">
+                  <h1><span class="hero-title">classes</span><span class="hero-tagline">take an idea further</span></h1>
+                </div>
+              </div>
+              <p class="hero-description">
+                <span>Weekly creative technology classes with time to develop your ideas and build your skills.</span>
+              </p>
+              <img
+                class="hero-mascots"
+                src="assets/mascots/hero/robot-car.webp"
+                alt="Q Key, Six Pin and D1 building a wheeled electronics project on cardboard"
+                width="1240" height="955" fetchpriority="high"
+              >
+            </section>
+
+            <!-- Programme introduction: approved programme photo and orange paper card. -->
+            <section class="featured-section featured-section--subpage" id="classes-programmes">
+              <div class="subpage-intro">
+                <img class="subpage-intro__art" src="assets/design/teens-orange-panel.webp" alt="">
+                <div class="subpage-intro__copy">
+                  <h2 id="classes-programmes-title">Ages 13–17</h2>
+                  <p>Some ideas need more than an afternoon.</p>
+                  <p>Learn to code, explore new technology or develop a project of your own over several weeks or terms. We'll work alongside you.</p>
+                </div>
+              </div>
+              <figure class="photo-collage">
+                <img
+                  class="featured-photo"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/photos/teen-weekly-classes-robotics.webp"
+                  alt="Teenager connecting wires on a wheeled robotics project"
+                  width="894"
+                  height="596"
+                >
+                <img class="featured-photo-frame" src="assets/design/cardboard-photo-frame.webp" alt="">
+              </figure>
+            </section>
+
+            <!-- Programme questions on the approved cardboard-trim board, with orange labels and testimonial. -->
+            <section class="subpage-board form-board" id="classes-editorial">
+              <section class="subpage-section" id="who">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-who">Who?</h2>
+                <div class="subpage-section__copy">
+                  <p>For ages 13–17, from complete beginners to people who've been coding for years.</p>
+                  <p>Perhaps you've started making a game at home, want to move into text-based programming or are looking for help with an idea you can't quite work out on your own.</p>
+                  <p>We work in small groups and take age, interests and experience into account. Some sessions have separate groups running at the same time.</p>
+                  <p>Some sessions are shared with <a href="kids-coding-classes.html">children aged 7–12</a>. Your work and the guidance you receive are tailored to you, not to the age of the youngest person in the room.</p>
+                </div>
+              </section>
+
+              <section class="subpage-section" id="when">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-when">When?</h2>
+                <div class="subpage-section__copy">
+                  <div class="subpage-section__option">
+                    <h3>Class times</h3>
+                    <p>Nine weekly sessions during school term. Each class is 75 minutes.</p>
+                    <ul>
+                      <li>Tuesday: 5:15–6:30 pm</li>
+                      <li>Saturday: 9:00–10:15 am</li>
+                      <li>Saturday: 10:30–11:45 am</li>
+                      <li>Saturday: 12:15–1:30 pm</li>
+                    </ul>
+                    <p>Need a different time or a place on the waiting list? <a href="#form-interest-classes">Tell us which class times suit you</a>.</p>
+                  </div>
+                  <div class="subpage-section__option">
+                    <h3>Fees</h3>
+                    <p>$270 for a nine-session term. New students can join partway through when there's a suitable place.</p>
+                    <a href="enrol/classes.html">Enrol in weekly classes</a>
+                  </div>
+                </div>
+                <figure class="subpage-art subpage-art--landscape">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/six-pin-gamego-handheld-rectangle.webp" alt="Six Pin with a GameGo handheld console" width="971" height="715" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="where">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-where">Where?</h2>
+                <div class="subpage-section__copy">
+                  <p>Upstairs in Marrickville, Sydney's Inner West.</p>
+                  <p>Level 1, 230 Marrickville Road, Marrickville NSW 2204.</p>
+                  <p>We're next to Pizza Hut, near Victoria Road. Our studio is full of computers, robots, electronics and projects in various stages of becoming something.</p>
+                  <p>Every student has their own computer. We provide all the equipment, so there's no need to bring a laptop.</p>
+                </div>
+                <figure class="subpage-art subpage-art--landscape">
+                  <span class="subpage-art__media subpage-art__media--map">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-six-pin-traffic-light-rectangle.webp" alt="" aria-hidden="true" width="971" height="715" loading="lazy" decoding="async">
+                    <iframe title="Map of the Qwerty Labs studio (listed as QwertyKids), Level 1, 230 Marrickville Road, Marrickville" src="https://www.google.com/maps?q=QwertyKids%2C+Level+1%2F230+Marrickville+Road%2C+Marrickville+NSW+2204&amp;z=17&amp;output=embed" width="971" height="715" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=QwertyKids%2C+Level+1%2F230+Marrickville+Road%2C+Marrickville+NSW+2204" aria-label="Get directions to Qwerty Labs in Google Maps">Get directions</a>
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="what">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-what">What?</h2>
+                <div class="subpage-section__copy">
+                  <p>Build a game and test how it plays, create a website for a real audience, or program a Raspberry Pi to collect sensor data and display it on a webpage.</p>
+                  <p>A project might begin with a small experiment and grow as you discover what else it could do. You could spend several terms refining one idea or make a series of smaller things while exploring a particular interest.</p>
+                  <p>We use Scratch, Python, JavaScript, HTML, game engines, AI, Raspberry Pi and microcontrollers. We'll help you choose the <a href="kit-and-code.html">technology that makes sense</a> for what you're building.</p>
+                  <p>Curious about combining software, hardware and design? Take a look at <a href="project-code-cloud.html">Project Code Cloud</a>, made by two of our teens.</p>
+                </div>
+                <figure class="subpage-art subpage-art--clockwise">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-vr-goggles.webp" alt="Q Key with VR goggles" width="1084" height="1084" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="why">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-why">Why?</h2>
+                <div class="subpage-section__copy">
+                  <p>Following a tutorial is one thing. Making something nobody's written a tutorial for is another.</p>
+                  <p>A longer project brings questions you don't necessarily encounter in a tutorial. Is this the right approach? Why is it behaving that way? What could make it better?</p>
+                  <p>Weekly sessions give you time to investigate those questions, develop your technical skills and become more confident making your own decisions.</p>
+                  <p>You might eventually want to publish a game, share a project at a showcase such as <a href="https://coolestprojects.org/">Coolest Projects</a> or explore an interest further.</p>
+                </div>
+                <figure class="subpage-art subpage-art--level">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-d1-drone.webp" alt="Q Key and D1 with a drone" width="1084" height="1084" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <section class="subpage-section" id="how">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="classes-how">How?</h2>
+                <div class="subpage-section__copy">
+                  <p>We work alongside you, in small groups, with more of a mentoring role as you gain experience.</p>
+                  <p>New to coding? We'll start with guided projects that introduce useful concepts and techniques. When you're ready, we can help you work out what you want to make, break it into manageable pieces and get started.</p>
+                  <p>Further along, we might review your code together, discuss a design decision or suggest ways to investigate a bug rather than fix it for you. There are no fixed levels.</p>
+                  <p>With around one tutor for seven students, there's individual help when you need it and room to work independently. Your project doesn't have to be finished by the end of term.</p>
+                  <p>It's an active studio, not a silent one. Tell us when enrolling if there's anything that would help you work comfortably here.</p>
+                  <p><strong><a href="enrol/classes.html">Enrol in weekly classes</a></strong></p>
+                </div>
+                <figure class="subpage-art subpage-art--counterclockwise">
+                  <span class="subpage-art__media">
+                    <img class="subpage-art__image" src="assets/mascots/framed/q-microbit-square.webp" alt="Q Key holding a BBC micro:bit" width="1084" height="1084" loading="lazy" decoding="async">
+                  </span>
+                </figure>
+              </section>
+
+              <!-- Student testimonial on its own orange paper card. -->
+              <aside class="subpage-callout" aria-label="Student testimonial">
+                <div class="subpage-callout__body">
+                  <blockquote class="subpage-callout__quote">
+                    <p>“At QwertyKids, you’ll never feel left out even if you’re not one to talk.”</p>
+                    <cite>Zach · Student, writing at 13</cite>
+                  </blockquote>
+                </div>
+              </aside>
+
+
+
+              <!-- Shared enquiry form: design preview; no submission endpoint. -->
+              <section class="subpage-section subpage-section--natural-height form-board__section" id="form-interest-classes" aria-labelledby="form-interest-classes-heading">
+                <img class="subpage-section__tape" src="assets/design/footer-label-orange.webp" alt="">
+                <h2 class="subpage-section__heading" id="form-interest-classes-heading">Other times?</h2>
+                <div class="form-board__grid">
+                  <div class="subpage-section__copy form-board__form-column">
+
+                    <p class="form-hint" id="form-required-hint">Fields marked * are required.</p>
+                    <div data-form-app data-form="interest-teen-classes">
+                      <noscript><p class="form-alert">This form needs JavaScript. Please text <a href="sms:+61405950850">0405 950 850</a> instead.</p></noscript>
+                      <form class="studio-form" novalidate aria-label="Form design preview" hidden>
+                        <fieldset class="form-fieldset" data-group="class-preferences" data-required data-error="Please choose at least one class time.">
+                          <legend>Which class times could work? Choose any that suit. *</legend>
+                          <label class="form-choice"><input type="checkbox" id="class-preferences-0" name="class-preferences-0" value="yes"><span>Tuesday 4:00–5:15 pm — Proposed new class</span></label>
+                          <label class="form-choice"><input type="checkbox" id="class-preferences-1" name="class-preferences-1" value="yes"><span>Friday 4:00–5:15 pm — Proposed new class</span></label>
+                          <label class="form-choice"><input type="checkbox" id="class-preferences-2" name="class-preferences-2" value="yes"><span>Saturday 10:30–11:45 am — Waiting list (full)</span></label>
+                          <label class="form-choice"><input type="checkbox" id="class-preferences-3" name="class-preferences-3" value="yes" data-answer-from="different-time"><span>Another day or time — Explore future demand</span></label>
+                        </fieldset>
+                        <fieldset class="form-conditional" data-show-if-yes="class-preferences-3" hidden disabled>
+                          <div class="form-field">
+                            <label for="different-time">What day or time could work? *</label>
+                            <textarea id="different-time" name="different-time" rows="3" required data-error="Please answer: What day or time could work?"></textarea>
+                          </div>
+                        </fieldset>
+                        <div class="form-field">
+                          <label for="likely">If a suitable session opens, would you likely enrol? *</label>
+                          <select id="likely" name="likely" required data-error="Please answer: If a suitable session opens, would you likely enrol?">
+                            <option value="">Choose an option</option>
+                            <option value="yes">Yes</option>
+                            <option value="maybe">Maybe</option>
+                          </select>
+                        </div>
+                        <div>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label for="child-first">Teen first name *</label>
+                              <input id="child-first" name="child-first" type="text" required autocomplete="given-name" data-error="Please complete your teen’s first name.">
+                            </div>
+                            <div class="form-field">
+                              <label for="child-last">Teen last name *</label>
+                              <input id="child-last" name="child-last" type="text" required autocomplete="family-name" data-error="Please complete your teen’s last name.">
+                            </div>
+                          </div>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label for="child-month">Birth month *</label>
+                              <select id="child-month" name="child-month" required data-error="Please choose a birth month.">
+                                <option value="">Choose an option</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                              </select>
+                            </div>
+                            <div class="form-field">
+                              <label for="child-year">Birth year *</label>
+                              <select id="child-year" name="child-year" required data-youngest="12" data-oldest="17" data-error="Please choose a birth year.">
+                                <option value="">Choose an option</option>
+                              </select>
+                            </div>
+                          </div>
+                          <fieldset class="form-fieldset">
+                            <legend>Have they coded before? *</legend>
+                            <label class="form-choice"><input type="radio" name="prior-coding" id="prior-coding-0" value="yes" required data-error="Please answer: Have they coded before?"><span>Yes</span></label>
+                            <label class="form-choice"><input type="radio" name="prior-coding" id="prior-coding-1" value="no"><span>No</span></label>
+                          </fieldset>
+                          <fieldset class="form-conditional" data-show-if-yes="prior-coding" hidden disabled>
+                            <div class="form-field">
+                              <label for="coding-note">Tell us a little about their coding experience *</label>
+                              <textarea id="coding-note" name="coding-note" rows="3" required data-error="Please tell us a little about their coding experience."></textarea>
+                            </div>
+                          </fieldset>
+                        </div>
+                        <h3>Your details</h3>
+                        <div class="form-grid">
+                          <div class="form-field">
+                            <label for="parent-first">Parent or carer first name *</label>
+                            <input id="parent-first" name="parent-first" type="text" required autocomplete="given-name" data-error="Please complete the parent or carer’s first name.">
+                          </div>
+                          <div class="form-field">
+                            <label for="parent-last">Parent or carer last name *</label>
+                            <input id="parent-last" name="parent-last" type="text" required autocomplete="family-name" data-error="Please complete the parent or carer’s last name.">
+                          </div>
+                        </div>
+                        <div class="form-field">
+                          <label for="email">Email *</label>
+                          <input id="email" name="email" type="email" required autocomplete="email" data-error="Please enter your email address." data-error-invalid="Please check your email address.">
+                        </div>
+                        <div class="form-field">
+                          <label for="phone">Mobile *</label>
+                          <input id="phone" name="phone" type="tel" required autocomplete="tel" data-error="Please enter your mobile number.">
+                        </div>
+                        <div class="form-field">
+                          <label for="referral">One last curiosity. How did you first hear about Qwerty?</label>
+                          <select id="referral" name="referral">
+                            <option value="">Choose an option</option>
+                            <option value="friend">A friend or family member</option>
+                            <option value="search">Google or another web search</option>
+                            <option value="social">Social media</option>
+                            <option value="iwm">Inner West Mums</option>
+                            <option value="poster">A poster or flyer</option>
+                            <option value="studio">Saw the studio or signage</option>
+                            <option value="other">Somewhere else</option>
+                            <option value="longtime">I have known Qwerty for ages</option>
+                          </select>
+                        </div>
+                        <fieldset class="form-fieldset">
+                          <legend>Occasional studio news</legend>
+                          <label class="form-choice"><input type="checkbox" id="newsletter-opt-in" name="newsletter-opt-in" value="yes"><span>Yes, send me occasional Qwerty Labs news. I can unsubscribe any time.</span></label>
+                        </fieldset>
+                        <button type="submit" class="form-submit">Register your interest</button>
+                      </form>
+                      <div class="form-done" tabindex="-1" hidden>
+                        <h3 id="form-thanks">Thanks!</h3>
+                        <p id="form-thanks-child"></p>
+                        <ul id="form-selected-times"></ul>
+                        <p>Nothing has been sent yet.</p>
+                        <div id="form-review"></div>
+                        <button type="button" class="form-quiet-button" id="form-start-again">Back to the form</button>
+                      </div>
+                    </div>
+                  </div><aside class="form-note" data-form-mascot aria-label="A note from the Lab"><div class="form-note__sticky">
+                      <figure class="form-note__paper">
+                        <img class="form-note__paper-bg" src="assets/design/teens-orange-panel.webp" alt="" aria-hidden="true">
+                        <blockquote class="form-note__quote"><p class="form-note__saying" data-lab-speech>Which class times could work for you?</p></blockquote>
+                        <img class="form-note__mascot" src="assets/mascots/holler/trio-cardboard-star.webp" width="360" height="208" loading="lazy" decoding="async" alt="Q Key, Six Pin and D1 together in a cardboard boat with a yellow star">
+                      </figure>
+                    </div>
+                  </aside>
+                </div>
+              </section>
+            </section>
+          </main>
+
+          <footer class="site-footer">
+            <!-- Footer navigation, useful links and studio contact details -->
+            <section class="footer-paper-cards footer-nav-cards">
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-get-making.webp" alt="">
+                <h2 id="footer-join-title">Get making</h2>
+                <nav class="footer-card-links" aria-label="Programs and enrolment">
+                  <div>
+                    <strong><a href="kids.html">Kids</a></strong>
+                    <div><a href="kids-coding-classes.html" aria-label="Kids weekly classes">Weekly classes</a><span aria-hidden="true"> · </span><a href="coding-camp.html" aria-label="Kids holiday camps">Holiday camps</a></div>
+                  </div>
+                  <div>
+                    <strong><a href="adults.html">Adults</a></strong>
+                    <div><a href="adults.html#workshops">Workshops</a><span aria-hidden="true"> · </span><a href="adults.html#online-mentoring">Mentoring</a></div>
+                  </div>
+                  <div>
+                    <strong><a href="teens.html">Teens</a></strong>
+                    <div><a href="teen-coding-classes.html" aria-label="Teens weekly classes">Weekly classes</a><span aria-hidden="true"> · </span><a href="teen-coding-camp.html" aria-label="Teens holiday camps">Holiday camps</a></div>
+                  </div>
+                  <div>
+                    <strong>Enrol</strong>
+                    <div><a href="enrol/classes.html">Weekly classes</a><span aria-hidden="true"> · </span><a href="enrol/camps.html">Holiday camps</a></div>
+                  </div>
+                </nav>
+              </section>
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-explore.webp" alt="">
+                <h2 id="footer-explore-title">Explore</h2>
+                <nav class="footer-card-links" aria-label="Explore Qwerty Labs">
+                  <div>
+                    <div><a href="index.html">Home</a><span aria-hidden="true"> · </span><a href="thelab.html">The Lab</a><span aria-hidden="true"> · </span><a href="kit-and-code.html">Kit &amp; Code</a></div>
+                    <div><a href="a-kids-pov.html">A Kid's POV</a><span aria-hidden="true"> · </span><a href="project-code-cloud.html">Projects</a></div>
+                  </div>
+                </nav>
+                <form class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+                  <h3 id="footer-newsletter-title">Stay in the loop</h3>
+                  <label>Name <input type="text" autocomplete="name" required></label>
+                  <label>Email <input type="email" autocomplete="email" required></label>
+                  <button type="submit" disabled>Subscribe</button>
+                  <output role="status"></output>
+                </form>
+              </section>
+              <section class="footer-paper-card footer-nav-card">
+                <img class="paper-bg" src="assets/design/footer-card-find-us.webp" alt="">
+                <h2 id="footer-find-title">Find us</h2>
+                <div class="footer-card-links">
+                  <address class="footer-card-address">Level 1<br>230 Marrickville Road<br>Marrickville NSW 2204</address>
+                  <a href="tel:+61405950850">0405 950 850</a>
+                  <!-- Proposed public email: show as text until the new mailbox is confirmed live. -->
+                  <span class="footer-email">make@qwertylabs.au</span>
+                  <a href="contact.html">Contact</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=230+Marrickville+Road%2C+Marrickville+NSW+2204">Directions</a>
+                </div>
+              </section>
+            </section>
+
+          <!-- Acknowledgement of Country and policies -->
+            <div id="bottom" class="lab-footer">
+              <section class="country-ack">
+                <h2 id="country-ack-heading">Acknowledgement of Country</h2>
+                <p>We create and learn on the unceded lands of the Gadigal and Wangal peoples of the Eora Nation. Led by our Kamilaroi founder, we pay our respects to Elders past and present and honour the continuing knowledge, cultures and creativity of First Nations peoples.</p>
+                <img class="country-ack__mascot" src="assets/mascots/footer/q-key-skateboard.webp" alt="" width="110" height="110" loading="lazy" decoding="async">
+              </section>
+
+              <!-- The studio signature follows the left guide; policies follow the right. -->
+              <div class="footer-legal">
+                <div class="footer-legal-signature">
+                  <span class="footer-copyright">© <span id="copyright-year">2026</span></span>
+                  <a class="footer-wordmark" href="#top" aria-label="Qwerty Labs — back to top">
+                    <img src="assets/design/wordmark-labs-orange.webp" alt="" width="2013" height="460">
+                  </a>
+                  <span class="footer-legal-separator" aria-hidden="true">|</span>
+                  <span class="footer-founder-credit">Our founder built this website. She couldn't help herself.</span>
+                </div>
+                <nav class="footer-legal-links" aria-label="Policies">
+                  <a href="info/child-safety.html">Child Safety</a>
+                  <a href="info/privacy.html">Privacy</a>
+                  <a href="info/booking-terms.html">Booking Terms</a>
+                </nav>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

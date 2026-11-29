@@ -1,0 +1,2255 @@
+/* The cascade: a waterfall with opinions. The cascade decides which CSS rule wins. Specificity, order and inheritance all matter.
+   General rules set the defaults; later component rules refine them. */
+/* Qwerty Labs — shared site stylesheet
+   Shared foundations, design components, branding and desktop layout.
+   Phone-specific adjustments live in mobile.css. Desktop and input-specific media queries stay here. */
+
+/* CSS custom properties (variables) give repeated values one name.
+   Change a brand colour here and the rules using that variable change with it. */
+/* 01 — Brand and cursors */
+:root {
+  --color-blue: #0F6DFC;
+  --color-pink: #F66DC1;
+  --color-green: #92D644;
+  --color-orange: #FF9029;
+  --color-ivory: #F7F4EB;
+  --color-ink: #020020;
+  --brand-accent: var(--color-blue);
+  --color-error: #9e2722;
+  --color-error-text: #722722;
+  --testimonial-panel-image: url("../design/blue-note-testimonial-panel.webp");
+
+  /* Shared type scale: fit containers to text, not text to containers.
+     Sizes are in rem, so they follow the visitor's chosen text size.
+     These are the phone sizes; wider screens have their own scale just below. */
+  --text-heading: 1.875rem;        /* Section headings and tape lettering */
+  --text-card: 1.25rem;            /* Card titles and country acknowledgement */
+  --text-body: 1.125rem;           /* Reading copy */
+  --text-nav: var(--text-ui);      /* Main navigation: on phones, the same size as other controls */
+  --text-ui: 1rem;                 /* Links, controls and footer UI */
+  --text-hero: 2.25rem;            /* Handwritten home page title */
+  --text-title: 4.0625rem;         /* Handwritten subpage title */
+  --text-tagline: 1.8125rem;       /* Line under a subpage title */
+  --text-small: .875rem;           /* Compact reading copy, hints and footer text */
+  --text-compact: .9375rem;        /* Form choices and captions */
+  --text-button: 1.0625rem;        /* Form actions and review text */
+  --text-small-heading: 1.1875rem; /* Smaller headings and mobile quotes */
+  --text-subheading: 1.3125rem;    /* Editorial subheadings and quotes */
+  --text-large: 1.5rem;            /* Large editorial copy and mobile section headings */
+  --text-saying: clamp(1.1875rem, 2vw, 1.5rem); /* The sayings on form notes */
+  --text-tiny: .75rem;             /* Policies and copyright */
+
+  /* The widest the page grows: 1.85 times the original 986px drawing. */
+  --page-max: 114rem;
+  /* One hundredth of the width the lettering is sized for. */
+  --page-vw: 1vw;
+  /* The hand-drawn underline. A data URL cannot read other variables,
+     so each colour has its own copy of the same little drawing. */
+  --squiggle-ivory: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%23F7F4EB' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%23020020' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  --link-squiggle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  --link-hover-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%230F6DFC' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* Workshop-specific photographic effects */
+  --scene-glow-left: rgba(255, 127, 0, .16);
+  --scene-glow-right: rgba(255, 139, 0, .18);
+
+  --workshop-footer-height: clamp(260px, 28vw, 520px);
+}
+
+/* Wider screens: one fluid drawing.
+
+   The page grows with the window, up to --page-max. Pictures, paper and spacing
+   are measured in --u, "one pixel of the original 986px drawing", so they keep
+   their proportions at every size.
+
+   Text does not use --u. Each size is clamp(smallest, rem + vw, largest). The
+   "vw" part is --page-vw: usually 1vw, and a little less when something shares
+   the window with the page. Text grows more gently than the artwork, never gets
+   too small on a tablet, and still gets bigger when someone zooms or chooses a
+   larger font.
+
+   "Wider" means anything over the phone breakpoint. Zoomed windows can be a
+   fraction of a pixel wide, so this starts at 760.02px rather than 761px. */
+@media (min-width: 760.02px) {
+  :root {
+    --text-heading: clamp(1.3125rem, .125rem + 2.6 * var(--page-vw), 3.4375rem);
+    --text-card: clamp(1.125rem, .45rem + 1.3 * var(--page-vw), 2.25rem);
+    --text-body: clamp(1.0625rem, .45rem + 1.2 * var(--page-vw), 2rem);
+    --text-nav: clamp(.875rem, .2rem + 1.2 * var(--page-vw), 1.8125rem);
+    --text-ui: clamp(1rem, .4rem + 1.1 * var(--page-vw), 1.8125rem);
+    --text-hero: clamp(1.625rem, .125rem + 3.1 * var(--page-vw), 4rem);
+    --text-title: clamp(2.75rem, .25rem + 5.7 * var(--page-vw), 6.875rem);
+    --text-tagline: var(--text-heading);
+    --text-small: clamp(.875rem, .35rem + .95 * var(--page-vw), 1.625rem);
+    --text-compact: clamp(.9375rem, .35rem + 1.05 * var(--page-vw), 1.75rem);
+    --text-button: clamp(1.0625rem, .4rem + 1.15 * var(--page-vw), 1.9375rem);
+    --text-small-heading: clamp(1.125rem, .45rem + 1.3 * var(--page-vw), 2.1875rem);
+    --text-subheading: clamp(1.25rem, .5rem + 1.45 * var(--page-vw), 2.375rem);
+    --text-large: clamp(1.375rem, .55rem + 1.65 * var(--page-vw), 2.6875rem);
+    --text-saying: clamp(1.25rem, .5rem + 1.5 * var(--page-vw), 2.5rem);
+    --text-tiny: clamp(.75rem, .3rem + .75 * var(--page-vw), 1.375rem);
+  }
+}
+
+:root[data-brand="kids"] {
+  --brand-accent: var(--color-green);
+  --testimonial-panel-image: url("../design/kids-green-panel.webp");
+  --link-hover-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%2392D644' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+:root[data-brand="adults"] {
+  --brand-accent: var(--color-pink);
+  --testimonial-panel-image: url("../design/adults-pink-panel.webp");
+  --link-hover-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%23F66DC1' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+:root[data-brand="teens"] {
+  --brand-accent: var(--color-orange);
+  --testimonial-panel-image: url("../design/teens-orange-panel.webp");
+  --link-hover-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.8 L11 2.7 L23 3.6 L35 2.4 L47 3.4 L59 2.5 L71 3.8 L83 2.8 L100 3.3' fill='none' stroke='%23FF9029' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Custom pointers are only for mouse/trackpad. Touch and text inputs remain native. */
+@media (hover: hover) and (pointer: fine) {
+  html.brand-cursor { cursor: var(--arrow-cursor, auto); }
+  html.brand-cursor :is(a, button, [role="button"]) {
+    cursor: var(--hand-cursor, pointer);
+  }
+  html.brand-cursor :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+/* Shared foundations and responsive artwork */
+/* :where() is a built-in CSS selector, not a class name. It adds no specificity,
+   so these defaults are easy for a more specific component to override. */
+
+:where(html[data-layout]) *,
+:where(html[data-layout]) *::before,
+:where(html[data-layout]) *::after {
+  box-sizing: border-box;
+}
+
+:where(html[data-layout]) {
+  background: var(--color-ink);
+}
+
+:where(html[data-layout]) body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+:where(html[data-layout]) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-to-content {
+  position: absolute;
+  top: -90px;
+  left: 10px;
+  padding: 14px;
+  z-index: 30;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+.skip-to-content:focus {
+  top: 10px;
+}
+
+.skip-to-content:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -4px;
+}
+
+/* Relative URLs in CSS start at this stylesheet, not at the HTML page. */
+/* Workshop photographs
+   Two real WebP photos sit behind the page. */
+.site {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  /* clip, not hidden: hidden would stop the home page note staying in view. */
+  overflow: clip;
+  background: var(--color-ink);
+
+  --workshop-top-image: url("../design/workshop-top.webp");
+  /* The width multiplier preserves the approved photo alignment. */
+  --top-original-height: clamp(285px, 36vw, 740px);
+  --top-photo-width: max(100vw, calc(var(--top-original-height) * 3.227799));
+  /* The photograph is 1448 x 1086, so it is drawn three quarters as tall as it is
+     wide. The fade finishes just inside its bottom edge. */
+  --top-photo-height: calc(var(--top-photo-width) * .75);
+  --top-fade-length: 360px;
+  --top-fade-end: calc(var(--top-photo-height) - 2px);
+  --top-fade-start: max(100px, var(--top-fade-end) - var(--top-fade-length));
+  --top-fade-step: calc((var(--top-fade-end) - var(--top-fade-start)) / 10);
+}
+
+.ambient-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 400px at 0 5%, var(--scene-glow-left), transparent),
+    radial-gradient(ellipse 33% 420px at 100% 4%, var(--scene-glow-right), transparent);
+}
+
+.workshop-background,
+.workshop-background-footer {
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.workshop-background {
+  top: 0;
+  height: var(--top-fade-end);
+}
+
+.workshop-background-footer {
+  bottom: 0;
+  height: var(--workshop-footer-height);
+}
+
+.workshop-background__photo,
+.workshop-background__tones,
+.workshop-background__vignette,
+.workshop-background-footer__photo,
+.workshop-background-footer__tones {
+  position: absolute;
+  inset: 0;
+}
+
+.workshop-background__photo,
+.workshop-background-footer__photo {
+  background-repeat: no-repeat;
+}
+
+/* Top: full-height fade plus a second copy to preserve the original lighting. */
+.workshop-background__photo {
+  background-image: var(--workshop-top-image);
+  background-size: var(--top-photo-width) auto;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0px, #000 var(--top-fade-start), rgba(0,0,0,.88) calc(var(--top-fade-start) + var(--top-fade-step) * 2), rgba(0,0,0,.5) calc(var(--top-fade-start) + var(--top-fade-step) * 5), rgba(0,0,0,.12) calc(var(--top-fade-start) + var(--top-fade-step) * 8), transparent var(--top-fade-end));
+  mask-image: linear-gradient(to bottom, #000 0px, #000 var(--top-fade-start), rgba(0,0,0,.88) calc(var(--top-fade-start) + var(--top-fade-step) * 2), rgba(0,0,0,.5) calc(var(--top-fade-start) + var(--top-fade-step) * 5), rgba(0,0,0,.12) calc(var(--top-fade-start) + var(--top-fade-step) * 8), transparent var(--top-fade-end));
+}
+
+.workshop-background__photo::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--top-original-height);
+  background-image: var(--workshop-top-image);
+  background-size: var(--top-photo-width) auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+}
+
+.workshop-background__tones {
+  background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--top-fade-start), transparent var(--top-fade-end));
+  mask-image: linear-gradient(to bottom, #000 var(--top-fade-start), transparent var(--top-fade-end));
+}
+
+.workshop-background__vignette {
+  background: radial-gradient(ellipse 61% 80% at 50% 44%, transparent 24%, color-mix(in srgb, var(--color-ink) 60%, transparent) 100%);
+  -webkit-mask-image: linear-gradient(#000 0%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(#000 0%, #000 85%, transparent 100%);
+}
+
+/* Footer: photo and darkening tint share the same soft upper edge. */
+.workshop-background-footer__photo,
+.workshop-background-footer__tones {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 9%, rgba(0,0,0,.5) 23%, rgba(0,0,0,.88) 36%, #000 45%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 9%, rgba(0,0,0,.5) 23%, rgba(0,0,0,.88) 36%, #000 45%, #000 100%);
+}
+
+.workshop-background-footer__photo {
+  background-image: url("../design/workshop-footer.webp");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.workshop-background-footer__tones {
+  background: color-mix(in srgb, var(--color-ink) 80%, transparent);
+}
+
+/* Cardboard stage and accessibility */
+.cardboard-stage {
+  position: relative;
+  z-index: 3;
+  padding: 13px clamp(8px, 4vw - 15px, 42px) 38px;
+}
+
+.cardboard-page {
+  position: relative;
+  max-width: var(--page-max);
+  margin: auto;
+  overflow: hidden;
+  box-shadow: 0 0 60px color-mix(in srgb, var(--color-ink) 12%, transparent);
+  /* Lets the rules inside measure the page itself (the cqw unit). */
+  container-type: inline-size;
+}
+
+/* One drawing pixel. On phones it is simply 1px. */
+.cardboard-page > *,
+.cardboard-page::before {
+  --u: 1px;
+  /* Section spacing, and the right-hand edge shared by navigation, boards and footer. */
+  --space-section: calc(52 * var(--u));
+  --page-edge: calc(56.4 * var(--u));
+}
+@media (min-width: 760.02px) {
+  .cardboard-page > *,
+  .cardboard-page::before {
+    --u: calc(100cqw / 986);
+  }
+}
+
+.cardboard-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("../design/cardboard-texture.webp") repeat;
+  background-size: calc(512 * var(--u));
+  opacity: .17;
+  pointer-events: none;
+}
+
+.cardboard-page img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Keyboard focus is a little 'you are here' sign. Ink on ivory, orange on dark photos. */
+.cardboard-page a:focus-visible,
+.cloud-replay:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-orange);
+}
+
+.paper-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Wordmark and navigation */
+.header {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(25 * var(--u));
+  /* The extra 19px keeps the wordmark clear of the navigation on every screen. */
+  height: calc(100 * var(--u) + 1.1875rem);
+  /* Right edge follows the last top feature card, not the page boundary. */
+  padding: calc(14 * var(--u) + 1.1875rem) var(--page-edge) 0 calc(47 * var(--u));
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: calc(368 * var(--u));
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(10 * var(--u)) calc(18 * var(--u));
+  color: var(--color-ivory);
+  font-size: var(--text-nav);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.navigation a {
+  display: inline-block;
+  text-shadow: 0 2px 7px var(--color-ink);
+}
+
+
+/* The Menu button and the phone headings are for narrow screens only. */
+.mobile-menu-toggle,
+.navigation-mobile-heading { display: none; }
+
+/* Desktop menus open on hover and keyboard focus. The arrow button is for
+   keyboards, screen readers and touch screens, so it stays out of sight until it
+   is focused, or until the device says it cannot hover. */
+@media (min-width: 760.02px) {
+  .navigation-group > .navigation-toggle {
+    position: absolute;
+    left: 100%;
+    width: 18px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .navigation-group > .navigation-toggle:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Enrol is already a button, so it needs no second one. */
+  .navigation-group--enrol > .navigation-toggle { display: none; }
+}
+@media (min-width: 760.02px) and (hover: none) {
+  .navigation-group:not(.navigation-group--enrol) > .navigation-toggle {
+    position: static;
+    width: 28px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.navigation-menu-label {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-shadow: 0 2px 7px var(--color-ink);
+  cursor: pointer;
+}
+.navigation-menu-label:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 5px;
+}
+.navigation-group > a.navigation-current,
+.navigation-menu-label.navigation-current { color: var(--brand-accent); }
+/* Shared one-level navigation: mobile uses the same dropdowns. */
+.navigation-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.navigation-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.navigation-toggle::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.navigation-toggle:is(:hover, :focus-visible) { color: var(--color-blue); }
+.navigation-group--adults .navigation-toggle:is(:hover, :focus-visible) { color: var(--color-pink); }
+.navigation-group--teens .navigation-toggle:is(:hover, :focus-visible) { color: var(--color-orange); }
+.navigation-toggle:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+.navigation-group.is-open .navigation-toggle::before {
+  transform: translateY(2px) rotate(225deg);
+}
+.navigation-submenu {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: -1em;
+  min-width: 12em;
+  padding-top: 12px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.navigation-group--lab .navigation-submenu,
+.navigation-group--enrol .navigation-submenu {
+  min-width: 0;
+  width: max-content;
+}
+html:not(.js) .navigation-group:hover .navigation-submenu,
+html:not(.js) .navigation-group:focus-within .navigation-submenu,
+.navigation-group.is-open .navigation-submenu {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.navigation-submenu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7px 12px;
+  background: var(--color-ink);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-ink) 35%, transparent);
+}
+.navigation .navigation-submenu a {
+  display: inline-block;
+  padding: 9px 4px;
+  color: var(--color-ivory);
+  font-size: var(--text-small);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  text-transform: none;
+  text-shadow: none;
+}
+.navigation .navigation-submenu a::after {
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 4px;
+}
+
+/* Hero and handmade mascots */
+.hero {
+  position: relative;
+  z-index: 4;
+  /* Keep the artwork clear of the next section; allow longer intros to grow. */
+  min-height: calc(344 * var(--u));
+  padding-bottom: calc(32 * var(--u));
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 50%;
+  padding-left: calc(28 * var(--u));
+}
+
+.hero-paper {
+  position: relative;
+  width: calc(433 * var(--u));
+  min-height: calc(193 * var(--u));
+  margin-top: calc(-6 * var(--u));
+  /* Keeps the title's margin inside the paper. */
+  display: flow-root;
+}
+
+/* One intro typography component for the homepage and subpage hero links. */
+.hero-description {
+  position: relative;
+  z-index: 4;
+  /* The 620px mascot canvas starts at x=371 on the 986px desktop stage. */
+  max-width: max(calc(275 * var(--u)), 13em);
+  margin: calc(10 * var(--u)) 0 0 calc(78 * var(--u));
+  color: var(--color-ivory);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Inline hero links use the same line-height and colour as the surrounding copy. */
+.hero-description .intro-link {
+  margin-top: 0;
+  color: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.hero-paper .paper-bg {
+  object-fit: fill;
+}
+
+.hero h1 {
+  position: relative;
+  width: calc(380 * var(--u));
+  margin: 0 0 0 calc(54 * var(--u));
+  padding: calc(48 * var(--u)) 0 calc(30 * var(--u));
+  color: var(--color-ink);
+  font-family: 'Architects Daughter', cursive;
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -.02em;
+  transform: rotate(-1.2deg);
+}
+
+.hero-mascots {
+  position: absolute;
+  top: calc(-89 * var(--u));
+  right: calc(-5 * var(--u));
+  z-index: 3;
+  width: calc(620 * var(--u));
+  height: auto;
+  filter: drop-shadow(calc(7 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u)) color-mix(in srgb, var(--color-ink) 40%, transparent));
+  pointer-events: none;
+}
+
+/* Shared typography and handmade paper cards
+   Section headings and card titles have separate, centralised sizes. */
+.project-label-text,
+.footer-scene__tape-text,
+.audience-card h2,
+.subpage-section__heading,
+.featured-section--subpage .subpage-intro__copy h2 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.footer-paper-card h2,
+.footer-newsletter h3,
+.lab-footer .country-ack h2 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.footer-paper-card h2,
+.footer-newsletter h3 {
+  font-size: var(--text-body);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.lab-footer .country-ack h2 {
+  font-size: var(--text-card);
+  margin: 0 0 calc(9 * var(--u));
+}
+
+.audience-card p,
+.project-copy p {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.audience-card h2,
+.footer-paper-card h2,
+.footer-newsletter h3 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.audience-card .keep-together { white-space: nowrap; }
+
+.audience-card p {
+  margin-top: calc(16 * var(--u));
+  max-width: max(calc(187 * var(--u)), 11em);
+}
+
+.audience-card,
+.footer-paper-card {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 32%;
+  min-width: 0;
+  color: var(--color-ink);
+  isolation: isolate;
+}
+
+.audience-card .paper-bg,
+.footer-paper-card .paper-bg {
+  z-index: -1;
+}
+
+/* Three static audience panels */
+.audience-cards {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: calc(9 * var(--u));
+  margin: calc(-24 * var(--u)) calc(38 * var(--u)) 0;
+}
+
+.audience-card {
+  min-height: calc(240 * var(--u));
+  /* The bottom padding is the arrow's space. */
+  padding: calc(42 * var(--u)) calc(32 * var(--u)) calc(52 * var(--u)) calc(34 * var(--u));
+  cursor: var(--hand-cursor, pointer);
+}
+
+
+/* Hand-drawn go arrows, independently clickable from the headings. */
+.audience-card-arrow {
+  position: absolute;
+  right: calc(26 * var(--u));
+  bottom: calc(20 * var(--u));
+  z-index: 1;
+  display: block;
+  width: calc(72 * var(--u));
+  height: calc(30 * var(--u));
+  color: var(--color-ink);
+}
+
+.audience-card-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.audience-card:is(:hover, :focus-within) .audience-card-arrow {
+  color: var(--color-blue);
+}
+
+/* Current project and photographic collage */
+.featured-section {
+  position: relative;
+  z-index: 6;
+  min-height: calc(405 * var(--u));
+  /* The photo protrudes 26px above this row: preserve 52px of visible
+     space after the preceding Coolest Projects board. */
+  margin: calc(var(--space-section) + calc(26 * var(--u))) calc(35 * var(--u)) 0 calc(39 * var(--u));
+}
+
+.project-panel {
+  position: absolute;
+  top: calc(26 * var(--u));
+  left: 0;
+  width: calc(420 * var(--u));
+  height: calc(100% - calc(35 * var(--u)));
+  opacity: .97;
+}
+
+.project-copy {
+  position: relative;
+  z-index: 3;
+  width: calc(375 * var(--u));
+  padding: calc(85 * var(--u)) 0 calc(40 * var(--u)) calc(42 * var(--u));
+  color: var(--color-ivory);
+}
+
+/* The two homepage blue tape labels share exactly the same base artwork size. */
+.project-label,
+.footer-scene__tape {
+  width: calc(354 * var(--u));
+  height: calc(64.053 * var(--u));
+}
+
+.project-label {
+  position: absolute;
+  top: calc(5.621 * var(--u));
+  left: 0;
+}
+
+/* Paper label headings share the same desktop typography and orientation. */
+.project-label-text,
+.footer-scene__tape-text {
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+}
+.project-label-text {
+  margin: 0;
+  position: absolute;
+  top: calc(22 * var(--u));
+  left: calc(39 * var(--u));
+  color: var(--color-ink);
+}
+
+.project-copy p {
+  max-width: calc(300 * var(--u));
+  margin: 0;
+}
+
+.photo-collage {
+  position: absolute;
+  top: calc(-26 * var(--u));
+  left: calc(389 * var(--u));
+  width: calc(555 * var(--u));
+  height: calc(375 * var(--u));
+  margin: 0;
+  transform: rotate(7deg);
+}
+
+.featured-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.featured-photo {
+  position: absolute;
+  top: 16%;
+  left: 10.6%;
+  z-index: 1;
+  width: 83%;
+  height: 74%;
+  object-fit: cover;
+  transform: rotate(-4.3deg);
+}
+
+/* Three smaller information panels */
+.footer-paper-cards {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  gap: calc(12 * var(--u));
+  /* Match the visible right edge of the top three cards (56.4px from the page edge). */
+  margin: calc(40 * var(--u)) calc(44.3 * var(--u)) 0 calc(39 * var(--u));
+}
+
+
+/* Closing scene, blue information cards and legal footer.
+   The bright tape blue is painted into the artwork, so it is not a colour variable. */
+
+.footer-scene {
+  position: relative;
+  z-index: 7;
+  /* The label sits 25px above the board. Measure the intended 52px
+     gap from the feature cards to that visible label, not the board box. */
+  margin: calc(var(--space-section) + calc(25 * var(--u))) var(--page-edge) 0 calc(39 * var(--u));
+}
+
+.footer-scene__board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-areas: "sign";
+  align-items: center;
+  filter: drop-shadow(calc(6 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) color-mix(in srgb, var(--color-ink) 28%, transparent));
+}
+
+/* The frayed blue tape behind the closing-scene heading. The picture has no
+   lettering: the heading on top is real, selectable text. */
+.footer-scene__tape {
+  grid-area: sign;
+  position: absolute;
+  z-index: 2;
+  top: calc(24 * var(--u));
+  left: 0;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Live lettering on the tape (the original blue image contains no text). */
+.footer-scene__tape-text {
+  margin: 0;
+  grid-area: sign;
+  position: absolute;
+  z-index: 3;
+  top: calc(-8.93 * var(--u));
+  left: calc(39 * var(--u));
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+/* Shared nine-slice blackboard artwork. The frame and its cardboard trim
+   stay intact as each panel expands with its own content. */
+.footer-scene__board::before,
+.lab-footer .country-ack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: solid transparent;
+  border-width: clamp(calc(18 * var(--u)), 2.2vw, calc(40 * var(--u))) clamp(calc(22 * var(--u)), 3.1vw, calc(56 * var(--u)));
+  border-image-source: url("../design/footer-dark-paper.webp");
+  border-image-slice: 92 140 92 140 fill;
+  border-image-width: 1;
+  border-image-repeat: stretch round;
+  filter: brightness(1.15);
+}
+
+.footer-scene__board::before {
+  z-index: 0;
+}
+
+.footer-scene__content {
+  grid-area: sign;
+  position: relative;
+  z-index: 3;
+  justify-self: start;
+  align-self: start;
+  /* Position the photo and copy equally beneath the blue label. */
+  margin-top: calc(54.08 * var(--u));
+  margin-bottom: calc(43 * var(--u));
+  width: 91.6%;
+  margin-left: 4.2%;
+  color: var(--color-ivory);
+  text-align: left;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "photo text";
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+/* Photo frame: a narrow ivory photo print over a slightly offset
+   corrugated cardboard back. No masking tape or decorative corners.
+   This is reusable around other site photographs. */
+.footer-scene__photo {
+  grid-area: photo;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.photo-frame--cardboard-offset {
+  position: relative;
+  isolation: isolate;
+  padding: calc(8 * var(--u));
+  background: var(--color-ivory);
+  box-shadow: 1px calc(3 * var(--u)) calc(5 * var(--u)) color-mix(in srgb, var(--color-ink) 29%, transparent);
+  transform: rotate(-.6deg);
+}
+
+/* The cloud keeps the photo print's original proportions, padding and tilt.
+   Its poster is restored after playback, without shifting the frame. */
+.photo-frame--cardboard-offset > .cloud-replay {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1749 / 1007;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: var(--hand-cursor, pointer);
+}
+
+.cloud-replay__video,
+.cloud-replay__poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cloud-replay__poster {
+  z-index: 1;
+}
+
+.cloud-replay.is-playing .cloud-replay__poster {
+  visibility: hidden;
+}
+
+/* Sound is opt-in; the label remains available during silent previews. */
+.cloud-replay__sound-label {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font: 700 var(--text-small)/1.2 'Atkinson Hyperlegible', sans-serif;
+  pointer-events: none;
+}
+
+
+.photo-frame--cardboard-offset::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-3 * var(--u)) calc(-11 * var(--u)) calc(-10 * var(--u)) calc(3 * var(--u));
+  border: 1px solid rgba(76,44,18,.36);
+  background-color: #B98453;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(69,38,19,.16) 0 1px, rgba(255,223,172,.13) 2px 4px, transparent 5px 8px),
+    repeating-linear-gradient(0deg, rgba(70,40,20,.10) 0 1px, transparent 1px 5px),
+    linear-gradient(125deg, #D1A06E, #AA7546 75%, #956038);
+  box-shadow: calc(2 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)) color-mix(in srgb, var(--color-ink) 30%, transparent);
+  transform: rotate(.8deg);
+}
+
+/* Match the Projects paragraph typography without narrowing the footer column. */
+.footer-scene__content p {
+  grid-area: text;
+  margin: 0;
+  max-width: calc(570 * var(--u));
+}
+
+.intro-link {
+  display: inline-block;
+  margin-top: 18px;
+  line-height: 1.4;
+}
+
+/* Footer card copy and Country acknowledgement share one type token.
+   Spacing and line-height remain specific to each component. */
+.footer-card-links,
+.footer-card-address,
+.footer-newsletter,
+.lab-footer .country-ack p {
+  font-size: var(--text-small);
+}
+
+/* The three blue footer cards share one height, so their edges line up. */
+.footer-nav-cards .footer-nav-card {
+  /* The tallest card sets the height of all three. Its bottom padding holds the
+     46px that the Acknowledgement overlaps, plus 24px of clear paper. */
+  padding: calc(50 * var(--u)) calc(32 * var(--u)) calc(70 * var(--u)) calc(34 * var(--u));
+}
+
+.footer-nav-card h2,
+.footer-newsletter h3 {
+  margin: 0 0 calc(8 * var(--u));
+  color: inherit;
+}
+
+.footer-card-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(3 * var(--u));
+  line-height: 1.35;
+}
+/* Each audience has a title and two links on the next line. */
+.footer-card-links > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(5 * var(--u));
+}
+.footer-card-links > div > strong { display: block; }
+.footer-card-links > div > div > span[aria-hidden="true"] { white-space: nowrap; }
+
+:is(.footer-card-links a, .footer-newsletter button),
+.footer-legal-links a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Keep policy links easy to activate (WCAG 2.2 target-size baseline). */
+.footer-legal-links a {
+  min-height: 24px;
+  padding-bottom: 2px;
+}
+
+.footer-card-address {
+  font-style: normal;
+}
+.footer-card-links a { font-size: inherit; }
+
+/* Compact footer newsletter. */
+.footer-newsletter {
+  margin-top: calc(20 * var(--u));
+  line-height: 1.35;
+}
+.footer-newsletter label {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  min-height: calc(25 * var(--u));
+  border-bottom: 2px solid var(--color-ink);
+}
+.footer-newsletter input,
+.footer-newsletter button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.footer-newsletter input {
+  min-height: 24px;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 2px 4px;
+}
+/* Keep browser-autofilled text on the paper rather than a coloured input box. */
+.footer-newsletter input:is(:autofill, :-webkit-autofill) {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+}
+.footer-newsletter button {
+  margin: 2px 0 0;
+  padding: 0;
+}
+.footer-newsletter :is(input, button):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.footer-newsletter output { display: block; }
+
+.footer-email {
+  /* Not a live link until the address is active. */
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+/* The Acknowledgement of Country tucks up over the foot of the blue cards. */
+.site-footer > .lab-footer {
+  position: relative;
+  z-index: 9;
+  margin: calc(-46 * var(--u)) var(--page-edge) 0 calc(39 * var(--u));
+  color: var(--color-ivory);
+}
+
+.lab-footer .country-ack {
+  position: relative;
+  min-height: 0;
+  padding: calc(26 * var(--u)) calc(34 * var(--u)) calc(24 * var(--u));
+  background: none;
+  isolation: isolate;
+}
+
+/* Country uses the same artwork, but behind its content. */
+.lab-footer .country-ack::before {
+  z-index: -1;
+}
+
+.lab-footer .country-ack__mascot {
+  position: absolute;
+  right: calc(20 * var(--u));
+  bottom: calc(8 * var(--u));
+  z-index: 1;
+  width: calc(118 * var(--u));
+  height: auto;
+  pointer-events: none;
+}
+
+
+.lab-footer .country-ack p {
+  width: 80%;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Copyright, wordmark and founder credit anchor left. Policy links
+   anchor right, extended to the visible blue-card edge. */
+.lab-footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(10 * var(--u)) calc(24 * var(--u));
+  /* Stretch the right edge so the policy links line up with the painted
+     edge of the blue cards. */
+  margin: calc(60 * var(--u)) calc(-12.1 * var(--u)) 0 0;
+  padding: 0 0 calc(24 * var(--u));
+  font-size: var(--text-tiny);
+  line-height: 1.4;
+}
+
+.lab-footer .footer-wordmark {
+  display: block;
+  width: calc(88 * var(--u));
+}
+
+.lab-footer .footer-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-footer .footer-founder-credit {
+  white-space: nowrap;
+  letter-spacing: -.012em;
+}
+
+.lab-footer .footer-legal-links,
+.lab-footer .footer-legal-signature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lab-footer .footer-legal-links {
+  justify-content: flex-end;
+  gap: calc(12 * var(--u));
+  margin-left: auto;
+}
+
+.lab-footer .footer-legal-signature {
+  justify-content: flex-start;
+  gap: calc(4 * var(--u));
+}
+
+.lab-footer .footer-legal-separator {
+  margin: 0 calc(7 * var(--u)) 0 calc(5 * var(--u));
+  opacity: .8;
+}
+
+.lab-footer .footer-copyright {
+  white-space: nowrap;
+}
+
+/* The hand-drawn underline.
+   Block links draw it on ::after with a mask, so any palette colour can fill it.
+   Links inside paragraphs use a background image instead (further down),
+   because an ::after line cannot wrap onto a second line.
+   Hover and keyboard-focus changes are immediate; the words keep their colour. */
+.navigation a,
+.navigation-menu-label,
+.footer-legal-links a,
+.intro-link,
+:is(.footer-card-links a, .footer-newsletter button),
+.audience-card h2 a,
+.subpage-section__option a {
+  position: relative;
+}
+
+.navigation a::after,
+.navigation-menu-label::after,
+.footer-legal-links a::after,
+.intro-link::after,
+:is(.footer-card-links a, .footer-newsletter button)::after,
+.audience-card h2 a::after,
+.subpage-section__option a::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 5px;
+  background-color: var(--link-underline-rest, var(--color-ivory));
+  -webkit-mask: var(--link-squiggle-mask) left bottom / 100% 100% no-repeat;
+  mask: var(--link-squiggle-mask) left bottom / 100% 100% no-repeat;
+}
+
+/* The navigation and policy squiggle appears only on hover/focus. */
+.navigation a::after,
+.navigation-menu-label::after,
+.footer-legal-links a::after {
+  bottom: -4px;
+  height: 7px;
+  opacity: 0;
+}
+.navigation a:is(:hover, :focus-visible)::after,
+.navigation-menu-label:is(:hover, :focus-visible)::after {
+  background-color: var(--color-blue);
+  opacity: 1;
+}
+.footer-legal-links a:is(:hover, :focus-visible)::after {
+  background-color: var(--brand-accent);
+  opacity: 1;
+}
+/* The same category-coloured navigation hover applies on every page. */
+.navigation-group--kids a:is(:hover, :focus-visible)::after {
+  background-color: var(--color-green);
+}
+.navigation-group--adults a:is(:hover, :focus-visible)::after {
+  background-color: var(--color-pink);
+}
+.navigation-group--teens a:is(:hover, :focus-visible)::after {
+  background-color: var(--color-orange);
+}
+
+/* Links inside paragraphs: the squiggle is a background image, so each wrapped
+   line gets its own underline. */
+.footer-scene__content p a,
+.subpage-section__copy p a,
+.home-messenger__link {
+  background-image: var(--squiggle-ivory);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 5px;
+  padding-bottom: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.footer-scene__content p a:is(:hover, :focus-visible),
+.subpage-section__copy p a:is(:hover, :focus-visible) {
+  background-image: var(--link-hover-squiggle);
+}
+
+/* Block-like page links tuck the underline closer to the words. */
+.intro-link::after,
+:is(.footer-card-links a, .footer-newsletter button)::after {
+  bottom: 2px;
+}
+:is(.footer-card-links a, .footer-newsletter button) {
+  min-height: 24px;
+}
+
+/* On the blue paper cards, use ink at rest and ivory on hover. */
+.footer-nav-cards :is(.footer-card-links a, .footer-newsletter button)::after,
+.audience-card h2 a::after {
+  background-color: var(--color-ink);
+}
+
+.intro-link:is(:hover, :focus-visible)::after,
+:is(.footer-card-links a, .footer-newsletter button):is(:hover, :focus-visible)::after,
+.audience-card h2 a:is(:hover, :focus-visible)::after,
+.subpage-section__option a:is(:hover, :focus-visible)::after {
+  background-color: var(--brand-accent);
+}
+
+.footer-nav-cards :is(.footer-card-links a, .footer-newsletter button):is(:hover, :focus-visible)::after {
+  background-color: var(--color-ivory);
+}
+
+/* Each paper drawing has a different amount of empty space above it.
+   These offsets line up the painted edges. */
+.audience-card:nth-child(1) .paper-bg {
+  top: 10.01112%;
+  height: 89.4327%;
+}
+.audience-card:nth-child(2) .paper-bg {
+  top: 8.93271%;
+  height: 90.71926%;
+}
+.audience-card:nth-child(3) .paper-bg {
+  top: 8.69565%;
+  height: 90.94203%;
+}
+/* Artwork offsets follow Get making, Explore, Find us. */
+.footer-nav-card:nth-child(2) .paper-bg {
+  top: 8.69565%;
+  height: 90.94203%;
+}
+.footer-nav-card:nth-child(3) .paper-bg {
+  top: 11.33896%;
+  height: 88.66104%;
+}
+
+/* Desktop composition (mobile adjustments live in mobile.css). */
+@media (min-width: 760.02px) {
+  .navigation a::after,
+  .navigation-menu-label::after,
+  .footer-legal-links a::after { bottom: -.25em; height: .45em; }
+  .intro-link::after,
+  :is(.footer-card-links a, .footer-newsletter button)::after,
+  .audience-card h2 a::after,
+  .subpage-section__option a::after { height: .3em; }
+  .footer-scene__content p a,
+  .subpage-section__copy p a,
+  .home-messenger__link { background-size: 100% .3em; }
+
+
+  /* The painted frame of the dark boards keeps its proportion to the page. */
+  .footer-scene__board::before,
+  .lab-footer .country-ack::before,
+  .subpage-board::before { border-width: calc(31 * var(--u)) calc(43 * var(--u)); }
+
+  /* Each paper picture has some empty space above its painted edge. Cards can now
+     grow taller, so that space is measured in drawing units, not percentages. */
+  .audience-card:nth-child(1) .paper-bg { top: calc(24 * var(--u)); height: calc(100% - 25 * var(--u)); }
+  .audience-card:nth-child(2) .paper-bg { top: calc(21.4 * var(--u)); height: calc(100% - 22 * var(--u)); }
+  .audience-card:nth-child(3) .paper-bg { top: calc(20.9 * var(--u)); height: calc(100% - 21.5 * var(--u)); }
+  .footer-nav-card:nth-child(1) .paper-bg { top: calc(34 * var(--u)); height: calc(100% - 35 * var(--u)); }
+  .footer-nav-card:nth-child(2) .paper-bg { top: calc(26 * var(--u)); height: calc(100% - 27 * var(--u)); }
+  .footer-nav-card:nth-child(3) .paper-bg { top: calc(33 * var(--u)); height: calc(100% - 33 * var(--u)); }
+
+  .hero-copy {
+    padding-top: calc(49 * var(--u));
+  }
+  .lab-footer .country-ack {
+    margin-inline: calc(-6 * var(--u));
+    padding-inline: calc(40 * var(--u));
+  }
+
+  /* Both blackboard panels use the same nine-slice artwork with transparent
+     edges. Align their painted sides to the coloured card guides without
+     changing the width or positioning of either content box. */
+  .footer-scene__board::before,
+  .lab-footer .country-ack::before {
+    left: calc(-21 * var(--u));
+    right: calc(-21 * var(--u));
+  }
+
+  /* Centre Q in the last fifth of the padded content width.
+     The panel has 40px horizontal padding: 40px + 90% of its
+     inner width is equivalent to 90% of the panel minus 32px. */
+  .lab-footer .country-ack__mascot {
+    right: auto;
+    left: calc(90% - calc(32 * var(--u)));
+    transform: translateX(-50%);
+  }
+  .navigation {
+    position: absolute;
+    top: 0;
+    right: var(--page-edge);
+  }
+  .footer-scene__tape { top: calc(-25.31 * var(--u)); }
+}
+
+/* Shared subpage layout */
+:where(html[data-layout="subpage"]) .hero h1 {
+  width: calc(338 * var(--u));
+  padding-top: calc(43 * var(--u));
+  font-family: 'Architects Daughter', cursive;
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  transform: rotate(-1.2deg);
+}
+:where(html[data-layout="subpage"]) :is(h2, h4, h5, h6, .hero-title) {
+  display: block;
+  text-transform: uppercase;
+}
+:where(html[data-layout="subpage"]) h3 {
+  color: var(--brand-accent);
+  text-transform: none;
+}
+/* Reusable exception for article titles that are deliberately sentence case. */
+.subpage-intro__heading--sentence-case {
+  text-transform: none;
+}
+.hero-tagline {
+  display: block;
+  max-width: calc(315 * var(--u));
+  margin-top: -.24em;
+  font-size: var(--text-tagline);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+
+.hero + .featured-section--subpage {
+  margin-top: calc(-24 * var(--u));
+}
+
+.featured-section--subpage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.featured-section--subpage .photo-collage {
+  position: relative;
+  top: calc(86 * var(--u));
+  left: auto;
+  grid-column: 1;
+  grid-row: 1;
+  width: 80%;
+  height: auto;
+  aspect-ratio: 700 / 516;
+  margin-inline: auto;
+  transform: none; 
+}
+.featured-section--subpage .featured-photo {
+  top: 7%;
+  left: 3%;
+  width: 91.5%;
+  height: 85%;
+  transform: none;
+}
+/* Share the homepage Cloud replay, fitted inside the existing subpage mat. */
+.featured-section--subpage .featured-photo.cloud-replay {
+  top: 9%;
+  left: 5%;
+  width: 88%;
+  height: 80%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-ink);
+  cursor: var(--hand-cursor, pointer);
+}
+.featured-section--subpage .cloud-replay__video,
+.featured-section--subpage .cloud-replay__poster {
+  object-fit: contain;
+}
+/* Subpage introduction: a paper card beside the photo, in two columns. */
+.featured-section--subpage .subpage-intro {
+  position: relative;
+  isolation: isolate;
+  left: calc(-45 * var(--u));
+  grid-column: 2;
+  grid-row: 1;
+  min-height: calc(405 * var(--u));
+}
+.featured-section--subpage .subpage-intro__art {
+  position: absolute;
+  inset: calc(26 * var(--u)) 0 calc(33 * var(--u));
+  z-index: 0;
+  width: 100%;
+  height: calc(100% - calc(59 * var(--u)));
+  pointer-events: none;
+}
+.featured-section--subpage .subpage-intro__copy {
+  position: relative;
+  z-index: 1;
+  padding: calc(79 * var(--u)) calc(44 * var(--u)) calc(58 * var(--u));
+  color: var(--color-ink);
+}
+.featured-section--subpage .subpage-intro__copy h2 {
+  margin: 0;
+}
+.featured-section--subpage .subpage-intro__copy p {
+  margin: calc(8 * var(--u)) 0 0;
+}
+.featured-section--subpage .subpage-intro__copy .intro-link {
+  --link-underline-rest: var(--color-ink);
+}
+
+.subpage-board {
+  position: relative;
+  z-index: 6;
+  isolation: isolate;
+  margin: calc(30 * var(--u)) var(--page-edge) 0 calc(39 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+  padding: calc(17 * var(--u)) calc(23 * var(--u)) calc(56 * var(--u));
+  color: var(--color-ivory);
+}
+.subpage-board::before {
+  content: "";
+  position: absolute;
+  inset: calc(22 * var(--u)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  border: solid transparent;
+  border-width: clamp(calc(18 * var(--u)), 2.2vw, calc(40 * var(--u))) clamp(calc(22 * var(--u)), 3.1vw, calc(56 * var(--u)));
+  border-image-source: url("../design/footer-dark-paper.webp");
+  border-image-slice: 92 140 92 140 fill;
+  border-image-width: 1;
+  border-image-repeat: stretch round;
+  filter: brightness(1.15);
+}
+.subpage-section {
+  position: relative;
+  z-index: 1;
+  padding: calc(87 * var(--u)) calc(45 * var(--u)) calc(17 * var(--u)) calc(37 * var(--u));
+}
+/* These modifiers are reusable by any subpage; headings and artwork stay shared. */
+.subpage-section.subpage-section--tight-end {
+  padding-bottom: 0;
+}
+.subpage-section.subpage-section--plain {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.subpage-section__tape {
+  position: absolute;
+  z-index: 2;
+  top: calc(5.621 * var(--u));
+  left: 0;
+  width: calc(354 * var(--u));
+  height: calc(64.053 * var(--u));
+}
+.subpage-section__heading {
+  position: absolute;
+  z-index: 3;
+  top: calc(22 * var(--u));
+  left: calc(39 * var(--u));
+  margin: 0;
+  color: var(--color-ink);
+  transform: rotate(-1.2deg);
+}
+.subpage-section__copy {
+  position: relative;
+  width: 66.6667%;
+}
+.subpage-section__copy > p,
+.subpage-section__option p {
+  margin: 0 0 calc(16 * var(--u));
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.subpage-section__copy > p:last-child,
+.subpage-section__option p:last-of-type {
+  margin-bottom: 0;
+}
+.subpage-section__copy > p:first-child:not(:where(.subpage-board--article p)) {
+  font-weight: 700;
+}
+.subpage-section__option + p { margin-top: calc(16 * var(--u)); }
+.subpage-section__option + .subpage-section__option {
+  margin-top: calc(30 * var(--u));
+}
+.subpage-section__option h3 {
+  margin: 0 0 calc(10 * var(--u));
+  font-size: var(--text-subheading);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.subpage-section__option a {
+  display: inline-block;
+  margin-top: calc(13 * var(--u));
+  padding-bottom: calc(3 * var(--u));
+  font-size: var(--text-ui);
+  line-height: 1.4;
+  font-weight: 700;
+}
+/* Linked H3s reuse the approved squiggle without shrinking heading text. */
+.subpage-section__option h3 a {
+  margin-top: 0;
+  padding-bottom: calc(2 * var(--u));
+  color: inherit;
+  font: inherit;
+}
+.subpage-section__option a::after {
+  bottom: -2px;
+  height: 6px;
+}
+
+.subpage-section:has(> .subpage-art) {
+  min-height: 0;
+}
+/* Reserve only the height actually needed by each floating device, rather
+   than imposing 385px on every question. Text can expand these naturally. */
+.subpage-section:has(> .subpage-art--clockwise) { min-height: calc(365 * var(--u)); }
+.subpage-section:has(> .subpage-art--level) { min-height: calc(320 * var(--u)); }
+.subpage-section:has(> .subpage-art--counterclockwise) { min-height: calc(425 * var(--u)); }
+.subpage-section:has(> .subpage-art--landscape) { min-height: calc(318 * var(--u)); }
+.subpage-section.subpage-section--natural-height { min-height: 0; }
+.subpage-art {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: calc(25 * var(--u));
+  display: grid;
+  justify-items: center;
+  gap: calc(2 * var(--u));
+  width: calc(212 * var(--u));
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-ivory);
+  text-align: center;
+  transform: translateY(-50%) rotate(var(--frame-tilt, 5deg));
+}
+.subpage-art--clockwise {
+  right: calc(28 * var(--u));
+  width: calc(262 * var(--u));
+  --frame-tilt: 7deg;
+}
+.subpage-art--level {
+  right: calc(12 * var(--u));
+  width: calc(262 * var(--u));
+  --frame-tilt: 2deg;
+}
+.subpage-art--counterclockwise {
+  right: calc(30 * var(--u));
+  width: calc(262 * var(--u));
+  --frame-tilt: -4deg;
+}
+.subpage-art--landscape {
+  right: calc(-55 * var(--u));
+  width: calc(288 * var(--u));
+  --frame-tilt: 5deg;
+}
+/* Only the interactive map is almost level; mascot artwork keeps its tilt. */
+.subpage-art--landscape:has(.subpage-art__media--map) {
+  --frame-tilt: 1.5deg;
+}
+
+.subpage-art__media {
+  display: block;
+  width: 100%;
+}
+.subpage-art__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The map sits inside the opening of a mascot picture frame. */
+.subpage-art__media--map,
+.photo-collage--map {
+  position: relative;
+}
+.subpage-art__media--map iframe,
+.photo-collage--map iframe {
+  position: absolute;
+  top: 6.7%;
+  right: 5.9%;
+  bottom: 9.1%;
+  left: 3.9%;
+  width: 90.2%;
+  height: 84.2%;
+  border: 0;
+}
+/* A normal directions link, visually overlaid without blocking the map. */
+.subpage-art__media--map > a,
+.photo-collage--map > a {
+  position: absolute;
+  z-index: 1;
+  top: 9%;
+  right: 8%;
+  min-height: calc(34 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  padding: calc(7 * var(--u)) calc(10 * var(--u));
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-size: var(--text-tiny);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 1px calc(2 * var(--u)) calc(4 * var(--u)) color-mix(in srgb, var(--color-ink) 25%, transparent);
+}
+.subpage-art__media--map > a:is(:hover, :focus-visible),
+.photo-collage--map > a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage-callout {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  width: 66.6667%;
+  margin: 0 0 0 calc(37 * var(--u));
+  padding: calc(42 * var(--u)) calc(57 * var(--u)) calc(43 * var(--u));
+
+  color: var(--color-ink);
+}
+.subpage-callout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: calc(40 * var(--u)) solid transparent;
+  border-image-source: var(--testimonial-panel-image);
+  border-image-slice: 130 140 130 140 fill;
+  border-image-width: calc(40 * var(--u)) calc(43 * var(--u));
+  border-image-repeat: stretch;
+}
+.subpage-callout__body {
+  width: 100%;
+}
+.subpage-callout__quote {
+  margin: 0;
+}
+.subpage-callout__quote p {
+  margin: 0 0 calc(19 * var(--u));
+  font-size: var(--text-subheading);
+  font-weight: 700;
+  line-height: 1.46;
+}
+.subpage-callout__quote cite {
+  font-size: var(--text-compact);
+  line-height: 1.4;
+  font-style: normal;
+  font-weight: 700;
+}
+.subpage-callout + .subpage-section {
+  margin-top: calc(26 * var(--u));
+}
+:where(html[data-layout="subpage"]) .footer-paper-cards {
+  margin-top: calc(54 * var(--u));
+}
+
+/* The first Kit & Code image intentionally floats into the preceding text. */
+.subpage-art--raised {
+  top: calc(-145 * var(--u));
+  transform: rotate(var(--frame-tilt, 5deg));
+}
+
+
+/* A framed video is its own reusable component, never a disguised testimonial. */
+
+.project-video__frame {
+  width: 100%;
+  margin: 0;
+}
+.project-video__frame iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  max-width: 100%;
+}
+.subpage-art > .photo-frame--cardboard-offset {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* Article subheadings. */
+.subpage-section__subheading {
+  margin: 0 0 calc(18 * var(--u));
+  color: var(--brand-accent);
+  font-size: var(--text-large);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+
+/* A reusable editorial lead paragraph. */
+.subpage-section__copy > .subpage-lead {
+  margin-bottom: calc(22 * var(--u));
+  color: var(--color-ivory);
+  font-size: var(--text-large);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Blue-rule blockquote: reuse the approved palette and typography. */
+.quote-blue-rule {
+  margin: calc(10 * var(--u)) 0 calc(24 * var(--u));
+  padding: calc(3 * var(--u)) 0 calc(3 * var(--u)) calc(22 * var(--u));
+  border-left: 5px solid var(--color-blue);
+  color: var(--color-ivory);
+}
+
+.quote-blue-rule p {
+  margin: 0;
+  font-size: var(--text-subheading);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.quote-blue-rule cite {
+  display: block;
+  margin-top: calc(16 * var(--u));
+  font-size: var(--text-small);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+
+/* Forms: one shared editorial layout for every audience.
+   Controls and desktop geometry live here; phone-only changes in mobile.css.
+   Preview forms never transmit or store information. */
+
+.studio-form { margin: 0; }
+.form-field, .form-fieldset {
+  display: block;
+  min-width: 0;
+  margin: 0 0 calc(17 * var(--u));
+  padding: 0;
+  border: 0;
+}
+.studio-form label:not(.form-choice), .studio-form legend {
+  display: block;
+  margin: 0 0 calc(7 * var(--u));
+  color: var(--color-ink);
+  font-size: var(--text-ui);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.studio-form legend { padding: 0; }
+/* :where() adds no weight, so the textarea and error rules below can override this one. */
+.studio-form :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  display: block;
+  width: 100%;
+  min-height: 3em;
+  padding: .625em .75em;
+  border: 2px solid var(--color-ink);
+  border-radius: 5px;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-ui);
+}
+.studio-form textarea {
+  min-height: 6.125em;
+  resize: vertical;
+}
+.studio-form :is(input,select,textarea,button):focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+.studio-form :is(input,select,textarea)[aria-invalid="true"] { border-color: var(--color-error); }
+.form-hint {
+  margin: calc(5 * var(--u)) 0 calc(8 * var(--u));
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 calc(14 * var(--u));
+}
+.form-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(11 * var(--u));
+  margin: 0 0 calc(11 * var(--u));
+  font-size: var(--text-compact);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.form-choice :is(input[type="checkbox"],input[type="radio"]) {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-accent);
+}
+@media (min-width: 760.02px) {
+  /* On wider screens a tick box follows the size of the words beside it. */
+  .form-choice :is(input[type="checkbox"],input[type="radio"]) {
+    width: 1.25em;
+    height: 1.25em;
+    flex-basis: 1.25em;
+    font-size: inherit;
+  }
+}
+.form-choice span { flex: 1; }
+.form-choice a, .form-hint a, .form-summary a {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 3px;
+}
+.studio-form button {
+  font: 700 var(--text-button)/1.2 'Atkinson Hyperlegible',Arial,sans-serif;
+  cursor: pointer;
+}
+.form-submit {
+  display: block;
+  width: 100%;
+  min-height: 51px;
+  padding: 13px 19px;
+  margin-top: 20px;
+  border: 2px solid var(--color-ink);
+  border-radius: 5px;
+  background: var(--brand-accent);
+  color: var(--color-ink);
+  text-align: center;
+}
+.form-submit:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.form-quiet-button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-ink);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--u));
+  align-items: center;
+  margin-top: calc(15 * var(--u));
+}
+.form-actions .form-submit {
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+.form-alert {
+  display: block;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-left: 5px solid var(--color-error);
+  background: #fceae6;
+  color: var(--color-error-text);
+  font-size: var(--text-compact);
+  font-weight: 700;
+}
+.form-done[hidden], .studio-form[hidden] { display: none; }
+/* An error message sits right beside the question it is about. */
+.studio-form .form-alert { margin: 6px 0 12px; }
+/* Follow-up questions are grouped in a fieldset so JavaScript can switch them off together.
+   It should not look like a box: its questions space themselves as if it weren't there. */
+.form-conditional {
+  display: contents;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.form-child {
+  border-top: 2px dashed #bbb6b9;
+  padding-top: calc(17 * var(--u));
+  margin-top: calc(18 * var(--u));
+}
+.form-summary {
+  border-top: 1px solid #b7b2b7;
+  padding: 12px 0;
+  font-size: var(--text-ui);
+  overflow-wrap: anywhere;
+}
+.form-summary strong { display: block; }
+.form-done { padding: 12px 0; }
+.form-done p { font-size: var(--text-button); }
+
+/* Preserve the HTML hidden attribute after form button styling. */
+.studio-form [hidden] { display: none; }
+
+
+/* Form board: the shared form beside a paper note, with a mascot overlapping it. */
+.form-board .form-board__section { padding-bottom: calc(55 * var(--u)); }
+.form-board__grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.55fr) minmax(calc(235 * var(--u)),.9fr);
+  gap: calc(36 * var(--u));
+  align-items: start;
+}
+.form-board .form-board__form-column {
+  width: 100%;
+  min-width: 0;
+}
+.form-board .form-board__form-column > p:first-child { font-weight: 400; }
+.form-board__intro {
+  margin: 0 0 calc(17 * var(--u));
+  color: var(--color-ivory);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.form-board__intro strong { color: var(--brand-accent); }
+.form-board__form-title {
+  margin: calc(18 * var(--u)) 0 calc(9 * var(--u));
+  font-size: var(--text-large);
+  letter-spacing: -.025em;
+}
+.form-board .studio-form label:not(.form-choice),
+.form-board .studio-form legend,
+.form-board .form-hint,
+.form-board .form-done,
+.form-board .form-done p,
+.form-board .form-choice,
+.form-board .form-choice a,
+.form-board__other a { color: var(--color-ivory); }
+.form-board .form-child { border-top-color: rgba(247,244,235,.55); }
+.form-board .form-quiet-button {
+  border-color: var(--color-ivory);
+  color: var(--color-ivory);
+}
+.form-board .form-quiet-button:hover { background: rgba(247,244,235,.12); }
+.form-board .form-summary {
+  border-color: rgba(247,244,235,.4);
+  color: var(--color-ivory);
+}
+.form-board .form-actions { margin-bottom: calc(15 * var(--u)); }
+.form-board .form-submit { margin-top: calc(14 * var(--u)); }
+.form-board__other {
+  margin: calc(22 * var(--u)) 0 0;
+  font-size: var(--text-compact);
+  line-height: 1.5;
+}
+.form-note {
+  min-width: 0;
+  align-self: stretch;
+}
+.form-note__sticky {
+  position: sticky;
+  top: calc(32 * var(--u));
+  display: flex;
+  justify-content: center;
+}
+.form-note__paper {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(325 * var(--u)));
+  min-height: calc(325 * var(--u));
+  margin: calc(19 * var(--u)) calc(12 * var(--u)) calc(50 * var(--u)) 0;
+  padding: calc(38 * var(--u)) calc(24 * var(--u)) calc(186 * var(--u));
+  background: transparent;
+  color: var(--color-ink);
+  transform: rotate(2deg);
+}
+/* The note's paper is a decorative picture stretched behind the words. */
+.form-note__paper-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.form-note__quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: calc(28 * var(--u)) 0 0;
+}
+.form-note__quote::before, .form-note__quote::after {
+  position: absolute;
+  color: var(--color-ink);
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: calc(94 * var(--u));
+  line-height: 1;
+  pointer-events: none;
+}
+.form-note__quote::before {
+  content: "“";
+  top: calc(-25 * var(--u));
+  left: calc(-4 * var(--u));
+}
+.form-note__quote::after {
+  content: "”";
+  right: calc(6 * var(--u));
+  bottom: calc(-88 * var(--u));
+}
+.form-note__saying {
+  position: relative;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-saying);
+  font-weight: 700;
+  line-height: 1.28;
+  overflow-wrap: break-word;
+}
+.form-note__mascot {
+  position: absolute;
+  z-index: 2;
+  right: calc(-19 * var(--u));
+  bottom: calc(16 * var(--u));
+  width: min(112%, calc(305 * var(--u)));
+  height: auto;
+  max-width: none;
+  transform: rotate(-5deg);
+  filter: drop-shadow(calc(3 * var(--u)) calc(5 * var(--u)) calc(2 * var(--u)) color-mix(in srgb, var(--color-ink) 18%, transparent));
+}
+
+/* Preserve decorative clipping without creating a scroll container,
+   so the mascot can stay beside long forms on desktop. */
+body.form-page .cardboard-page { overflow: clip; }
+
+/* A section with several pictures gives them their own grid column,
+   so they never overlap the text. */
+@media (min-width: 760.02px) {
+  .subpage-section--art-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: calc(24 * var(--u));
+    align-items: stretch;
+  }
+  .subpage-section--art-stack > .subpage-section__copy { width: auto; }
+  .subpage-section--art-stack > .subpage-art--stack {
+    position: static;
+    width: 100%;
+    transform: none;
+    align-content: space-between;
+    gap: calc(28 * var(--u));
+  }
+}
+.subpage-art--stack { gap: calc(24 * var(--u)); }
+.subpage-art--stack iframe {
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* The homepage announcement: a small paper note with a holler mascot. On large
+   screens it waits beside the page and stays in view as you scroll. On smaller
+   screens it sits between the audience cards and the featured project.
+   It stays this size on every screen, in rem so that zoom still enlarges it. */
+.home-messenger { color: var(--color-ink); }
+.home-messenger[hidden],
+.home-messenger-inline:has(.home-messenger[hidden]),
+.home-messenger-inline:empty,
+.home-messenger-rail:empty { display: none; }
+.home-messenger-inline {
+  position: relative;
+  z-index: 6;
+  margin: calc(24 * var(--u)) calc(39 * var(--u)) 0;
+}
+.home-messenger .home-messenger__note {
+  display: block;
+  width: min(100%, 18.125rem);
+  min-height: 15.625rem;
+  margin: 0 auto;
+  padding: 1.625rem 1.375rem 9.0625rem;
+  text-align: center;
+  color: var(--color-ink);
+  text-decoration: none;
+  transform: rotate(2deg);
+}
+.home-messenger__copy {
+  position: relative;
+  z-index: 3;
+  display: block;
+  /* Fixed here, so the paper does not stretch as the page's reading text grows. */
+  font-size: 1.125rem;
+}
+.home-messenger__speech {
+  display: block;
+  margin-bottom: .75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.home-messenger__link {
+  display: inline;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  background-image: var(--squiggle-ink);
+}
+.home-messenger__note:is(:hover, :focus-visible) .home-messenger__link {
+  background-image: var(--squiggle-ivory);
+}
+.home-messenger__note:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 4px;
+}
+.home-messenger .form-note__mascot {
+  width: min(100%, 8.5rem);
+  right: 0;
+  bottom: .375rem;
+}
+@media (min-width: 1200px) and (min-height: 420px) {
+  /* The note gets its own column, so it never covers the page. :has() applies
+     these rules only while there is a note in the rail. */
+  :root:has(.home-messenger-rail > .home-messenger) {
+    /* The page is about 82% of the window here, so size its lettering to match.
+       Keep it a share of the window: subtracting pixels would make headings
+       shrink as someone zooms in. */
+    --page-vw: .82vw;
+  }
+  .cardboard-stage:has(> .home-messenger-rail > .home-messenger) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .cardboard-stage:has(> .home-messenger-rail > .home-messenger) > .cardboard-page {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+  }
+  .home-messenger-rail {
+    position: sticky;
+    top: 24px;
+    flex: 0 0 15rem;
+    padding: 12px 4px 10px;
+  }
+  .home-messenger-rail .home-messenger__note {
+    width: 100%;
+    padding: 1.5625rem 1.1875rem 9.0625rem;
+  }
+}
+
+
+/* A little studio signature on the homepage and The Lab. */
+.lab-signoff {
+  display: block;
+  width: calc(225 * var(--u));
+  max-width: 95%;
+  height: auto;
+  margin: calc(12 * var(--u)) 0 0;
+}
+/* On smaller wide screens the blue cards are narrow: one footer link per line. */
+@media (min-width: 760.02px) and (max-width: 999px) {
+  .footer-card-links > div > div { flex-direction: column; }
+  .footer-card-links > div > div > span[aria-hidden="true"] { display: none; }
+}
+
