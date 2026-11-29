@@ -598,7 +598,10 @@ html:not(.js) .navigation-group:focus-within .navigation-submenu,
 
 .hero-mascots {
   position: absolute;
-  top: calc(-89 * var(--u));
+  /* Measured from the bottom of the hero, where the next section begins. A longer
+     introduction makes the hero taller and the mascots move down with it, so the
+     cards below always overlap the front of the cardboard stage. */
+  bottom: calc(-52 * var(--u));
   right: calc(-5 * var(--u));
   z-index: 3;
   width: calc(620 * var(--u));

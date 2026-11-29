@@ -185,7 +185,7 @@
 
   .hero-mascots {
     position: relative;
-    top: auto;
+    bottom: auto;
     left: auto;
     right: auto;
     width: min(420px, 100%);
