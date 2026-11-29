@@ -2095,7 +2095,7 @@ html:not(.js) .navigation-group:focus-within .navigation-submenu,
   left: calc(-4 * var(--u));
 }
 .form-note__quote::after {
-  content: "”";
+  content: none;
   right: calc(6 * var(--u));
   bottom: calc(-88 * var(--u));
 }
