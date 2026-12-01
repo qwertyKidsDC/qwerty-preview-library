@@ -1271,8 +1271,8 @@ BoxHalfHeight = 6, -- working box-height default</pre></div>
  
  <p><strong>First win:</strong> Cleave still hits a player and pushes them, but the first hit now deals <strong>5 HP</strong>, not 15. We'll add the second hit in Step 30.</p>
  <ol><li>Stop Play. Open <strong>Services → CleaveService</strong>.</li><li>Find the <code>DamageService.ApplyDamage</code> call added in Step 24 and modified in Step 26. In that call, <strong>replace only</strong> <code>CleaveConfig.Damage</code> with:</li></ol>
- <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE ONE DAMAGE ARGUMENT</span><button type="button" data-copy="c44">COPY</button></div><pre id="c44">CleaveConfig.SlamDamage,</pre></div>
- <p class="tip"><strong>Keep the rest of the call:</strong> <code>player</code>, <code>targetPlayer</code>, <code>CleaveConfig.Stun</code> and the final <code>true</code> from Step 26. Do not add a second comma. The finished call should have five arguments.</p>
+ <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE ONE DAMAGE ARGUMENT</span><button type="button" data-copy="c44">COPY</button></div><pre id="c44">CleaveConfig.SlamDamage</pre></div>
+ <p class="tip"><strong>Keep the rest of the call:</strong> <code>player</code>, <code>targetPlayer</code>, <code>CleaveConfig.Stun</code> and the final <code>true</code> from Step 26. Keep the comma that is already after the argument; do not type an extra one. The finished call should still have five arguments.</p>
  <ol start="3"><li>In the <code>if hitSucceeded then</code> section immediately below, find the print ending with <code>CleaveConfig.Damage)</code>. Replace <strong>only that final value</strong> with:</li></ol>
  <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE ONLY THE VALUE AT THE END OF THE HIT PRINT</span><button type="button" data-copy="c45">COPY</button></div><pre id="c45">CleaveConfig.SlamDamage)</pre></div>
  <h3>Test 29 · A weaker first hit</h3>
