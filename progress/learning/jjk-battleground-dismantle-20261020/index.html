@@ -37,7 +37,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
  <p><strong>WORKING DEFAULT · visual preview:</strong> the temporary Part sizes, animation length and one-second cleanup are just starting choices for testing appearance. They do not set damage, hitbox size, windup or cooldown.</p>
  </div>
  <nav class="trail" aria-label="Jump to a task">
-   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a>
+   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a>
  </nav>
  <section class="step" id="fix">
   <div class="stephead"><span class="number">01</span><h2>Our two mistakes. Your two fixes.</h2></div>
@@ -1222,6 +1222,196 @@ end</pre></div>
  <div class="pass"><strong>Pass:</strong> two independently usable abilities, both server-authoritative, both tested in multiplayer, with the existing Phase 1 game intact. Congratulations: this is now a playable combat prototype, <strong>not</strong> a fully finished Cleave move.</div>
  <p class="try"><strong>What comes next:</strong> split Cleave's prototype hit into its planned hit sequence, then consider grab/slam/throw animations and ragdoll. Keep each addition independently testable.</p>
  <label class="done"><input type="checkbox" data-step="s27"> Two abilities battle-tested and saved</label>
+ </div>
+</section>
+
+<div class="phasehead" id="phase-cleave-finish">
+ <div class="eyebrow">PHASE 2B / BUILD ON THE WORKING GAME</div>
+ <h2>Make Cleave a proper combo</h2>
+ <p>You have Dismantle and a working Cleave prototype. Keep both. This phase changes <strong>only Cleave</strong>: 5-damage slam → 10-damage slash (20 against an awakened opponent) → a throw and two-second knockdown.</p>
+ <p><strong>First:</strong> Stop Play and save a new copy of your Roblox place as <code>CursedPandemonium_BeforeCleaveCombo.rbxl</code>. Never overwrite the last version that passed Step 27.</p>
+ <p><strong>Henry's confirmed specs:</strong> 30 CE, 15-second cooldown, 0.3-second windup, 8-stud range, 5 + 10 damage (or 5 + 20 against an awakened opponent), 2-second stun and 2-second ragdoll, cannot be blocked, can be dodged. <strong>Working visual/physics defaults:</strong> a 0.28-second gap between hits, provisional box width and a temporary knockdown in place of a custom animated ragdoll. They're labelled where they appear.</p>
+ <p class="tip"><strong>Rules for each step:</strong> edit the named script only; never delete Dismantle or re-create existing services; press Play and watch the actual result before carrying on. Work from <em>your Step 27 project</em>, not from our separate reference-game experiment.</p>
+</div>
+
+<section class="step" id="s28">
+ <div class="stephead"><span class="number">28</span><h2>Give Cleave its real two-hit settings.</h2></div>
+ <div class="stepbody">
+ 
+ <p><strong>First win:</strong> the server reads two new damage numbers. The game still does its existing 15-damage prototype hit for now.</p>
+ <ol>
+  <li>In <strong>ServerScriptService → Services → CleaveConfig</strong> find the table that already contains <code>Damage = 15</code>, <code>Stun = 0.8</code> and <code>PushSpeed = 38</code>. <strong>Keep those lines for now.</strong></li>
+  <li><strong>Just above the closing <code>}</code> of the table</strong>, add the settings below. These new fields do nothing until you use them.</li>
+ </ol>
+ <div class="codebox"><div class="codehead"><span>CleaveConfig · ADD INSIDE THE EXISTING TABLE</span><button type="button" data-copy="c42">COPY</button></div><pre id="c42">SlamDamage = 5,
+SlashDamage = 10,
+AwakenedSlashDamage = 20,
+FollowUpDelay = 0.28, -- working timing default
+KnockdownDuration = 2,
+PushDuration = 0.16, -- keep the Step 25 push duration for now
+BoxHalfWidth = 4, -- working box-width default
+BoxHalfHeight = 6, -- working box-height default</pre></div>
+ <ol start="3">
+  <li>Open <strong>Services → CleaveService</strong>. Find <code>print("[Cleave] accepted")</code> in <code>Activate</code>.</li>
+  <li>Directly <strong>after that print</strong>, add one diagnostic line:</li>
+ </ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService.Activate · ADD AFTER THE ACCEPTED PRINT</span><button type="button" data-copy="c43">COPY</button></div><pre id="c43">print("[Cleave] planned combo:",
+    CleaveConfig.SlamDamage, "+", CleaveConfig.SlashDamage)</pre></div>
+ <h3>Test 28 · The new values exist</h3>
+ <ol start="5"><li>Play, wait for spawn protection and press <code>2</code>. Output should say <code>[Cleave] planned combo: 5 + 10</code>.</li><li>With two clients, confirm the <strong>actual attack still deals 15 HP</strong> and pushes. We haven't changed it yet. Key <code>1</code> still casts Dismantle.</li></ol>
+ <div class="pass"><strong>Pass:</strong> the new numbers print correctly and the existing game is unchanged. You have a safe place to start the combo.</div>
+ <p class="try"><strong>Predict:</strong> why doesn't adding numbers to CleaveConfig automatically change the damage? Which line of code decides what number to use?</p>
+ <label class="done"><input type="checkbox" data-step="s28"> Step 28 passed in Roblox Studio</label>
+ </div>
+</section>
+
+<section class="step" id="s29">
+ <div class="stephead"><span class="number">29</span><h2>Make the first hit a 5-damage slam.</h2></div>
+ <div class="stepbody">
+ 
+ <p><strong>First win:</strong> Cleave still hits a player and pushes them, but the first hit now deals <strong>5 HP</strong>, not 15. We'll add the second hit in Step 30.</p>
+ <ol><li>Stop Play. Open <strong>Services → CleaveService</strong>.</li><li>Find the <code>DamageService.ApplyDamage</code> call added in Step 24 and modified in Step 26. In that call, <strong>replace only</strong> <code>CleaveConfig.Damage</code> with:</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE ONE DAMAGE ARGUMENT</span><button type="button" data-copy="c44">COPY</button></div><pre id="c44">CleaveConfig.SlamDamage,</pre></div>
+ <p class="tip"><strong>Keep the rest of the call:</strong> <code>player</code>, <code>targetPlayer</code>, <code>CleaveConfig.Stun</code> and the final <code>true</code> from Step 26. Do not add a second comma. The finished call should have five arguments.</p>
+ <ol start="3"><li>In the <code>if hitSucceeded then</code> section immediately below, find the print ending with <code>CleaveConfig.Damage)</code>. Replace <strong>only that final value</strong> with:</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE ONLY THE VALUE AT THE END OF THE HIT PRINT</span><button type="button" data-copy="c45">COPY</button></div><pre id="c45">CleaveConfig.SlamDamage)</pre></div>
+ <h3>Test 29 · A weaker first hit</h3>
+ <ol start="4"><li>Start two players, wait for protection, have Player 2 stand 5 studs in front of Player 1, and press <code>2</code>.</li><li>Player 2 should go from <strong>100 to 95 HP</strong> and still be pushed. Player 1 still spends <strong>30 CE</strong>.</li><li>Wait for cooldown and test a miss. No second target should take damage. Test Dismantle as well.</li></ol>
+ <div class="pass"><strong>Pass:</strong> 5 damage, the old visual and push still work, CE and cooldown are unchanged. The attack is deliberately weaker until the follow-up is ready.</div>
+ <label class="done"><input type="checkbox" data-step="s29"> Step 29 passed in Roblox Studio</label>
+ </div>
+</section>
+
+<section class="step" id="s30">
+ <div class="stephead"><span class="number">30</span><h2>Add the second slash after the slam.</h2></div>
+ <div class="stepbody">
+ 
+ <p><strong>First win:</strong> one accepted Cleave makes <strong>two HP changes</strong>—5 damage, then 10 more a moment later. You shouldn't need to press <code>2</code> twice.</p>
+ <ol><li>Stop Play. In <strong>CleaveService.Activate</strong>, find the original target-result block ending with <code>print("[Cleave] missed")</code> and its closing <code>end</code>.</li><li><strong>Immediately below that <code>end</code> and above the old Step 25 push block</strong>, insert the following. Do <strong>not</strong> put it inside the <code>else</code> for a miss.</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService.Activate · ADD AFTER THE HIT/MISS BLOCK, BEFORE OLD PUSH</span><button type="button" data-copy="c46">COPY</button></div><pre id="c46">if hitSucceeded then
+    local grabbedCharacter = targetPlayer.Character
+
+    task.delay(CleaveConfig.FollowUpDelay, function()
+        -- Don't hit a respawned opponent or keep attacking after death.
+        if player.Character ~= character or humanoid.Health &lt;= 0 then
+            return
+        end
+        if targetPlayer.Character ~= grabbedCharacter then
+            return
+        end
+
+        local grabbedHumanoid = grabbedCharacter
+            and grabbedCharacter:FindFirstChildOfClass("Humanoid")
+        if not grabbedHumanoid or grabbedHumanoid.Health &lt;= 0 then
+            return
+        end
+
+        local slashDamage = CleaveConfig.SlashDamage
+        if targetPlayer:GetAttribute("IsAwakened") == true then
+            slashDamage = CleaveConfig.AwakenedSlashDamage
+        end
+
+        local slashSucceeded = DamageService.ApplyDamage(
+            player, targetPlayer, slashDamage, 0, true
+        )
+        if slashSucceeded then
+            print("[Cleave] follow-up slash:", slashDamage)
+        end
+    end)
+end</pre></div>
+ <p class="tip"><strong>Why check the character again?</strong> The second hit happens later. Without these checks, delayed code could accidentally affect the wrong life after a respawn. <strong>Why no extra CE?</strong> This is the second part of the first accepted Cleave, not another cast.</p>
+ <h3>Test 30 · Watch two hits</h3>
+ <ol start="3"><li>Two-player Play: stand close enough and press <code>2</code>. HP should change <strong>100 → 95 → 85</strong>, with a short pause. Output says <code>follow-up slash: 10</code>.</li><li>Press <code>2</code> again during cooldown: no additional hits and no extra 30 CE. Miss deliberately: no delayed second hit. The old push still happens immediately after the slam; we'll move it next.</li></ol>
+ <div class="pass"><strong>Pass:</strong> one successful Cleave deals 15 total (5 then 10), costs 30 CE once, and never creates a follow-up after a miss.</div>
+ <p class="try"><strong>Later:</strong> Henry's specs say the slash part is <strong>20</strong> against an awakened opponent. The attribute check is ready, but we haven't built Awakening yet, so the ordinary test must use <strong>10</strong>.</p>
+ <label class="done"><input type="checkbox" data-step="s30"> Step 30 passed in Roblox Studio</label>
+ </div>
+</section>
+
+<section class="step" id="s31">
+ <div class="stephead"><span class="number">31</span><h2>Show the follow-up slashes around the opponent.</h2></div>
+ <div class="stepbody">
+ 
+ <p><strong>First win:</strong> the 10-damage follow-up now produces visible red-orange slash strokes around the <em>target</em>, not just around the attacker.</p>
+ <ol><li>Stop Play. In <strong>CleaveService.Activate</strong>, find the delayed callback from Step 30 and its <code>if slashSucceeded then</code> block.</li><li><strong>Immediately below</strong> <code>print("[Cleave] follow-up slash:", slashDamage)</code>, but still <strong>inside that <code>if</code></strong>, add:</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService · ADD INSIDE THE SUCCESSFUL FOLLOW-UP IF</span><button type="button" data-copy="c47">COPY</button></div><pre id="c47">local targetRoot = grabbedCharacter:FindFirstChild("HumanoidRootPart")
+if targetRoot then
+    for i = 1, 4 do
+        local stroke = Instance.new("Part")
+        stroke.Name = "CleaveFollowUpSlash"
+        stroke.Anchored = true
+        stroke.CanCollide = false
+        stroke.CanTouch = false
+        stroke.CanQuery = false
+        stroke.Material = Enum.Material.Neon
+        stroke.Color = Color3.fromRGB(255, 93, 52)
+        stroke.Size = Vector3.new(3, 0.25, 0.15)
+        stroke.CFrame = targetRoot.CFrame
+            * CFrame.new(0, 0.6 + i * 0.35, 0)
+            * CFrame.Angles(0, 0, math.rad(i * 35))
+        stroke.Parent = workspace
+
+        game:GetService("TweenService"):Create(
+            stroke, TweenInfo.new(0.3),
+            {Transparency = 1, Size = Vector3.new(4.5, 0.25, 0.15)}
+        ):Play()
+        game:GetService("Debris"):AddItem(stroke, 0.4)
+    end
+end</pre></div>
+ <h3>Test 31 · Look in both windows</h3>
+ <ol start="3"><li>With two players, land Cleave. Both clients should see the original slash by the caster and <strong>four brief slash strokes around the victim</strong> after the pause.</li><li>Miss and confirm no target slashes appear. Check Explorer after a second: no <code>CleaveFollowUpSlash</code> parts should remain.</li></ol>
+ <div class="pass"><strong>Pass:</strong> two visible moments, two damage numbers, and automatic effect cleanup. There are no extra hits from the decorative Parts.</div>
+ <p class="try"><strong>Design experiment:</strong> try different slash angles or colours, then return to the working values if you prefer.</p>
+ <label class="done"><input type="checkbox" data-step="s31"> Step 31 passed in Roblox Studio</label>
+ </div>
+</section>
+
+<section class="step" id="s32">
+ <div class="stephead"><span class="number">32</span><h2>Throw after the slashes—not before.</h2></div>
+ <div class="stepbody">
+ 
+ <p><strong>First win:</strong> the player gets slammed, slashed, <em>then</em> thrown. Right now the old Step 25 push happens too early. This is a small refactor: the same physics, moved into a reusable function.</p>
+ <h3>A · Put the old push idea in a helper</h3>
+ <ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Find <code>local CleaveService = {}</code>.</li><li><strong>Immediately below that line, but above <code>function CleaveService.Activate(player)</code></strong>, insert the helper:</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService · ADD HELPER ABOVE Activate (NOT INSIDE IT)</span><button type="button" data-copy="c48">COPY</button></div><pre id="c48">local function throwTarget(targetPlayer, originRoot)
+    local targetCharacter = targetPlayer.Character
+    local targetRoot = targetCharacter
+        and targetCharacter:FindFirstChild("HumanoidRootPart")
+    if not targetRoot or not originRoot.Parent then return end
+
+    local offset = targetRoot.Position - originRoot.Position
+    local horizontal = Vector3.new(offset.X, 0, offset.Z)
+    if horizontal.Magnitude &lt;= 0.1 then return end
+
+    local attachment = Instance.new("Attachment")
+    attachment.Name = "CleavePushAttachment"
+    attachment.Parent = targetRoot
+
+    local push = Instance.new("LinearVelocity")
+    push.Name = "CleavePushVelocity"
+    push.Attachment0 = attachment
+    push.RelativeTo = Enum.ActuatorRelativeTo.World
+    push.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+    push.VectorVelocity = horizontal.Unit * CleaveConfig.PushSpeed
+        + Vector3.new(0, targetRoot.AssemblyLinearVelocity.Y, 0)
+    push.MaxForce = math.huge
+    push.Parent = targetRoot
+
+    game:GetService("Debris"):AddItem(push, CleaveConfig.PushDuration)
+    game:GetService("Debris"):AddItem(attachment, CleaveConfig.PushDuration)
+    print("[Cleave] throw after slashes")
+end</pre></div>
+ <h3>B · Remove the early push</h3>
+ <ol start="3"><li>Lower down in <code>Activate</code>, find the <strong>original Step 25 block</strong> containing <code>attachment.Name = "CleavePushAttachment"</code>. It begins <code>if hitSucceeded then</code> and ends <em>just before</em> <code>local slash = Instance.new("Part")</code>.</li>
+ <li><strong>Delete that entire old push block only.</strong> Keep the delayed <code>task.delay</code> block from Step 30, the target-result block, and the <code>local slash</code> visual below it. There must now be only one place that creates <code>CleavePushVelocity</code>: the new helper.</li></ol>
+ <h3>C · Call the helper after the second hit</h3>
+ <ol start="5"><li>Inside the delayed callback from Step 30, find <code>if slashSucceeded then</code>. Directly <strong>after</strong> its <code>print("[Cleave] follow-up slash:", slashDamage)</code>, insert one line (above your Step 31 visual code):</li></ol>
+ <div class="codebox"><div class="codehead"><span>CleaveService · ADD INSIDE if slashSucceeded, BELOW ITS PRINT</span><button type="button" data-copy="c49">COPY</button></div><pre id="c49">throwTarget(targetPlayer, root)</pre></div>
+ <h3>Test 32 · Order matters</h3>
+ <ol start="6"><li>Two-player test: press <code>2</code> once. Watch for <strong>5 damage → 10 damage → push</strong>. The Output says <code>follow-up slash: 10</code> before <code>throw after slashes</code>.</li><li>Miss, block, dodge, and try against spawn protection: no successful slam should mean no slash and no throw. Check key <code>1</code> still works.</li></ol>
+ <div class="pass"><strong>Pass:</strong> only one throw, after the follow-up. No remaining physics attachments after cleanup.</div>
+ <p class="try"><strong>Developer thought:</strong> why is it better to have one <code>throwTarget</code> helper than two copies of the push code?</p>
+ <label class="done"><input type="checkbox" data-step="s32"> Step 32 passed in Roblox Studio</label>
  </div>
 </section>
 
