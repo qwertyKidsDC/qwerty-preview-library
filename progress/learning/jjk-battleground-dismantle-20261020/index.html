@@ -37,7 +37,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
  <p><strong>WORKING DEFAULT · visual preview:</strong> the temporary Part sizes, animation length and one-second cleanup are just starting choices for testing appearance. They do not set damage, hitbox size, windup or cooldown.</p>
  </div>
  <nav class="trail" aria-label="Jump to a task">
-   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a>
+   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a><a href="#s33">33 · Grab</a><a href="#s34">34 · Knockdown</a><a href="#s35">35 · Measure</a><a href="#s36">36 · Box test</a><a href="#s37">37 · Box hits</a><a href="#s38">38 · Battle test</a>
  </nav>
  <section class="step" id="fix">
   <div class="stephead"><span class="number">01</span><h2>Our two mistakes. Your two fixes.</h2></div>
@@ -1415,9 +1415,189 @@ end</pre></div>
  </div>
 </section>
 
+<section class="step" id="s33">
+<div class="stephead"><span class="number">33</span><h2>Make the grab feel like a grab.</h2></div>
+<div class="stepbody">
+<p><strong>Win:</strong> the opponent pauses between the 5-damage slam and the follow-up. This is a temporary hold, not a finished animated grab.</p>
+<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Find the Step 30 <code>if hitSucceeded then</code> block containing <code>local grabbedCharacter = targetPlayer.Character</code>.</li>
+<li><strong>Immediately after</strong> <code>local grabbedCharacter</code>, but <strong>before</strong> its <code>task.delay</code>, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · AFTER grabbedCharacter, BEFORE task.delay</span><button type="button" data-copy="c50">COPY</button></div><pre id="c50">local heldHumanoid = grabbedCharacter
+    and grabbedCharacter:FindFirstChildOfClass("Humanoid")
+local oldWalk = heldHumanoid and heldHumanoid.WalkSpeed
+local oldJumpPower = heldHumanoid and heldHumanoid.JumpPower
+local oldJumpHeight = heldHumanoid and heldHumanoid.JumpHeight
+
+if heldHumanoid then
+    heldHumanoid.WalkSpeed = 0
+    if heldHumanoid.UseJumpPower then
+        heldHumanoid.JumpPower = 0
+    else
+        heldHumanoid.JumpHeight = 0
+    end
+end</pre></div>
+<ol start="3"><li>Find the delayed <code>function()</code> in that same block. <strong>At the very start of its body, before the first <code>return</code> check</strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · FIRST LINES INSIDE THE FOLLOW-UP CALLBACK</span><button type="button" data-copy="c51">COPY</button></div><pre id="c51">-- Release the victim even if the attacker died or the slash is cancelled.
+if heldHumanoid and heldHumanoid.Parent
+    and targetPlayer.Character == grabbedCharacter then
+    heldHumanoid.WalkSpeed = oldWalk
+    heldHumanoid.JumpPower = oldJumpPower
+    heldHumanoid.JumpHeight = oldJumpHeight
+end</pre></div>
+<h3>Test 33</h3><p>In two-client Play, the victim should pause briefly after being hit, then regain movement and be thrown. Reset the attacker immediately after a successful slam: the victim must still regain movement when the short delay ends. HP remains <strong>100 → 95 → 85</strong>.</p>
+<div class="pass"><strong>Pass:</strong> short hold, reliable release, no permanently frozen opponent. The release comes first because any later <code>return</code> can exit the callback.</div><label class="done"><input type="checkbox" data-step="s33"> Step 33 passed in Studio</label></div>
+</section>
+
+<section class="step" id="s34">
+<div class="stephead"><span class="number">34</span><h2>Two-second stun and temporary knockdown.</h2></div>
+<div class="stepbody">
+<p><strong>Win:</strong> apply Henry's confirmed <strong>2-second stun</strong> and a <strong>2-second knockdown</strong> after the second hit. This uses <code>PlatformStand</code> as a provisional visual/physics treatment; it is <em>not</em> a joint-based ragdoll rig.</p>
+<ol><li>Stop Play. Open <strong>Services → CleaveConfig</strong>. Replace <code>Stun = 0.8,</code> with:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveConfig · REPLACE THE STUN FIELD ONLY</span><button type="button" data-copy="c52">COPY</button></div><pre id="c52">Stun = 2, -- confirmed by Henry</pre></div>
+<ol start="2"><li>Open <strong>Services → CleaveService</strong>. In the Step 30 delayed follow-up callback find <code>if slashSucceeded then</code>.</li><li><strong>Immediately after</strong> <code>throwTarget(targetPlayer, root)</code>, before or after the visual strokes, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · INSIDE if slashSucceeded, AFTER throwTarget</span><button type="button" data-copy="c53">COPY</button></div><pre id="c53">local downHumanoid = grabbedCharacter:FindFirstChildOfClass("Humanoid")
+if downHumanoid and downHumanoid.Health &gt; 0 then
+    local endsAt = os.clock() + CleaveConfig.KnockdownDuration
+    local previousEnd = downHumanoid:GetAttribute("CleaveDownUntil") or 0
+    downHumanoid:SetAttribute(
+        "CleaveDownUntil", math.max(previousEnd, endsAt)
+    )
+    downHumanoid.PlatformStand = true
+
+    task.delay(CleaveConfig.KnockdownDuration + 0.05, function()
+        if targetPlayer.Character == grabbedCharacter
+            and downHumanoid.Parent
+            and downHumanoid.Health &gt; 0
+            and os.clock() &gt;= (downHumanoid:GetAttribute("CleaveDownUntil") or 0) then
+            downHumanoid.PlatformStand = false
+            downHumanoid:SetAttribute("CleaveDownUntil", nil)
+        end
+    end)
+end</pre></div>
+<h3>Test 34</h3><p>Land Cleave in two-player Play. Player 2 should be unable to use combat actions during stun, experience a short knockdown after the follow-up, and recover normally. Reset the victim while knocked down and confirm their new character moves properly. Check Output for errors.</p>
+<div class="pass"><strong>Pass:</strong> the victim recovers without a permanent stun or stuck <code>PlatformStand</code> state. If the knockdown doesn't display correctly, record it—Roblox network ownership and character physics still need a real Studio test.</div><label class="done"><input type="checkbox" data-step="s34"> Step 34 passed in Studio</label></div>
+</section>
+
+<section class="step" id="s35">
+<div class="stephead"><span class="number">35</span><h2>Measure the actual throw distance.</h2></div>
+<div class="stepbody">
+<p><strong>Win:</strong> you can measure whether the throw travels roughly <strong>30 studs</strong>, as Henry specified. The current <code>PushSpeed</code> is a speed, <em>not</em> a promise of how far somebody travels.</p>
+<ol><li>Stop Play. In <strong>Services → CleaveConfig</strong>, find the existing <code>PushSpeed = 38,</code> and <code>PushDuration = 0.16,</code>. <strong>Replace those two values only</strong> with these working physics defaults:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveConfig · CHANGE TWO EXISTING FIELD VALUES</span><button type="button" data-copy="c54">COPY</button></div><pre id="c54">PushSpeed = 100, -- working speed; distance is not guaranteed
+PushDuration = 0.3, -- working force duration</pre></div>
+<ol start="2"><li>In <strong>CleaveService → throwTarget</strong> find <code>if horizontal.Magnitude &lt;= 0.1 then return end</code>. <strong>Directly below it</strong>, add <code>local startPosition = targetRoot.Position</code>.</li><li>At the end of the same <code>throwTarget</code> helper, <strong>after</strong> <code>print("[Cleave] throw after slashes")</code> but <strong>before its closing <code>end</code></strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>throwTarget · ADD AFTER PRINT, BEFORE FUNCTION END</span><button type="button" data-copy="c55">COPY</button></div><pre id="c55">task.delay(CleaveConfig.PushDuration + 0.15, function()
+    if not targetRoot.Parent then return end
+    local movement = targetRoot.Position - startPosition
+    local horizontalStuds = Vector3.new(
+        movement.X, 0, movement.Z
+    ).Magnitude
+    print("[Cleave] travelled (horizontal):",
+        math.floor(horizontalStuds + 0.5), "studs")
+end)</pre></div>
+<h3>Test 35</h3><p>Land Cleave on a flat, empty stretch of the arena. Read the actual horizontal travel in Output. Compare with 30 studs. Change <em>one</em> physics setting, retest and decide which version feels better. Try again near a wall. Expect collisions and network physics to affect the measured distance.</p>
+<div class="pass"><strong>Pass:</strong> measured rather than assumed travel, sensible knockback in two-player Play, and no leftover <code>CleavePushVelocity</code> objects.</div><label class="done"><input type="checkbox" data-step="s35"> Step 35 passed in Studio</label></div>
+</section>
+
+<section class="step" id="s36">
+<div class="stephead"><span class="number">36</span><h2>Give Cleave a proper box hitbox.</h2></div>
+<div class="stepbody">
+<p><strong>Win:</strong> you can <em>preview</em> a rectangular hit area before switching the real attack. Henry specified a box hitbox and an 8-stud range; half-width 4 and half-height 6 are labelled working defaults.</p>
+<ol><li>Stop Play. In <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>CleaveTargeting</code>. Delete its template. Paste this complete module:</li></ol>
+<div class="codebox"><div class="codehead"><span>Services → CleaveTargeting · COMPLETE NEW MODULE</span><button type="button" data-copy="c56">COPY</button></div><pre id="c56">local Players = game:GetService("Players")
+local CleaveConfig = require(script.Parent.CleaveConfig)
+local CleaveTargeting = {}
+
+function CleaveTargeting.Find(player, root)
+    local closest, bestForward = nil, math.huge
+
+    for _, other in ipairs(Players:GetPlayers()) do
+        if other ~= player then
+            local character = other.Character
+            local humanoid = character
+                and character:FindFirstChildOfClass("Humanoid")
+            local otherRoot = character
+                and character:FindFirstChild("HumanoidRootPart")
+
+            if humanoid and humanoid.Health &gt; 0 and otherRoot then
+                local localPos = root.CFrame:PointToObjectSpace(
+                    otherRoot.Position
+                )
+                local forward = -localPos.Z
+
+                if forward &gt; 0
+                    and forward &lt;= CleaveConfig.Range
+                    and math.abs(localPos.X) &lt;= CleaveConfig.BoxHalfWidth
+                    and math.abs(localPos.Y) &lt;= CleaveConfig.BoxHalfHeight
+                    and forward &lt; bestForward then
+
+                    local params = RaycastParams.new()
+                    params.FilterType = Enum.RaycastFilterType.Exclude
+                    params.FilterDescendantsInstances = {player.Character}
+
+                    local ray = workspace:Raycast(
+                        root.Position,
+                        otherRoot.Position - root.Position,
+                        params
+                    )
+                    if not ray or ray.Instance:IsDescendantOf(character) then
+                        closest, bestForward = other, forward
+                    end
+                end
+            end
+        end
+    end
+
+    return closest
+end
+
+return CleaveTargeting</pre></div>
+<ol start="2"><li>Open <strong>Services → CleaveService</strong>. Add this beside the other <code>require</code> lines:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · ADD AT TOP WITH OTHER REQUIRE LINES</span><button type="button" data-copy="c57">COPY</button></div><pre id="c57">local CleaveTargeting = require(script.Parent.CleaveTargeting)</pre></div>
+<ol start="3"><li>Inside <code>Activate</code>, find <code>local targetPlayer = DismantleTargeting.Find(</code> from Step 23. <strong>Directly above that existing call</strong>, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService.Activate · ADD ABOVE EXISTING TARGET FIND</span><button type="button" data-copy="c58">COPY</button></div><pre id="c58">local boxPreview = CleaveTargeting.Find(player, root)
+print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></div>
+<h3>Test 36</h3><p>Two clients: put Player 2 directly in front within 8 studs: Output should show their name. Put them behind, too far away, or behind a wall: <code>miss</code>. Try about 5 studs to one side and 6 ahead: the existing <em>cone</em> may hit while the narrow <em>box</em> reports a miss. That's intentional while we compare detectors.</p>
+<div class="pass"><strong>Pass:</strong> the new module gives reliable preview results while the original Cleave still runs unchanged. Do not switch real damage until the preview works.</div><label class="done"><input type="checkbox" data-step="s36"> Step 36 passed in Studio</label></div>
+</section>
+
+<section class="step" id="s37">
+<div class="stephead"><span class="number">37</span><h2>Switch the real attack to the tested box.</h2></div>
+<div class="stepbody">
+<p><strong>Win:</strong> Cleave uses its own box hitbox; Dismantle keeps its separate long-range targeting.</p>
+<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Delete <strong>only the two preview lines</strong> beginning <code>local boxPreview</code> and <code>print("[Cleave] box preview:"</code> from Step 36.</li><li>Find the entire <code>local targetPlayer = DismantleTargeting.Find( ... )</code> call from Step 23. Replace <strong>that whole call, including its old arguments and closing <code>)</code></strong>, with:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE OLD MULTILINE FIND CALL</span><button type="button" data-copy="c59">COPY</button></div><pre id="c59">local targetPlayer = CleaveTargeting.Find(player, root)</pre></div>
+<ol start="3"><li>Remove the now-unused <code>local DismantleTargeting = require(script.Parent.DismantleTargeting)</code> line <strong>from CleaveService only</strong>. Do <strong>not</strong> delete the shared <code>DismantleTargeting</code> ModuleScript—ability <code>1</code> still needs it.</li><li>After a successful test, remove the unused <code>Damage = 15,</code> and <code>HalfConeDegrees = 55,</code> settings <strong>from CleaveConfig only</strong>. Keep <code>SlamDamage</code>, <code>SlashDamage</code>, <code>BoxHalfWidth</code> and <code>BoxHalfHeight</code>.</li></ol>
+<h3>Test 37</h3><p>A target in the box takes 5 then 10 HP, shows the slashes and gets thrown. A target to the side, behind, beyond 8 studs or hidden behind a wall doesn't take damage. Dismantle still works at distance and respects Block. No red errors.</p>
+<div class="pass"><strong>Pass:</strong> Cleave and Dismantle use different targeting rules without breaking either attack.</div><label class="done"><input type="checkbox" data-step="s37"> Step 37 passed in Studio</label></div>
+</section>
+
+<section class="step" id="s38">
+<div class="stephead"><span class="number">38</span><h2>Battle-test the finished combo prototype.</h2></div>
+<div class="stepbody">
+<p><strong>No new code.</strong> This is the release gate for Phase 2B. Use <strong>Test → Server &amp; Clients → 2 players</strong> and tick only what you've actually tested.</p>
+<div class="checkgrid">
+<label><input type="checkbox"> One key-2 press costs 30 CE and starts a 15s cooldown</label>
+<label><input type="checkbox"> HP changes 100 → 95 → 85 on an ordinary successful combo</label>
+<label><input type="checkbox"> Slash damage is designed for 20 against an awakened target (test later, when Awakening exists)</label>
+<label><input type="checkbox"> Holding F cannot block Cleave; correctly timed R Dodge can avoid it</label>
+<label><input type="checkbox"> Box targeting ignores side, behind, too-far and hidden targets</label>
+<label><input type="checkbox"> No delayed slash or throw follows a failed slam</label>
+<label><input type="checkbox"> Target pauses briefly, then movement is restored</label>
+<label><input type="checkbox"> Slashes appear around the target on both clients</label>
+<label><input type="checkbox"> Throw occurs after the second hit; horizontal travel is measured</label>
+<label><input type="checkbox"> Knockdown lasts about 2s and recovery is normal</label>
+<label><input type="checkbox"> Respawning during a delayed action leaves the new character unaffected</label>
+<label><input type="checkbox"> Dismantle, M1, Heavy, Q, R, F, HP/CE HUD and spawn protection still work</label>
+<label><input type="checkbox"> No red Output errors, abandoned Parts or LinearVelocity attachments</label>
+</div>
+<ol><li>Stop Play. Save a new Roblox place copy named <code>CursedPandemonium_CleaveCombo_Phase2B.rbxl</code>, keeping the Step 27 copy safe.</li><li>Write down the first Studio-only issue you spot—especially ragdoll behaviour, throw distance or multiplayer physics. Fix that before starting another ability.</li></ol>
+<div class="pass"><strong>Pass:</strong> a tested two-hit Cleave with a temporary knockdown. This is still not a custom animated grab or joint-ragdoll rig.</div>
+<p class="try"><strong>Next phase:</strong> Spiderweb Cleave. We'll use the same small-test approach to build a circular area attack.</p><label class="done"><input type="checkbox" data-step="s38"> Step 38 passed in Studio</label></div>
+</section>
+
  <div class="finish">
   <h2>Save what actually worked.</h2>
-  <p>Steps 01–08 built the Dismantle visual. Steps 09–16 add gameplay. Steps 17–27 begin the second ability: Cleave. Stop at the last <strong>passed</strong> test; preserve a separate working copy before any major change.</p>
+  <p>Steps 01–16 build Dismantle, Steps 17–27 build the Cleave prototype, and Steps 28–38 turn Cleave into a two-hit combo with box targeting and temporary knockdown. Stop at the last <strong>passed</strong> test; preserve a separate working copy before any major change.</p>
   <p>Nothing here replaces Henry's existing game or his approved Phase 2 gameplay specifications. When real damage and CE rules are added, keep Henry's chosen values and label any supplied missing rule as a <strong>WORKING DEFAULT</strong> that can be revised through playtesting.</p>
  </div>
  <footer>QWERTY LABS / HENRY / REPAIRS → FIRST SLASH → VISUAL POLISH → MULTIPLAYER TEST · NOV 2026</footer>
