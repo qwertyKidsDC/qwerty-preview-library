@@ -20,6 +20,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
 #s17 .number,#s21 .number,#s25 .number{background:var(--green)}#s18 .number,#s22 .number,#s26 .number{background:var(--pink)}#s19 .number,#s23 .number,#s27 .number{background:var(--orange)}#s20 .number,#s24 .number{background:var(--blue);color:white}
 .henry-conversation{margin:17px 0 24px;padding:18px 20px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:9px;background:#f7f8ff}.henry-conversation .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--blue)}.henry-conversation h3{margin:6px 0 8px}.henry-conversation ol{margin:12px 0 14px;padding-left:22px}.henry-conversation li{margin:9px 0;line-height:1.45}.henry-notes-label{display:block;font-weight:700;margin-bottom:7px}.henry-conversation textarea{display:block;box-sizing:border-box;width:100%;padding:11px 12px;font:inherit;line-height:1.5;resize:vertical;min-height:98px;background:white;color:var(--ink);border:1.5px solid var(--line);border-radius:7px}.henry-conversation textarea:focus{outline:2px solid var(--blue);outline-offset:2px}.henry-conversation .henry-notes-hint{font-size:.82rem;margin:9px 0 0;color:var(--muted)}
 #s28 .number,#s32 .number,#s36 .number{background:var(--green)}#s29 .number,#s33 .number,#s37 .number{background:var(--pink)}#s30 .number,#s34 .number,#s38 .number{background:var(--orange)}#s31 .number,#s35 .number{background:var(--blue);color:white}
+.phase-compact{margin:18px 0 14px;padding:12px 16px;background:#fff;border-left:5px solid var(--blue);border-radius:5px}.phase-compact strong{font-size:.84rem;color:var(--blue)}.phase-compact p{font-size:.92rem;margin:7px 0 0}#s39 .number,#s43 .number{background:var(--green)}#s40 .number,#s44 .number{background:var(--pink)}#s41 .number,#s45 .number{background:var(--orange)}#s42 .number,#s46 .number{background:var(--blue);color:white}
 </style>
 </head>
 <body>
@@ -38,7 +39,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
  <p><strong>WORKING DEFAULT · visual preview:</strong> the temporary Part sizes, animation length and one-second cleanup are just starting choices for testing appearance. They do not set damage, hitbox size, windup or cooldown.</p>
  </div>
  <nav class="trail" aria-label="Jump to a task">
-   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a><a href="#s33">33 · Grab</a><a href="#s34">34 · Knockdown</a><a href="#s35">35 · Measure</a><a href="#s36">36 · Box test</a><a href="#s37">37 · Box hits</a><a href="#s38">38 · Battle test</a>
+   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a><a href="#s33">33 · Grab</a><a href="#s34">34 · Knockdown</a><a href="#s35">35 · Measure</a><a href="#s36">36 · Box test</a><a href="#s37">37 · Box hits</a><a href="#s38">38 · Battle test</a><a href="#s39">39 · Key 3</a><a href="#s40">40 · Service</a><a href="#s41">41 · Cooldown</a><a href="#s42">42 · CE</a><a href="#s43">43 · Windup</a><a href="#s44">44 · Marker</a><a href="#s45">45 · Spokes</a><a href="#s46">46 · Web VFX</a>
  </nav>
  <section class="step" id="fix">
   <div class="stephead"><span class="number">01</span><h2>Our two mistakes. Your two fixes.</h2></div>
@@ -1595,6 +1596,242 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 <div class="pass"><strong>Pass:</strong> a tested two-hit Cleave with a temporary knockdown. This is still not a custom animated grab or joint-ragdoll rig.</div>
 <p class="try"><strong>Next phase:</strong> Spiderweb Cleave. We'll use the same small-test approach to build a circular area attack.</p><label class="done"><input type="checkbox" data-step="s38"> Step 38 passed in Studio</label></div>
 </section>
+
+<div class="phase-compact" id="phase-spiderweb"><strong>PHASE 2C · SPIDERWEB CLEAVE</strong><p>Save a new copy of your Step 38 Roblox place first: <code>CursedPandemonium_BeforeSpiderweb.rbxl</code>. Keep the working attacks. Each stage should work before you move on.</p><p><strong>Henry's specs:</strong> 17 damage · 35 CE · 20-second cooldown · 1-second interruptible windup · 40-stud area · unblockable and undodgeable · upward launch 30. His Spiderweb section says <strong>1.6 seconds</strong> ragdoll, although the general ragdoll section says <strong>4 seconds</strong>. We'll use 1.6 for now, and check that decision with Henry. Visuals and physics timings are working defaults.</p></div>
+
+<section class="step" id="s39"><div class="stephead"><span class="number">39</span><h2>Make key 3 reach the server.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> pressing <code>3</code> reaches the server. No attack yet.</p>
+<ol><li>Stop Play. Open <strong>StarterPlayer → StarterPlayerScripts → CombatClient</strong>. Find the Step 17 <code>if input.KeyCode == Enum.KeyCode.Two then</code> block.</li><li><strong>After that block's <code>end</code>, before the <code>end)</code> closing the InputBegan connection</strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>CombatClient · ADD AFTER KEY 2 BLOCK</span><button type="button" data-copy="c60">COPY</button></div><pre id="c60">-- Press 3 = Spiderweb Cleave
+if input.KeyCode == Enum.KeyCode.Three then
+    print("Spiderweb request sent")
+    combatAction:FireServer("Spiderweb")
+end</pre></div>
+<ol start="3"><li>In <strong>ServerScriptService → CombatActionHandler</strong> find <code>elseif action == "Cleave" then</code> and its <code>CleaveService.Activate(player)</code>. Add a sibling branch <strong>after that line, before the action chain's final <code>end</code></strong>:</li></ol>
+<div class="codebox"><div class="codehead"><span>CombatActionHandler · ADD NEW ELSEIF, SAME INDENT AS CLEAVE</span><button type="button" data-copy="c61">COPY</button></div><pre id="c61">elseif action == "Spiderweb" then
+    print("[Server] Spiderweb received from", player.Name)</pre></div>
+<p class="tip"><strong>Keep:</strong> the original final <code>end</code> and <code>end)</code>. Don't put another <code>end</code> just after this new branch.</p>
+<h3>Test 39</h3><p>Play, click the game and press <code>3</code>. Output shows <code>Spiderweb request sent</code> on Client and <code>[Server] Spiderweb received from ...</code> on Server. Keys <code>1</code> and <code>2</code> still work.</p><div class="pass">Pass: two messages, no new errors.</div><label class="done"><input type="checkbox" data-step="s39"> Step 39 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s40"><div class="stephead"><span class="number">40</span><h2>Give Spiderweb its own settings and service.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> the server uses a new Spiderweb module, separate from Cleave and Dismantle.</p>
+<ol><li>Under <strong>ServerScriptService → Services</strong>, create a new <strong>ModuleScript</strong> named <code>SpiderwebConfig</code>. Delete the default template; enter this entire module:</li></ol>
+<div class="codebox"><div class="codehead"><span>Services → SpiderwebConfig · COMPLETE NEW MODULE</span><button type="button" data-copy="c62">COPY</button></div><pre id="c62">local SpiderwebConfig = {
+    Damage = 17,
+    Cost = 35,
+    Cooldown = 20,
+    Windup = 1,
+    Radius = 40,
+    RagdollDuration = 1.6,
+    UpwardLaunch = 30,
+}
+
+return SpiderwebConfig</pre></div>
+<ol start="2"><li>In <strong>Services</strong>, create <strong>ModuleScript → SpiderwebService</strong>. Replace its default template entirely:</li></ol>
+<div class="codebox"><div class="codehead"><span>Services → SpiderwebService · COMPLETE NEW MODULE</span><button type="button" data-copy="c63">COPY</button></div><pre id="c63">local SpiderwebConfig = require(script.Parent.SpiderwebConfig)
+local SpiderwebService = {}
+
+function SpiderwebService.Activate(player)
+    print("[Spiderweb] configured:",
+        SpiderwebConfig.Damage, "damage;",
+        SpiderwebConfig.Cost, "CE")
+end
+
+return SpiderwebService</pre></div>
+<ol start="3"><li>In <strong>CombatActionHandler</strong>, add this beside the other <code>require</code> lines:</li></ol>
+<div class="codebox"><div class="codehead"><span>CombatActionHandler · ADD REQUIRE AT TOP</span><button type="button" data-copy="c64">COPY</button></div><pre id="c64">local SpiderwebService = require(game.ServerScriptService.Services.SpiderwebService)</pre></div>
+<ol start="4"><li>Replace <strong>only the Step 39 print line</strong> under <code>elseif action == "Spiderweb" then</code> with:</li></ol>
+<div class="codebox"><div class="codehead"><span>CombatActionHandler · REPLACE ONE PRINT LINE ONLY</span><button type="button" data-copy="c65">COPY</button></div><pre id="c65">SpiderwebService.Activate(player)</pre></div>
+<h3>Test 40</h3><p>Press <code>3</code>. Server Output prints <code>[Spiderweb] configured: 17 damage; 35 CE</code>. Change <code>Damage = 17</code> to <code>9</code>, restart and see the print change; <strong>restore 17</strong>. No damage or energy change yet.</p><div class="pass">Pass: the server reads the new config.</div><label class="done"><input type="checkbox" data-step="s40"> Step 40 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s41"><div class="stephead"><span class="number">41</span><h2>Stop unlimited Spiderweb casts.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> add a 20-second cooldown and reject stunned, protected or dead casters.</p>
+<ol><li>Open <strong>Services → SpiderwebService</strong>. Directly below the existing <code>SpiderwebConfig</code> require, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE BELOW CONFIG</span><button type="button" data-copy="c66">COPY</button></div><pre id="c66">local StateService = require(script.Parent.StateService)</pre></div>
+<ol start="2"><li>Inside <code>function SpiderwebService.Activate(player)</code>, delete <strong>only the temporary three-line configured print statement</strong>. Keep the function header and its closing <code>end</code>; insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · REPLACE CONFIGURED PRINT</span><button type="button" data-copy="c67">COPY</button></div><pre id="c67">local state = StateService.GetState(player)
+local character = player.Character
+local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+local root = character and character:FindFirstChild("HumanoidRootPart")
+
+if not state or not humanoid or humanoid.Health &lt;= 0 or not root then
+    print("[Spiderweb] no living character")
+    return
+end
+if state.IsStunned or state.HasSpawnProtection then
+    print("[Spiderweb] stunned or spawn-protected")
+    return
+end
+
+local readyAt = state.Cooldowns.Spiderweb or 0
+if os.clock() &lt; readyAt then
+    print("[Spiderweb] cooldown:", math.ceil(readyAt - os.clock()), "s")
+    return
+end
+
+state.Cooldowns.Spiderweb = os.clock() + SpiderwebConfig.Cooldown
+print("[Spiderweb] accepted")</pre></div>
+<h3>Test 41</h3><p>Wait for the 3-second spawn protection. Press <code>3</code>: accepted. Immediately press it again: cooldown refusal, no second acceptance. Wait 20 seconds and repeat: accepted.</p><div class="pass">Pass: accepted → refused → accepted, without breaking either older attack.</div><label class="done"><input type="checkbox" data-step="s41"> Step 41 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s42"><div class="stephead"><span class="number">42</span><h2>Make each accepted cast cost 35 CE.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> CE drops on accepted casts, not rejected ones.</p>
+<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>state.Cooldowns.Spiderweb = os.clock() + SpiderwebConfig.Cooldown</code>.</li><li><strong>Directly above that assignment</strong>, after the cooldown rejection, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD ABOVE COOLDOWN ASSIGNMENT</span><button type="button" data-copy="c68">COPY</button></div><pre id="c68">if state.CE &lt; SpiderwebConfig.Cost then
+    print("[Spiderweb] not enough CE:", state.CE)
+    return
+end
+
+state.CE = state.CE - SpiderwebConfig.Cost
+StateService.SyncAttributes(player)
+print("[Spiderweb] CE remaining:", state.CE)</pre></div>
+<h3>Test 42</h3><p>Press <code>3</code> at full CE: the bar drops from 100 to approximately 65, then continues its original +2 CE/s regeneration. Press again during cooldown: no extra charge. Temporarily set <code>Cost = 101</code>, restart and check that an insufficient-CE press costs nothing and starts no cooldown. <strong>Restore Cost = 35.</strong></p><div class="pass">Pass: 35 CE once per accepted cast.</div><label class="done"><input type="checkbox" data-step="s42"> Step 42 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s43"><div class="stephead"><span class="number">43</span><h2>Add a one-second interruptible windup.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> the attack has a one-second delay; an M1 stun during that delay cancels it.</p>
+<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>print("[Spiderweb] accepted")</code>.</li><li><strong>Directly below that print, before Activate's final <code>end</code></strong>, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AFTER ACCEPTED PRINT</span><button type="button" data-copy="c69">COPY</button></div><pre id="c69">print("[Spiderweb] windup started")
+local windupEndsAt = os.clock() + SpiderwebConfig.Windup
+
+while os.clock() &lt; windupEndsAt do
+    task.wait(math.min(0.05, windupEndsAt - os.clock()))
+
+    if player.Character ~= character
+        or humanoid.Health &lt;= 0
+        or not root.Parent
+        or state.IsStunned then
+        print("[Spiderweb] interrupted")
+        return
+    end
+end
+
+print("[Spiderweb] released")</pre></div>
+<h3>Test 43</h3><p>Press <code>3</code> and watch <code>windup started</code>, then <code>released</code> roughly one second later. Temporarily set <code>Windup = 2</code>, test with two players and let Player 2 land M1 during windup: Output should show <code>interrupted</code> but no <code>released</code>. Restore <strong>1</strong>.</p><div class="pass">Pass: both normal release and interrupted cast behave correctly. CE/cooldown remain charged at cast start (working default).</div><label class="done"><input type="checkbox" data-step="s43"> Step 43 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s44"><div class="stephead"><span class="number">44</span><h2>Show a casting mark on the ground.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> the server creates a temporary neon marker during the windup. No damage.</p>
+<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>print("[Spiderweb] windup started")</code>.</li><li><strong>Directly below it, before <code>local windupEndsAt</code></strong>, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD BEFORE WINDUP TIMER</span><button type="button" data-copy="c70">COPY</button></div><pre id="c70">local groundCenter = root.Position - Vector3.new(0, 2.8, 0)
+local webPieces = {}
+
+local marker = Instance.new("Part")
+marker.Name = "SpiderwebCenter"
+marker.Anchored = true
+marker.CanCollide = false
+marker.CanTouch = false
+marker.CanQuery = false
+marker.Material = Enum.Material.Neon
+marker.Color = Color3.fromRGB(220, 40, 63)
+marker.Size = Vector3.new(4, 0.12, 4)
+marker.CFrame = CFrame.new(groundCenter)
+marker.Parent = workspace
+
+table.insert(webPieces, marker)
+game:GetService("Debris"):AddItem(
+    marker, SpiderwebConfig.Windup + 0.6
+)</pre></div>
+<h3>Test 44</h3><p>Press <code>3</code>: a red square appears near your feet before release and disappears shortly afterward. Test an interrupted cast: Debris should still clean it up. The 2.8-stud height offset is a provisional choice for a flat arena floor.</p><div class="pass">Pass: visible mark and no leftover Part.</div><label class="done"><input type="checkbox" data-step="s44"> Step 44 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s45"><div class="stephead"><span class="number">45</span><h2>Turn the mark into eight spiderweb spokes.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> eight red spokes spread outward during windup, visible to both players.</p>
+<ol><li>In <strong>SpiderwebService.Activate</strong>, find Step 44's <code>game:GetService("Debris"):AddItem(marker, ...)</code>.</li><li><strong>After that call's closing <code>)</code>, but before <code>local windupEndsAt</code></strong>, insert:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · AFTER MARKER CLEANUP</span><button type="button" data-copy="c71">COPY</button></div><pre id="c71">for i = 1, 8 do
+    local angle = (i - 1) * math.pi / 4
+    local endpoint = groundCenter + Vector3.new(
+        math.cos(angle) * SpiderwebConfig.Radius,
+        0,
+        math.sin(angle) * SpiderwebConfig.Radius
+    )
+
+    local spoke = Instance.new("Part")
+    spoke.Name = "SpiderwebSpoke"
+    spoke.Anchored = true
+    spoke.CanCollide = false
+    spoke.CanTouch = false
+    spoke.CanQuery = false
+    spoke.Material = Enum.Material.Neon
+    spoke.Color = Color3.fromRGB(230, 45, 70)
+    spoke.Size = Vector3.new(0.16, 0.12, SpiderwebConfig.Radius)
+    spoke.CFrame = CFrame.lookAt(
+        (groundCenter + endpoint) / 2, endpoint
+    )
+    spoke.Parent = workspace
+
+    table.insert(webPieces, spoke)
+    game:GetService("Debris"):AddItem(
+        spoke, SpiderwebConfig.Windup + 0.6
+    )
+end</pre></div>
+<h3>Test 45</h3><p>Two-player Play: one cast creates eight spokes around the caster. The effect should be visible in <strong>both</strong> game windows and disappear afterward. There is still no damage.</p><div class="pass">Pass: eight spokes; no leftovers. Test on flat ground first.</div><label class="done"><input type="checkbox" data-step="s45"> Step 45 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s46"><div class="stephead"><span class="number">46</span><h2>Connect the web; make it rise with a burst of dust.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> three rings turn the spokes into a web. When windup ends, the web rises, fades and makes dust.</p>
+<ol><li>In <strong>SpiderwebService.Activate</strong>, find the closing <code>end</code> of Step 45's <code>for i = 1, 8 do</code> loop. <strong>After it, before <code>local windupEndsAt</code></strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · AFTER SPOKES LOOP</span><button type="button" data-copy="c72">COPY</button></div><pre id="c72">for ring = 1, 3 do
+    local radius = SpiderwebConfig.Radius * ring / 3
+    for segment = 1, 8 do
+        local a = (segment - 1) * math.pi / 4
+        local b = segment * math.pi / 4
+        local pointA = groundCenter + Vector3.new(
+            math.cos(a) * radius, 0, math.sin(a) * radius
+        )
+        local pointB = groundCenter + Vector3.new(
+            math.cos(b) * radius, 0, math.sin(b) * radius
+        )
+
+        local thread = Instance.new("Part")
+        thread.Name = "SpiderwebThread"
+        thread.Anchored = true
+        thread.CanCollide = false
+        thread.CanTouch = false
+        thread.CanQuery = false
+        thread.Material = Enum.Material.Neon
+        thread.Color = Color3.fromRGB(230, 45, 70)
+        thread.Size = Vector3.new(
+            0.14, 0.12, (pointB - pointA).Magnitude
+        )
+        thread.CFrame = CFrame.lookAt((pointA + pointB) / 2, pointB)
+        thread.Parent = workspace
+
+        table.insert(webPieces, thread)
+        game:GetService("Debris"):AddItem(
+            thread, SpiderwebConfig.Windup + 0.6
+        )
+    end
+end</pre></div>
+<ol start="2"><li>Find <code>print("[Spiderweb] released")</code>. <strong>Directly below this print, before Activate's closing <code>end</code></strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AFTER RELEASE PRINT</span><button type="button" data-copy="c73">COPY</button></div><pre id="c73">local TweenService = game:GetService("TweenService")
+for _, part in ipairs(webPieces) do
+    if part.Parent then
+        TweenService:Create(part, TweenInfo.new(0.35), {
+            Transparency = 1,
+            Position = part.Position + Vector3.new(0, 3, 0)
+        }):Play()
+    end
+end
+
+local dustHost = Instance.new("Part")
+dustHost.Name = "SpiderwebDust"
+dustHost.Anchored = true
+dustHost.Transparency = 1
+dustHost.CanCollide = false
+dustHost.CanTouch = false
+dustHost.CanQuery = false
+dustHost.Size = Vector3.new(1, 1, 1)
+dustHost.Position = groundCenter
+dustHost.Parent = workspace
+
+local dust = Instance.new("ParticleEmitter")
+dust.Rate = 0
+dust.Lifetime = NumberRange.new(0.3, 0.6)
+dust.Speed = NumberRange.new(4, 9)
+dust.SpreadAngle = Vector2.new(180, 180)
+dust.Size = NumberSequence.new(0.8)
+dust.Color = ColorSequence.new(Color3.fromRGB(100, 68, 72))
+dust.Parent = dustHost
+dust:Emit(28)
+
+game:GetService("Debris"):AddItem(dustHost, 1.5)</pre></div>
+<h3>Test 46</h3><p>Press <code>3</code>. The web appears <em>during</em> the windup, then rises and fades with a brief dust burst. Check both windows and confirm every Part disappears after a few seconds. On interrupted casts, there should be no release dust.</p><div class="pass">Pass: web, rise, dust and cleanup. This is still visual only.</div><label class="done"><input type="checkbox" data-step="s46"> Step 46 passed in Roblox Studio</label></div></section>
 
  <div class="finish">
   <h2>Save what actually worked.</h2>
