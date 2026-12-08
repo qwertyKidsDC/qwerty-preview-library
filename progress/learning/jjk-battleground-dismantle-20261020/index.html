@@ -21,6 +21,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
 .henry-conversation{margin:17px 0 24px;padding:18px 20px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:9px;background:#f7f8ff}.henry-conversation .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--blue)}.henry-conversation h3{margin:6px 0 8px}.henry-conversation ol{margin:12px 0 14px;padding-left:22px}.henry-conversation li{margin:9px 0;line-height:1.45}.henry-notes-label{display:block;font-weight:700;margin-bottom:7px}.henry-conversation textarea{display:block;box-sizing:border-box;width:100%;padding:11px 12px;font:inherit;line-height:1.5;resize:vertical;min-height:98px;background:white;color:var(--ink);border:1.5px solid var(--line);border-radius:7px}.henry-conversation textarea:focus{outline:2px solid var(--blue);outline-offset:2px}.henry-conversation .henry-notes-hint{font-size:.82rem;margin:9px 0 0;color:var(--muted)}
 #s28 .number,#s32 .number,#s36 .number{background:var(--green)}#s29 .number,#s33 .number,#s37 .number{background:var(--pink)}#s30 .number,#s34 .number,#s38 .number{background:var(--orange)}#s31 .number,#s35 .number{background:var(--blue);color:white}
 .phase-compact{margin:18px 0 14px;padding:12px 16px;background:#fff;border-left:5px solid var(--blue);border-radius:5px}.phase-compact strong{font-size:.84rem;color:var(--blue)}.phase-compact p{font-size:.92rem;margin:7px 0 0}#s39 .number,#s43 .number{background:var(--green)}#s40 .number,#s44 .number{background:var(--pink)}#s41 .number,#s45 .number{background:var(--orange)}#s42 .number,#s46 .number{background:var(--blue);color:white}
+#s47 .number,#s51 .number{background:var(--green)}#s48 .number,#s52 .number{background:var(--pink)}#s49 .number,#s53 .number{background:var(--orange)}#s50 .number{background:var(--blue);color:white}
 </style>
 </head>
 <body>
@@ -39,7 +40,7 @@ details{border:1px solid var(--line);border-radius:9px;background:#f5f9fa;margin
  <p><strong>WORKING DEFAULT · visual preview:</strong> the temporary Part sizes, animation length and one-second cleanup are just starting choices for testing appearance. They do not set damage, hitbox size, windup or cooldown.</p>
  </div>
  <nav class="trail" aria-label="Jump to a task">
-   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a><a href="#s33">33 · Grab</a><a href="#s34">34 · Knockdown</a><a href="#s35">35 · Measure</a><a href="#s36">36 · Box test</a><a href="#s37">37 · Box hits</a><a href="#s38">38 · Battle test</a><a href="#s39">39 · Key 3</a><a href="#s40">40 · Service</a><a href="#s41">41 · Cooldown</a><a href="#s42">42 · CE</a><a href="#s43">43 · Windup</a><a href="#s44">44 · Marker</a><a href="#s45">45 · Spokes</a><a href="#s46">46 · Web VFX</a>
+   <a href="#fix">01 · Fix code</a><a href="#name">02 · Name parts</a><a href="#test">03 · Test</a><a href="#server">04 · Server request</a><a href="#slash">05 · First slash</a><a href="#animate">06 · Animate</a><a href="#layers">07 · Add a stroke</a><a href="#multiplayer">08 · Test together</a><a href="#s09">09 · Specs</a><a href="#s10">10 · Cooldown</a><a href="#s11">11 · CE</a><a href="#s12">12 · Windup</a><a href="#s13">13 · Target</a><a href="#s14">14 · Damage</a><a href="#s15">15 · Defence</a><a href="#s16">16 · Battle test</a><a href="#s17">17 · Key 2</a><a href="#s18">18 · Service</a><a href="#s19">19 · Cooldown</a><a href="#s20">20 · CE</a><a href="#s21">21 · Windup</a><a href="#s22">22 · Visual</a><a href="#s23">23 · Target</a><a href="#s24">24 · Damage</a><a href="#s25">25 · Push</a><a href="#s26">26 · Defend</a><a href="#s27">27 · Battle lab</a><a href="#s28">28 · Combo settings</a><a href="#s29">29 · Slam</a><a href="#s30">30 · Slash</a><a href="#s31">31 · Effects</a><a href="#s32">32 · Throw</a><a href="#s33">33 · Grab</a><a href="#s34">34 · Knockdown</a><a href="#s35">35 · Measure</a><a href="#s36">36 · Box test</a><a href="#s37">37 · Box hits</a><a href="#s38">38 · Battle test</a><a href="#s39">39 · Key 3</a><a href="#s40">40 · Service</a><a href="#s41">41 · Cooldown</a><a href="#s42">42 · CE</a><a href="#s43">43 · Windup</a><a href="#s44">44 · Marker</a><a href="#s45">45 · Spokes</a><a href="#s46">46 · Web VFX</a><a href="#s47">47 · Targets</a><a href="#s48">48 · Damage</a><a href="#s49">49 · Defences</a><a href="#s50">50 · Launch</a><a href="#s51">51 · Knockdown</a><a href="#s52">52 · Shared recovery</a><a href="#s53">53 · Battle lab</a>
  </nav>
  <section class="step" id="fix">
   <div class="stephead"><span class="number">01</span><h2>Our two mistakes. Your two fixes.</h2></div>
@@ -1833,9 +1834,201 @@ dust:Emit(28)
 game:GetService("Debris"):AddItem(dustHost, 1.5)</pre></div>
 <h3>Test 46</h3><p>Press <code>3</code>. The web appears <em>during</em> the windup, then rises and fades with a brief dust burst. Check both windows and confirm every Part disappears after a few seconds. On interrupted casts, there should be no release dust.</p><div class="pass">Pass: web, rise, dust and cleanup. This is still visual only.</div><label class="done"><input type="checkbox" data-step="s46"> Step 46 passed in Roblox Studio</label></div></section>
 
+<section class="step" id="s47"><div class="stephead"><span class="number">47</span><h2>Find every opponent inside the web.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> one cast can find multiple opponents within the specified <strong>40-stud radius</strong>. For now it prints names but deals no damage.</p>
+<ol><li>Stop Play. In <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>SpiderwebTargeting</code>. Delete its template and enter this <strong>complete new module</strong>:</li></ol>
+<div class="codebox"><div class="codehead"><span>Services → SpiderwebTargeting · COMPLETE MODULE</span><button type="button" data-copy="c74">COPY</button></div><pre id="c74">local Players = game:GetService("Players")
+local SpiderwebConfig = require(script.Parent.SpiderwebConfig)
+local SpiderwebTargeting = {}
+
+function SpiderwebTargeting.FindAll(player, center)
+    local targets = {}
+
+    for _, other in ipairs(Players:GetPlayers()) do
+        if other ~= player then
+            local character = other.Character
+            local humanoid = character
+                and character:FindFirstChildOfClass("Humanoid")
+            local targetRoot = character
+                and character:FindFirstChild("HumanoidRootPart")
+
+            if humanoid and humanoid.Health &gt; 0 and targetRoot then
+                local distance = (targetRoot.Position - center).Magnitude
+                if distance &lt;= SpiderwebConfig.Radius then
+                    table.insert(targets, other)
+                end
+            end
+        end
+    end
+
+    return targets
+end
+
+return SpiderwebTargeting</pre></div>
+<ol start="2"><li>In <strong>SpiderwebService</strong>, add this with the other <code>require</code> lines at the top:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD WITH REQUIRE LINES</span><button type="button" data-copy="c75">COPY</button></div><pre id="c75">local SpiderwebTargeting = require(script.Parent.SpiderwebTargeting)</pre></div>
+<ol start="3"><li>Still in <code>SpiderwebService.Activate</code>, find the Step 46 release code ending <code>game:GetService("Debris"):AddItem(dustHost, 1.5)</code>. <strong>Immediately below that line, before the function's closing <code>end</code></strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AT END OF RELEASE, BEFORE END</span><button type="button" data-copy="c76">COPY</button></div><pre id="c76">local targets = SpiderwebTargeting.FindAll(player, root.Position)
+print("[Spiderweb] targets found:", #targets)
+
+for _, target in ipairs(targets) do
+    print("[Spiderweb] in range:", target.Name)
+end</pre></div>
+<h3>Test 47</h3><p>Run with <strong>2 players</strong> at roughly 10 studs apart: Player 1 presses <code>3</code> and Output says <code>targets found: 1</code>. Move Player 2 beyond 40 studs, recast after cooldown and see <code>0</code>. If available, try 3 clients to see <code>2</code>. Nobody loses HP yet. Dead players and the caster themselves are excluded.</p>
+<div class="pass">Pass: multi-target detection works independently of damage.</div>
+<p class="try"><strong>Working targeting default:</strong> this checks 3D distance and doesn't check walls or floor levels. It can select a player behind a wall. We can revise that design after the basic AoE works.</p><label class="done"><input type="checkbox" data-step="s47"> Step 47 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s48"><div class="stephead"><span class="number">48</span><h2>Make Spiderweb deal 17 damage.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> everyone in range can take <strong>17 HP damage</strong> from one valid cast; nobody outside the radius is hit. The existing damage service continues to handle HP and spawn protection.</p>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService</strong>, add this require at the top with the others:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c77">COPY</button></div><pre id="c77">local DamageService = require(script.Parent.DamageService)</pre></div>
+<ol start="2"><li>Inside <code>SpiderwebService.Activate</code>, find the Step 47 loop beginning <code>for _, target in ipairs(targets) do</code> which currently <em>only prints</em> the target name.</li><li><strong>Replace that entire small loop, including its closing <code>end</code>, only</strong> with:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · REPLACE TARGET-PRINT LOOP</span><button type="button" data-copy="c78">COPY</button></div><pre id="c78">for _, target in ipairs(targets) do
+    local applied = DamageService.ApplyDamage(
+        player, target, SpiderwebConfig.Damage, 0
+    )
+
+    if applied then
+        print("[Spiderweb] hit:", target.Name)
+    else
+        print("[Spiderweb] protected or defended:", target.Name)
+    end
+end</pre></div>
+<h3>Test 48</h3><p>In two-player Play, wait for both players' spawn protection to end. Cast within range: Player 2's HP changes <strong>100 → 83</strong>. Cast outside 40 studs: no damage. Reset Player 2 and cast while they have spawn protection: 0 damage. Try F Block or R Dodge: they may still stop the hit <em>at this step</em>. That's expected; we'll change only Spiderweb's defence rules in Step 49.</p><div class="pass">Pass: 17 damage to living, unprotected targets in range; no double HP sync and no accidental hit to the caster.</div><label class="done"><input type="checkbox" data-step="s48"> Step 48 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s49"><div class="stephead"><span class="number">49</span><h2>Make Spiderweb unblockable and undodgeable.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> F Block and R Dodge no longer prevent Spiderweb, while they still work normally against Dismantle and Cleave. Spawn protection must remain effective.</p>
+<h3>A · Add one optional parameter to the shared DamageService</h3>
+<ol><li>Stop Play. Open <strong>ServerScriptService → Services → DamageService</strong>. After Step 26, its function header includes <code>ignoreBlock</code>.</li><li><strong>Replace that header line only</strong> with this six-argument version. Keep all code inside the function:</li></ol>
+<div class="codebox"><div class="codehead"><span>DamageService · REPLACE FUNCTION HEADER ONLY</span><button type="button" data-copy="c79">COPY</button></div><pre id="c79">function DamageService.ApplyDamage(attacker, target, damageAmount, stunDuration, ignoreBlock, ignoreDodge)</pre></div>
+<ol start="3"><li>In the same <strong>DamageService</strong>, find the existing dodge guard <code>if targetState.IsDodging then</code> near the start of <code>ApplyDamage</code>. <strong>Replace only the <code>if</code> line</strong> with:</li></ol>
+<div class="codebox"><div class="codehead"><span>DamageService · REPLACE ONE DODGE IF LINE</span><button type="button" data-copy="c80">COPY</button></div><pre id="c80">if targetState.IsDodging and not ignoreDodge then</pre></div>
+<p class="tip"><strong>Don't delete</strong> the dodge block's <code>return false</code> or its closing <code>end</code>. The existing fifth argument <code>ignoreBlock</code> stays unchanged. M1, Dismantle and Cleave don't provide a sixth argument, so their previous dodge rules still apply.</p>
+<h3>B · Call DamageService with both switches for Spiderweb</h3>
+<ol start="4"><li>Open <strong>Services → SpiderwebService</strong>. In the Step 48 target loop, find its <code>local applied = DamageService.ApplyDamage(...)</code> call.</li><li><strong>Replace only that complete call</strong>, not the surrounding <code>if applied then</code> or loop, with:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · REPLACE DAMAGE CALL ONLY</span><button type="button" data-copy="c81">COPY</button></div><pre id="c81">local applied = DamageService.ApplyDamage(
+    player, target, SpiderwebConfig.Damage, 0,
+    true, true -- ignore Block and Dodge, not spawn protection
+)</pre></div>
+<h3>Test 49</h3><p>Two players, after protection: hold F facing the caster and receive 17 damage from Spiderweb. Repeat with R Dodge active: still 17 damage. Then test Dismantle against F and Cleave against R: those defences <strong>must still work</strong>. Reset Player 2 and cast while they are spawn-protected: 0 damage.</p>
+<div class="pass">Pass: Spiderweb ignores block/dodge, but not spawn protection; both earlier abilities retain their rules.</div><label class="done"><input type="checkbox" data-step="s49"> Step 49 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s50"><div class="stephead"><span class="number">50</span><h2>Launch every successful target upward.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> targets who actually take damage are launched upward. Henry specified upward launch strength <strong>30</strong>; for this first physics test we'll treat that number as a <strong>vertical speed</strong>, not a guaranteed 30-stud travel distance.</p>
+<ol><li>Stop Play. Open <strong>Services → SpiderwebService</strong>. Find the Step 48/49 loop and the successful hit block <code>if applied then</code> with <code>print("[Spiderweb] hit:", target.Name)</code>.</li><li><strong>Directly below that hit print, still inside <code>if applied then</code> and above its <code>else</code></strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD INSIDE if applied, AFTER HIT PRINT</span><button type="button" data-copy="c82">COPY</button></div><pre id="c82">local targetCharacter = target.Character
+local targetRoot = targetCharacter
+    and targetCharacter:FindFirstChild("HumanoidRootPart")
+
+if targetRoot then
+    local attachment = Instance.new("Attachment")
+    attachment.Name = "SpiderwebLiftAttachment"
+    attachment.Parent = targetRoot
+
+    local lift = Instance.new("LinearVelocity")
+    lift.Name = "SpiderwebLiftVelocity"
+    lift.Attachment0 = attachment
+    lift.RelativeTo = Enum.ActuatorRelativeTo.World
+    lift.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+    local currentVelocity = targetRoot.AssemblyLinearVelocity
+    lift.VectorVelocity = Vector3.new(
+        currentVelocity.X,
+        SpiderwebConfig.UpwardLaunch,
+        currentVelocity.Z
+    )
+    lift.MaxForce = math.huge
+    lift.Parent = targetRoot
+
+    game:GetService("Debris"):AddItem(lift, 0.2)
+    game:GetService("Debris"):AddItem(attachment, 0.2)
+    print("[Spiderweb] launch applied to:", target.Name)
+end</pre></div>
+<h3>Test 50</h3><p>Cast on an undefended Player 2 within range. They should lose 17 HP and rise briefly. Try a miss: nobody launches. Observe both client windows and check that <code>SpiderwebLiftVelocity</code> and <code>SpiderwebLiftAttachment</code> disappear from Explorer after a second.</p><div class="pass">Pass: an actual hit causes a visible launch, a miss doesn't, and the physics objects clean up.</div>
+<p class="tip"><strong>Physics gate:</strong> client-owned Roblox character physics may not follow a server-created LinearVelocity as expected. If Output says launch applied but the target doesn't move, record that result. Don't change working knockback code blindly; it needs a real multiplayer test.</p><label class="done"><input type="checkbox" data-step="s50"> Step 50 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s51"><div class="stephead"><span class="number">51</span><h2>Add a reusable 1.6-second knockdown.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> a Spiderweb victim gets up normally after <strong>1.6 seconds</strong>. We'll put recovery in one shared service so overlapping knockdowns can't clear each other early.</p>
+<ol><li>Stop Play. Under <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>KnockdownService</code>. Delete its template and enter the entire new module:</li></ol>
+<div class="codebox"><div class="codehead"><span>Services → KnockdownService · COMPLETE MODULE</span><button type="button" data-copy="c83">COPY</button></div><pre id="c83">local KnockdownService = {}
+
+function KnockdownService.Apply(targetPlayer, duration)
+    local character = targetPlayer.Character
+    local humanoid = character
+        and character:FindFirstChildOfClass("Humanoid")
+    if not humanoid or humanoid.Health &lt;= 0 then
+        return false
+    end
+
+    local endsAt = math.max(
+        humanoid:GetAttribute("QwertyDownUntil") or 0,
+        os.clock() + duration
+    )
+    humanoid:SetAttribute("QwertyDownUntil", endsAt)
+    humanoid.PlatformStand = true
+
+    task.delay(duration + 0.1, function()
+        if targetPlayer.Character ~= character
+            or not humanoid.Parent then
+            return
+        end
+        if os.clock() &gt;= (humanoid:GetAttribute("QwertyDownUntil") or 0) then
+            humanoid.PlatformStand = false
+            humanoid:SetAttribute("QwertyDownUntil", nil)
+        end
+    end)
+    return true
+end
+
+return KnockdownService</pre></div>
+<ol start="2"><li>Open <strong>Services → SpiderwebService</strong>. Add this with the other <code>require</code> lines at the top:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c84">COPY</button></div><pre id="c84">local KnockdownService = require(script.Parent.KnockdownService)</pre></div>
+<ol start="3"><li>In the damage call from Step 49, find the fourth argument <code>0</code> (the stun duration). <strong>Replace only that <code>0</code></strong> with:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · REPLACE FOURTH DAMAGE ARGUMENT</span><button type="button" data-copy="c85">COPY</button></div><pre id="c85">SpiderwebConfig.RagdollDuration</pre></div>
+<p class="tip"><strong>Keep all other arguments:</strong> <code>player, target, SpiderwebConfig.Damage,</code> then <code>SpiderwebConfig.RagdollDuration, true, true</code>. The existing stun service now refuses combat actions while the victim is down.</p>
+<ol start="4"><li>In the same target loop's <code>if applied then</code> section, find the end of Step 50's <code>if targetRoot then ... end</code> launch block. <strong>Immediately after that <code>end</code>, but before the <code>else</code> for a failed hit</strong>, add:</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService · ADD AFTER LIFT IF BLOCK, INSIDE if applied</span><button type="button" data-copy="c86">COPY</button></div><pre id="c86">KnockdownService.Apply(target, SpiderwebConfig.RagdollDuration)
+print("[Spiderweb] knockdown:", SpiderwebConfig.RagdollDuration)</pre></div>
+<h3>Test 51</h3><p>Two clients: hit Player 2. Their HP drops 17, they launch, and they enter a brief PlatformStand knockdown. Combat controls are refused during their 1.6-second stun, then they recover. Reset the victim during knockdown: the new character must move normally. <strong>This is still a temporary knockdown, not a limb-joint ragdoll rig.</strong></p><div class="pass">Pass: complete and reversible Spiderweb hit. Next we'll make Cleave use the same recovery logic before testing overlapping knockdowns.</div><label class="done"><input type="checkbox" data-step="s51"> Step 51 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s52"><div class="stephead"><span class="number">52</span><h2>Make Cleave and Spiderweb share the recovery rule.</h2></div><div class="stepbody">
+<p><strong>Win:</strong> if one attacker uses Cleave and another uses Spiderweb on the same player, the first recovery timer must not cancel the second knockdown.</p>
+<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Add this beside the existing <code>require</code> lines at the top:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c87">COPY</button></div><pre id="c87">local KnockdownService = require(script.Parent.KnockdownService)</pre></div>
+<ol start="2"><li>In <code>CleaveService.Activate</code>, find the Step 34 block beginning <code>local downHumanoid = grabbedCharacter:FindFirstChildOfClass("Humanoid")</code> and ending with its matching <code>end</code>, which contains <code>CleaveDownUntil</code> and <code>PlatformStand = false</code>. <strong>Replace that complete old knockdown block only</strong>, not the surrounding <code>if slashSucceeded then</code>, <code>throwTarget</code> or visual effects, with:</li></ol>
+<div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE OLD STEP 34 KNOCKDOWN BLOCK</span><button type="button" data-copy="c88">COPY</button></div><pre id="c88">KnockdownService.Apply(
+    targetPlayer, CleaveConfig.KnockdownDuration
+)</pre></div>
+<p class="tip">Now both abilities update the same <code>QwertyDownUntil</code> attribute, and the <strong>latest recovery time wins</strong>. Keep Cleave's regular stun, throw, slash visuals, targeting, cost and cooldown exactly as they were.</p>
+<h3>Test 52</h3><p>Test Cleave alone: still 5+10 damage and a two-second knockdown. Test Spiderweb alone: 17 damage and 1.6 seconds. <strong>Three-client stretch:</strong> Player 1 lands Cleave and Player 2 lands Spiderweb shortly afterward on Player 3. Player 3 must not stand until the later knockdown expires. Reset Player 3 mid-effect to check recovery.</p><div class="pass">Pass: neither ability can release the other's knockdown early; older controls still work.</div><label class="done"><input type="checkbox" data-step="s52"> Step 52 passed in Roblox Studio</label></div></section>
+
+<section class="step" id="s53"><div class="stephead"><span class="number">53</span><h2>Spiderweb battle lab: test it as a real multiplayer ability.</h2></div><div class="stepbody">
+<p><strong>No more code. Now prove it works.</strong> Start with two clients, then use three where possible. Tick only tests you actually performed.</p>
+<div class="checkgrid">
+<label><input type="checkbox"> Key 3 reaches the server; keys 1 and 2 still work</label>
+<label><input type="checkbox"> Only a valid cast costs 35 CE and triggers a 20s cooldown</label>
+<label><input type="checkbox"> The web appears on the ground during the 1s windup</label>
+<label><input type="checkbox"> The web rises, fades, emits dust and cleans up</label>
+<label><input type="checkbox"> A stun during windup cancels the release and damage</label>
+<label><input type="checkbox"> Multiple living opponents in 40 studs can each take 17 HP</label>
+<label><input type="checkbox"> Players outside 40 studs and the caster cannot be damaged</label>
+<label><input type="checkbox"> Spawn-protected players cannot be damaged or launched</label>
+<label><input type="checkbox"> Holding F does not block Spiderweb</label>
+<label><input type="checkbox"> A correctly timed R Dodge does not avoid Spiderweb</label>
+<label><input type="checkbox"> Dismantle still respects F; Cleave still respects R Dodge</label>
+<label><input type="checkbox"> Each valid hit launches its own target upward</label>
+<label><input type="checkbox"> The 1.6s stun/knockdown expires and movement returns</label>
+<label><input type="checkbox"> Cleave still uses its 2s knockdown and 5+10 combo</label>
+<label><input type="checkbox"> Respawn during effects doesn't damage or freeze the new life</label>
+<label><input type="checkbox"> M1, Heavy, Dash, Dodge, Block, HP/CE and respawn still work</label>
+<label><input type="checkbox"> No red script errors or abandoned Parts/Attachments/Velocities</label>
+</div>
+<h3>Save the version that passed</h3><ol><li>Stop Play and save <code>CursedPandemonium_Spiderweb_Phase2C.rbxl</code>. Keep the earlier Phase 2B copy too.</li><li>Write down any behaviour that wasn't reliable—especially actual launch height, slopes, clipping through walls or network-owned physics. Those are real engineering tests, not just code-reading tests.</li><li>Decide whether Spiderweb's final knockdown should be <strong>1.6 seconds</strong> (its ability spec) or <strong>4 seconds</strong> (the general ragdoll section). Don't change the current classroom build without testing that choice.</li></ol>
+<div class="pass">Pass: three independent attack abilities, each tested against the others. The web and ragdoll are functional prototypes, not final commissioned effects or animation.</div>
+<p class="try"><strong>Next:</strong> Rib Shatter—Henry's dash-and-drag attack. We'll construct it in equally small, testable stages.</p><label class="done"><input type="checkbox" data-step="s53"> Step 53 passed in Roblox Studio</label></div></section>
+
  <div class="finish">
   <h2>Save what actually worked.</h2>
-  <p>Steps 01–16 build Dismantle, Steps 17–27 build the Cleave prototype, and Steps 28–38 turn Cleave into a two-hit combo with box targeting and temporary knockdown. Stop at the last <strong>passed</strong> test; preserve a separate working copy before any major change.</p>
+  <p>Steps 01–16 build Dismantle, Steps 17–27 build the Cleave prototype, and Steps 28–38 turn Cleave into a two-hit combo with box targeting and temporary knockdown. Steps 39–53 introduce Spiderweb Cleave, multi-target area damage, a web effect, launch and shared knockdown recovery. Stop at the last <strong>passed</strong> test; preserve a separate working copy before any major change.</p>
   <p>Nothing here replaces Henry's existing game or his approved Phase 2 gameplay specifications. When real damage and CE rules are added, keep Henry's chosen values and label any supplied missing rule as a <strong>WORKING DEFAULT</strong> that can be revised through playtesting.</p>
  </div>
  <footer>QWERTY LABS / HENRY / REPAIRS → FIRST SLASH → VISUAL POLISH → MULTIPLAYER TEST · NOV 2026</footer>
