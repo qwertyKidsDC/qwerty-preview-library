@@ -1405,8 +1405,19 @@ end</pre></div>
     print("[Cleave] throw after slashes")
 end</pre></div>
  <h3>B · Remove the early push</h3>
- <ol start="3"><li>Lower down in <code>Activate</code>, find the <strong>original Step 25 block</strong> containing <code>attachment.Name = "CleavePushAttachment"</code>. It begins <code>if hitSucceeded then</code> and ends <em>just before</em> <code>local slash = Instance.new("Part")</code>.</li>
- <li><strong>Delete that entire old push block only.</strong> Keep the delayed <code>task.delay</code> block from Step 30, the target-result block, and the <code>local slash</code> visual below it. There must now be only one place that creates <code>CleavePushVelocity</code>: the new helper.</li></ol>
+ <p class="tip"><strong>Correction to the earlier instructions:</strong> in the actual Step 31 project, <code>local slash = Instance.new("Part")</code> is <strong>above</strong> the old push block, not below it. The old wording was wrong. You are <strong>deleting</strong> code in Part B, not adding any.</p>
+ <ol start="3">
+  <li>Scroll to the <strong>bottom</strong> of <code>function CleaveService.Activate(player)</code>. You should see your successful-hit section with <code>task.delay(CleaveConfig.FollowUpDelay, function()</code>, the follow-up slash effects, and the matching <code>end)</code>.</li>
+  <li><strong>Below that delayed follow-up</strong>, find the <strong>old second push block</strong> beginning <code>if hitSucceeded then</code>, immediately followed by <code>local targetCharacter = targetPlayer.Character</code>. Its contents include <code>attachment.Name = "CleavePushAttachment"</code> and <code>print("[Cleave] target pushed")</code>.</li>
+  <li><strong>Delete only this old second push block:</strong> from that <code>if hitSucceeded then</code> through its matching final <code>end</code>. Keep the earlier <code>task.delay(... end)</code>, all follow-up slash code, and the final <code>end</code> for <code>Activate</code>. There must be only one place that creates <code>CleavePushVelocity</code>: your new <code>throwTarget</code> helper near the <strong>top</strong> of this file.</li>
+ </ol>
+ <p><strong>Check the last lines of the script.</strong> This is a guide to the structure; you are <em>not</em> adding new <code>end</code> lines:</p>
+ <div class="codebox"><div class="codehead"><span>Bottom of CleaveService · STRUCTURE CHECK ONLY</span></div><pre>    end)  -- closes the delayed follow-up function
+end       -- closes the surrounding if hitSucceeded
+end       -- closes CleaveService.Activate
+
+return CleaveService</pre></div>
+ <p class="tip"><strong>If you started deleting and now have an isolated <code>if targetRoot then</code> near the bottom:</strong> that is leftover old push code. Remove it and its associated old push/attachment lines and unmatched <code>end)</code>. Don't remove the earlier new helper, the follow-up callback, or the function's final <code>end</code>. Ask for a code check if the remaining <code>end</code> lines aren't clear.</p>
  <h3>C · Call the helper after the second hit</h3>
  <ol start="5"><li>Inside the delayed callback from Step 30, find <code>if slashSucceeded then</code>. Directly <strong>after</strong> its <code>print("[Cleave] follow-up slash:", slashDamage)</code>, insert one line (above your Step 31 visual code):</li></ol>
  <div class="codebox"><div class="codehead"><span>CleaveService · ADD INSIDE if slashSucceeded, BELOW ITS PRINT</span><button type="button" data-copy="c49">COPY</button></div><pre id="c49">throwTarget(targetPlayer, root)</pre></div>
