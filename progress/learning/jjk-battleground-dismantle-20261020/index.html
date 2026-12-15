@@ -1449,7 +1449,7 @@ if heldHumanoid then
         heldHumanoid.JumpHeight = 0
     end
 end</pre></div>
-<ol start="3"><li>Find the delayed <code>function()</code> in that same block. <strong>At the very start of its body, before the first <code>return</code> check</strong>, add:</li></ol>
+<ol start="3"><li>Search for the <strong>whole unique line</strong> <code>task.delay(CleaveConfig.FollowUpDelay, function()</code>. The very next existing line is the comment <code>-- Don&#39;t hit a respawned opponent or keep attacking after death.</code>. Insert the second code block <strong>DIRECTLY BETWEEN that task.delay line and the comment</strong>, before any <code>if</code> or <code>return</code>. Keep the comment and all existing checks. <strong>Do not add another function() or end).</strong></li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · FIRST LINES INSIDE THE FOLLOW-UP CALLBACK</span><button type="button" data-copy="c51">COPY</button></div><pre id="c51">-- Release the victim even if the attacker died or the slash is cancelled.
 if heldHumanoid and heldHumanoid.Parent
     and targetPlayer.Character == grabbedCharacter then
