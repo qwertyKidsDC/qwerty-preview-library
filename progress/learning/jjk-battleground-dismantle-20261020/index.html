@@ -1700,7 +1700,7 @@ print("[Spiderweb] CE remaining:", state.CE)</pre></div>
 
 <section class="step" id="s43"><div class="stephead"><span class="number">43</span><h2>Add a one-second interruptible windup.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> the attack has a one-second delay; an M1 stun during that delay cancels it.</p>
-<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>print("[Spiderweb] accepted")</code>.</li><li><strong>Directly below that print, before Activate's final <code>end</code></strong>, insert:</li></ol>
+<ol><li>Stop Play. Open <strong>ServerScriptService → Services → SpiderwebService</strong>. Inside <code>function SpiderwebService.Activate(player)</code>, find the exact line <code>print("[Spiderweb] accepted")</code>.</li><li>Paste the entire windup code <strong>DIRECTLY BELOW that print</strong> but <strong>ABOVE the final <code>end</code></strong> closing <code>Activate</code>. Keep that existing final <code>end</code> and <code>return SpiderwebService</code>. No additional function declaration is needed.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AFTER ACCEPTED PRINT</span><button type="button" data-copy="c69">COPY</button></div><pre id="c69">print("[Spiderweb] windup started")
 local windupEndsAt = os.clock() + SpiderwebConfig.Windup
 
@@ -1721,8 +1721,9 @@ print("[Spiderweb] released")</pre></div>
 
 <section class="step" id="s44"><div class="stephead"><span class="number">44</span><h2>Show a casting mark on the ground.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> the server creates a temporary neon marker during the windup. No damage.</p>
-<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>print("[Spiderweb] windup started")</code>.</li><li><strong>Directly below it, before <code>local windupEndsAt</code></strong>, insert:</li></ol>
-<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD BEFORE WINDUP TIMER</span><button type="button" data-copy="c70">COPY</button></div><pre id="c70">local groundCenter = root.Position - Vector3.new(0, 2.8, 0)
+<ol><li>Stop Play. In <strong>Services → SpiderwebService → Activate</strong>, search for <code>print("[Spiderweb] windup started")</code> from Step 43.</li><li>Paste the complete marker code <strong>DIRECTLY BELOW that print</strong> and <strong>ABOVE</strong> <code>local windupEndsAt = os.clock() + SpiderwebConfig.Windup</code>. Keep both original lines. The new <code>castCenter</code> records where the player was when casting began, and <code>groundCenter</code> places the visible marker on flat ground.</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD BEFORE WINDUP TIMER</span><button type="button" data-copy="c70">COPY</button></div><pre id="c70">local castCenter = root.Position -- fixed location for visuals and damage
+local groundCenter = castCenter - Vector3.new(0, 2.8, 0)
 local webPieces = {}
 
 local marker = Instance.new("Part")
@@ -1745,7 +1746,7 @@ game:GetService("Debris"):AddItem(
 
 <section class="step" id="s45"><div class="stephead"><span class="number">45</span><h2>Turn the mark into eight spiderweb spokes.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> eight red spokes spread outward during windup, visible to both players.</p>
-<ol><li>In <strong>SpiderwebService.Activate</strong>, find Step 44's <code>game:GetService("Debris"):AddItem(marker, ...)</code>.</li><li><strong>After that call's closing <code>)</code>, but before <code>local windupEndsAt</code></strong>, insert:</li></ol>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService → Activate</strong>, find the Step 44 line <code>game:GetService("Debris"):AddItem(</code> followed on the next line by <code>marker, SpiderwebConfig.Windup + 0.6</code> and then <code>)</code>.</li><li>Add the complete eight-spoke loop <strong>AFTER that closing <code>)</code> and BEFORE <code>local windupEndsAt</code></strong>. Keep the existing marker and timer. The loop has its own closing <code>end</code>; don't add another one.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · AFTER MARKER CLEANUP</span><button type="button" data-copy="c71">COPY</button></div><pre id="c71">for i = 1, 8 do
     local angle = (i - 1) * math.pi / 4
     local endpoint = groundCenter + Vector3.new(
@@ -1777,7 +1778,7 @@ end</pre></div>
 
 <section class="step" id="s46"><div class="stephead"><span class="number">46</span><h2>Connect the web; make it rise with a burst of dust.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> three rings turn the spokes into a web. When windup ends, the web rises, fades and makes dust.</p>
-<ol><li>In <strong>SpiderwebService.Activate</strong>, find the closing <code>end</code> of Step 45's <code>for i = 1, 8 do</code> loop. <strong>After it, before <code>local windupEndsAt</code></strong>, add:</li></ol>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService → Activate</strong>, find Step 45's spoke loop, which contains <code>spoke.Name = "SpiderwebSpoke"</code>. At its bottom, find <code>spoke, SpiderwebConfig.Windup + 0.6</code>, the closing <code>)</code> and the loop's <code>end</code>. Insert the complete ring code <strong>AFTER that loop's <code>end</code> and BEFORE <code>local windupEndsAt</code></strong>. Don't paste inside the spoke loop.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · AFTER SPOKES LOOP</span><button type="button" data-copy="c72">COPY</button></div><pre id="c72">for ring = 1, 3 do
     local radius = SpiderwebConfig.Radius * ring / 3
     for segment = 1, 8 do
@@ -1810,7 +1811,7 @@ end</pre></div>
         )
     end
 end</pre></div>
-<ol start="2"><li>Find <code>print("[Spiderweb] released")</code>. <strong>Directly below this print, before Activate's closing <code>end</code></strong>, add:</li></ol>
+<ol start="2"><li>In the <strong>same Activate function</strong>, search for the unique line <code>print("[Spiderweb] released")</code> (below the windup loop). Paste the rising-web/dust code <strong>DIRECTLY AFTER that print and BEFORE the final <code>end</code> of Activate</strong>. Keep the existing function end and <code>return SpiderwebService</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AFTER RELEASE PRINT</span><button type="button" data-copy="c73">COPY</button></div><pre id="c73">local TweenService = game:GetService("TweenService")
 for _, part in ipairs(webPieces) do
     if part.Parent then
@@ -1847,7 +1848,7 @@ game:GetService("Debris"):AddItem(dustHost, 1.5)</pre></div>
 
 <section class="step" id="s47"><div class="stephead"><span class="number">47</span><h2>Find every opponent inside the web.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> one cast can find multiple opponents within the specified <strong>40-stud radius</strong>. For now it prints names but deals no damage.</p>
-<ol><li>Stop Play. In <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>SpiderwebTargeting</code>. Delete its template and enter this <strong>complete new module</strong>:</li></ol>
+<ol><li>Stop Play. Under <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>SpiderwebTargeting</code>. Delete only its default template and paste the <strong>complete new module</strong> below. It returns a <em>list</em> of targets, not just one.</li></ol>
 <div class="codebox"><div class="codehead"><span>Services → SpiderwebTargeting · COMPLETE MODULE</span><button type="button" data-copy="c74">COPY</button></div><pre id="c74">local Players = game:GetService("Players")
 local SpiderwebConfig = require(script.Parent.SpiderwebConfig)
 local SpiderwebTargeting = {}
@@ -1876,10 +1877,10 @@ function SpiderwebTargeting.FindAll(player, center)
 end
 
 return SpiderwebTargeting</pre></div>
-<ol start="2"><li>In <strong>SpiderwebService</strong>, add this with the other <code>require</code> lines at the top:</li></ol>
+<ol start="2"><li>Open <strong>Services → SpiderwebService</strong>. Add the <code>SpiderwebTargeting</code> require <strong>near the top, alongside the other require lines</strong>, before <code>local SpiderwebService = {}</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD WITH REQUIRE LINES</span><button type="button" data-copy="c75">COPY</button></div><pre id="c75">local SpiderwebTargeting = require(script.Parent.SpiderwebTargeting)</pre></div>
-<ol start="3"><li>Still in <code>SpiderwebService.Activate</code>, find the Step 46 release code ending <code>game:GetService("Debris"):AddItem(dustHost, 1.5)</code>. <strong>Immediately below that line, before the function's closing <code>end</code></strong>, add:</li></ol>
-<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AT END OF RELEASE, BEFORE END</span><button type="button" data-copy="c76">COPY</button></div><pre id="c76">local targets = SpiderwebTargeting.FindAll(player, root.Position)
+<ol start="3"><li>Inside <code>SpiderwebService.Activate</code>, find the Step 46 line <code>game:GetService("Debris"):AddItem(dustHost, 1.5)</code>. Paste the target-list code <strong>DIRECTLY BELOW this line and BEFORE Activate's final <code>end</code></strong>. It uses <code>castCenter</code> (saved in Step 44), so the hit area matches the visible web even if the caster moves during windup. At this step it <strong>only prints names</strong>; no damage.</li></ol>
+<div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD AT END OF RELEASE, BEFORE END</span><button type="button" data-copy="c76">COPY</button></div><pre id="c76">local targets = SpiderwebTargeting.FindAll(player, castCenter)
 print("[Spiderweb] targets found:", #targets)
 
 for _, target in ipairs(targets) do
@@ -1891,9 +1892,9 @@ end</pre></div>
 
 <section class="step" id="s48"><div class="stephead"><span class="number">48</span><h2>Make Spiderweb deal 17 damage.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> everyone in range can take <strong>17 HP damage</strong> from one valid cast; nobody outside the radius is hit. The existing damage service continues to handle HP and spawn protection.</p>
-<ol><li>Stop Play. In <strong>Services → SpiderwebService</strong>, add this require at the top with the others:</li></ol>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService</strong>, add the <code>DamageService</code> require <strong>at the top with the other require lines</strong>, above <code>local SpiderwebService = {}</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c77">COPY</button></div><pre id="c77">local DamageService = require(script.Parent.DamageService)</pre></div>
-<ol start="2"><li>Inside <code>SpiderwebService.Activate</code>, find the Step 47 loop beginning <code>for _, target in ipairs(targets) do</code> which currently <em>only prints</em> the target name.</li><li><strong>Replace that entire small loop, including its closing <code>end</code>, only</strong> with:</li></ol>
+<ol start="2"><li>In <code>Activate</code> find Step 47's loop starting <code>for _, target in ipairs(targets) do</code>. Its only instruction is currently <code>print("[Spiderweb] in range:", target.Name)</code>.</li><li>Select and replace <strong>that whole three-line loop</strong> (the <code>for</code>, the print and the matching <code>end</code>) with the code below. Keep <code>local targets = SpiderwebTargeting.FindAll(player, castCenter)</code> and <code>print("[Spiderweb] targets found:", #targets)</code> above it.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · REPLACE TARGET-PRINT LOOP</span><button type="button" data-copy="c78">COPY</button></div><pre id="c78">for _, target in ipairs(targets) do
     local applied = DamageService.ApplyDamage(
         player, target, SpiderwebConfig.Damage, 0
@@ -1910,13 +1911,13 @@ end</pre></div>
 <section class="step" id="s49"><div class="stephead"><span class="number">49</span><h2>Make Spiderweb unblockable and undodgeable.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> F Block and R Dodge no longer prevent Spiderweb, while they still work normally against Dismantle and Cleave. Spawn protection must remain effective.</p>
 <h3>A · Add one optional parameter to the shared DamageService</h3>
-<ol><li>Stop Play. Open <strong>ServerScriptService → Services → DamageService</strong>. After Step 26, its function header includes <code>ignoreBlock</code>.</li><li><strong>Replace that header line only</strong> with this six-argument version. Keep all code inside the function:</li></ol>
+<ol><li>Stop Play. Open <strong>ServerScriptService → Services → DamageService</strong>. Search for the exact function header <code>function DamageService.ApplyDamage(attacker, target, damageAmount, stunDuration, ignoreBlock)</code>.</li><li><strong>Replace that one header line only</strong> with the six-argument version below. Keep the whole function body and its closing <code>end</code>. All existing callers may omit the new last argument.</li></ol>
 <div class="codebox"><div class="codehead"><span>DamageService · REPLACE FUNCTION HEADER ONLY</span><button type="button" data-copy="c79">COPY</button></div><pre id="c79">function DamageService.ApplyDamage(attacker, target, damageAmount, stunDuration, ignoreBlock, ignoreDodge)</pre></div>
-<ol start="3"><li>In the same <strong>DamageService</strong>, find the existing dodge guard <code>if targetState.IsDodging then</code> near the start of <code>ApplyDamage</code>. <strong>Replace only the <code>if</code> line</strong> with:</li></ol>
+<ol start="3"><li>Still inside <code>DamageService.ApplyDamage</code>, find the unique guard <code>if targetState.IsDodging then</code> (near the top). Replace <strong>only that <code>if</code> line</strong> with the new one below. Keep its <code>return false</code> and closing <code>end</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>DamageService · REPLACE ONE DODGE IF LINE</span><button type="button" data-copy="c80">COPY</button></div><pre id="c80">if targetState.IsDodging and not ignoreDodge then</pre></div>
 <p class="tip"><strong>Don't delete</strong> the dodge block's <code>return false</code> or its closing <code>end</code>. The existing fifth argument <code>ignoreBlock</code> stays unchanged. M1, Dismantle and Cleave don't provide a sixth argument, so their previous dodge rules still apply.</p>
 <h3>B · Call DamageService with both switches for Spiderweb</h3>
-<ol start="4"><li>Open <strong>Services → SpiderwebService</strong>. In the Step 48 target loop, find its <code>local applied = DamageService.ApplyDamage(...)</code> call.</li><li><strong>Replace only that complete call</strong>, not the surrounding <code>if applied then</code> or loop, with:</li></ol>
+<ol start="4"><li>Open <strong>Services → SpiderwebService</strong>. Inside the target loop from Step 48, find the multi-line call beginning <code>local applied = DamageService.ApplyDamage(</code>.</li><li><strong>Replace just that complete call</strong>, including its old arguments and closing <code>)</code>, with the new call below. Keep the surrounding <code>if applied then ... else ... end</code> and <code>for</code> loop. The two final <code>true</code> values ignore Block and Dodge, but <strong>not spawn protection</strong>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · REPLACE DAMAGE CALL ONLY</span><button type="button" data-copy="c81">COPY</button></div><pre id="c81">local applied = DamageService.ApplyDamage(
     player, target, SpiderwebConfig.Damage, 0,
     true, true -- ignore Block and Dodge, not spawn protection
@@ -1926,7 +1927,7 @@ end</pre></div>
 
 <section class="step" id="s50"><div class="stephead"><span class="number">50</span><h2>Launch every successful target upward.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> targets who actually take damage are launched upward. Henry specified upward launch strength <strong>30</strong>; for this first physics test we'll treat that number as a <strong>vertical speed</strong>, not a guaranteed 30-stud travel distance.</p>
-<ol><li>Stop Play. Open <strong>Services → SpiderwebService</strong>. Find the Step 48/49 loop and the successful hit block <code>if applied then</code> with <code>print("[Spiderweb] hit:", target.Name)</code>.</li><li><strong>Directly below that hit print, still inside <code>if applied then</code> and above its <code>else</code></strong>, add:</li></ol>
+<ol><li>Stop Play. Open <strong>Services → SpiderwebService</strong>. Inside <code>for _, target in ipairs(targets) do</code>, find the successful branch <code>if applied then</code> followed by <code>print("[Spiderweb] hit:", target.Name)</code>.</li><li>Paste the whole lift block <strong>DIRECTLY BELOW that hit print, still INSIDE <code>if applied then</code> and BEFORE its <code>else</code></strong>. Keep the failed-hit print in the <code>else</code> branch. The new <code>if targetRoot ... end</code> closes itself; don't add an extra <code>end</code> for the outer successful-hit branch.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD INSIDE if applied, AFTER HIT PRINT</span><button type="button" data-copy="c82">COPY</button></div><pre id="c82">local targetCharacter = target.Character
 local targetRoot = targetCharacter
     and targetCharacter:FindFirstChild("HumanoidRootPart")
@@ -1959,7 +1960,7 @@ end</pre></div>
 
 <section class="step" id="s51"><div class="stephead"><span class="number">51</span><h2>Add a reusable 1.6-second knockdown.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> a Spiderweb victim gets up normally after <strong>1.6 seconds</strong>. We'll put recovery in one shared service so overlapping knockdowns can't clear each other early.</p>
-<ol><li>Stop Play. Under <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>KnockdownService</code>. Delete its template and enter the entire new module:</li></ol>
+<ol><li>Stop Play. Under <strong>ServerScriptService → Services</strong>, create a new <strong>ModuleScript</strong> named <code>KnockdownService</code>. Replace only that new module's default template with the <strong>complete module</strong> below. This handles recovery for both abilities.</li></ol>
 <div class="codebox"><div class="codehead"><span>Services → KnockdownService · COMPLETE MODULE</span><button type="button" data-copy="c83">COPY</button></div><pre id="c83">local KnockdownService = {}
 
 function KnockdownService.Apply(targetPlayer, duration)
@@ -1991,21 +1992,21 @@ function KnockdownService.Apply(targetPlayer, duration)
 end
 
 return KnockdownService</pre></div>
-<ol start="2"><li>Open <strong>Services → SpiderwebService</strong>. Add this with the other <code>require</code> lines at the top:</li></ol>
+<ol start="2"><li>Open <strong>Services → SpiderwebService</strong>. Add the KnockdownService require <strong>near the top, alongside the other require lines</strong>, before <code>local SpiderwebService = {}</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c84">COPY</button></div><pre id="c84">local KnockdownService = require(script.Parent.KnockdownService)</pre></div>
-<ol start="3"><li>In the damage call from Step 49, find the fourth argument <code>0</code> (the stun duration). <strong>Replace only that <code>0</code></strong> with:</li></ol>
+<ol start="3"><li>Find the Spiderweb damage call beginning <code>local applied = DamageService.ApplyDamage(</code>. Its arguments are currently <code>player, target, SpiderwebConfig.Damage, 0, true, true</code>. Change <strong>only the fourth argument</strong> from <code>0</code> to <code>SpiderwebConfig.RagdollDuration</code>, keeping both final <code>true</code> values.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · REPLACE FOURTH DAMAGE ARGUMENT</span><button type="button" data-copy="c85">COPY</button></div><pre id="c85">SpiderwebConfig.RagdollDuration</pre></div>
 <p class="tip"><strong>Keep all other arguments:</strong> <code>player, target, SpiderwebConfig.Damage,</code> then <code>SpiderwebConfig.RagdollDuration, true, true</code>. The existing stun service now refuses combat actions while the victim is down.</p>
-<ol start="4"><li>In the same target loop's <code>if applied then</code> section, find the end of Step 50's <code>if targetRoot then ... end</code> launch block. <strong>Immediately after that <code>end</code>, but before the <code>else</code> for a failed hit</strong>, add:</li></ol>
+<ol start="4"><li>Inside that same loop's <code>if applied then</code> block, find the Step 50 lift code beginning <code>local targetCharacter = target.Character</code>. Follow it through <code>if targetRoot then</code> to the <code>end</code> immediately after <code>print("[Spiderweb] launch applied to:", target.Name)</code>. Insert the KnockdownService call <strong>DIRECTLY AFTER that <code>end</code> and BEFORE the <code>else</code> for a failed hit</strong>. Don't paste inside <code>if targetRoot</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD AFTER LIFT IF BLOCK, INSIDE if applied</span><button type="button" data-copy="c86">COPY</button></div><pre id="c86">KnockdownService.Apply(target, SpiderwebConfig.RagdollDuration)
 print("[Spiderweb] knockdown:", SpiderwebConfig.RagdollDuration)</pre></div>
 <h3>Test 51</h3><p>Two clients: hit Player 2. Their HP drops 17, they launch, and they enter a brief PlatformStand knockdown. Combat controls are refused during their 1.6-second stun, then they recover. Reset the victim during knockdown: the new character must move normally. <strong>This is still a temporary knockdown, not a limb-joint ragdoll rig.</strong></p><div class="pass">Pass: complete and reversible Spiderweb hit. Next we'll make Cleave use the same recovery logic before testing overlapping knockdowns.</div><label class="done"><input type="checkbox" data-step="s51"> Step 51 passed in Roblox Studio</label></div></section>
 
 <section class="step" id="s52"><div class="stephead"><span class="number">52</span><h2>Make Cleave and Spiderweb share the recovery rule.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> if one attacker uses Cleave and another uses Spiderweb on the same player, the first recovery timer must not cancel the second knockdown.</p>
-<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Add this beside the existing <code>require</code> lines at the top:</li></ol>
+<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Add the KnockdownService require <strong>at the top with the other require lines</strong>, above <code>local CleaveService = {}</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · ADD REQUIRE AT TOP</span><button type="button" data-copy="c87">COPY</button></div><pre id="c87">local KnockdownService = require(script.Parent.KnockdownService)</pre></div>
-<ol start="2"><li>In <code>CleaveService.Activate</code>, find the Step 34 block beginning <code>local downHumanoid = grabbedCharacter:FindFirstChildOfClass("Humanoid")</code> and ending with its matching <code>end</code>, which contains <code>CleaveDownUntil</code> and <code>PlatformStand = false</code>. <strong>Replace that complete old knockdown block only</strong>, not the surrounding <code>if slashSucceeded then</code>, <code>throwTarget</code> or visual effects, with:</li></ol>
+<ol start="2"><li>Inside <code>CleaveService.Activate</code> find the <strong>old Step 34 knockdown block</strong> starting with <code>local downHumanoid = grabbedCharacter:FindFirstChildOfClass("Humanoid")</code>. Select from that line through its <strong>matching <code>end</code></strong> immediately AFTER the <code>task.delay(... end)</code> callback that sets <code>"CleaveDownUntil"</code> to nil. <strong>Replace that entire old block</strong> with the two-line KnockdownService call below. Keep <code>throwTarget(targetPlayer, root)</code> ABOVE it, and <code>local targetRoot = grabbedCharacter:FindFirstChild("HumanoidRootPart")</code> and visual effects BELOW it. Do not delete the surrounding <code>if slashSucceeded</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE OLD STEP 34 KNOCKDOWN BLOCK</span><button type="button" data-copy="c88">COPY</button></div><pre id="c88">KnockdownService.Apply(
     targetPlayer, CleaveConfig.KnockdownDuration
 )</pre></div>
@@ -2033,7 +2034,7 @@ print("[Spiderweb] knockdown:", SpiderwebConfig.RagdollDuration)</pre></div>
 <label><input type="checkbox"> M1, Heavy, Dash, Dodge, Block, HP/CE and respawn still work</label>
 <label><input type="checkbox"> No red script errors or abandoned Parts/Attachments/Velocities</label>
 </div>
-<h3>Save the version that passed</h3><ol><li>Stop Play and save <code>CursedPandemonium_Spiderweb_Phase2C.rbxl</code>. Keep the earlier Phase 2B copy too.</li><li>Write down any behaviour that wasn't reliable—especially actual launch height, slopes, clipping through walls or network-owned physics. Those are real engineering tests, not just code-reading tests.</li><li>Decide whether Spiderweb's final knockdown should be <strong>1.6 seconds</strong> (its ability spec) or <strong>4 seconds</strong> (the general ragdoll section). Don't change the current classroom build without testing that choice.</li></ol>
+<h3>Save the version that passed</h3><ol><li>Stop Play and save a new copy <code>CursedPandemonium_Spiderweb_Phase2C.rbxl</code>, keeping the tested Phase 2B copy. Run <strong>Test → Server &amp; Clients → 2 players</strong>, then three clients if available. Tick only tests you actually observed.</li><li>Record the <strong>exact failed test and Output message</strong> if anything differs (especially launch, physics ownership, walls or temporary knockdown). Don't edit several systems at once; correct the first failure, then rerun the whole test.</li><li>Henry's Spiderweb ability spec says <strong>1.6 seconds</strong> knockdown; the general spec also mentions <strong>4 seconds</strong>. Use 1.6 as the current tested target and ask Henry which duration he wants before changing it. A temporary <code>PlatformStand</code> knockdown is <strong>not</strong> a full limb-ragdoll implementation.</li></ol>
 <div class="pass">Pass: three independent attack abilities, each tested against the others. The web and ragdoll are functional prototypes, not final commissioned effects or animation.</div>
 <p class="try"><strong>Next:</strong> Rib Shatter—Henry's dash-and-drag attack. We'll construct it in equally small, testable stages.</p><label class="done"><input type="checkbox" data-step="s53"> Step 53 passed in Roblox Studio</label></div></section>
 
