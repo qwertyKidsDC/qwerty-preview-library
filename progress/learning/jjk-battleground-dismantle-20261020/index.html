@@ -1375,7 +1375,7 @@ end</pre></div>
  
  <p><strong>First win:</strong> the player gets slammed, slashed, <em>then</em> thrown. Right now the old Step 25 push happens too early. This is a small refactor: the same physics, moved into a reusable function.</p>
  <h3>A · Put the old push idea in a helper</h3>
- <ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Find <code>local CleaveService = {}</code>.</li><li><strong>Immediately below that line, but above <code>function CleaveService.Activate(player)</code></strong>, insert the helper:</li></ol>
+ <ol><li>Stop Play. In <strong>ServerScriptService → Services → CleaveService</strong>, search for <code>local CleaveService = {}</code> near the top.</li><li>Add the complete helper <strong>directly BELOW</strong> <code>local CleaveService = {}</code>, <strong>ABOVE</strong> <code>function CleaveService.Activate(player)</code>. Don't delete Activate.</li></ol>
  <div class="codebox"><div class="codehead"><span>CleaveService · ADD HELPER ABOVE Activate (NOT INSIDE IT)</span><button type="button" data-copy="c48">COPY</button></div><pre id="c48">local function throwTarget(targetPlayer, originRoot)
     local targetCharacter = targetPlayer.Character
     local targetRoot = targetCharacter
@@ -1407,9 +1407,9 @@ end</pre></div>
  <h3>B · Remove the early push</h3>
  <p class="tip"><strong>Correction to the earlier instructions:</strong> in the actual Step 31 project, <code>local slash = Instance.new("Part")</code> is <strong>above</strong> the old push block, not below it. The old wording was wrong. You are <strong>deleting</strong> code in Part B, not adding any.</p>
  <ol start="3">
-  <li>Scroll to the <strong>bottom</strong> of <code>function CleaveService.Activate(player)</code>. You should see your successful-hit section with <code>task.delay(CleaveConfig.FollowUpDelay, function()</code>, the follow-up slash effects, and the matching <code>end)</code>.</li>
-  <li><strong>Below that delayed follow-up</strong>, find the <strong>old second push block</strong> beginning <code>if hitSucceeded then</code>, immediately followed by <code>local targetCharacter = targetPlayer.Character</code>. Its contents include <code>attachment.Name = "CleavePushAttachment"</code> and <code>print("[Cleave] target pushed")</code>.</li>
-  <li><strong>Delete only this old second push block:</strong> from that <code>if hitSucceeded then</code> through its matching final <code>end</code>. Keep the earlier <code>task.delay(... end)</code>, all follow-up slash code, and the final <code>end</code> for <code>Activate</code>. There must be only one place that creates <code>CleavePushVelocity</code>: your new <code>throwTarget</code> helper near the <strong>top</strong> of this file.</li>
+  <li>Near the bottom of Activate, find <code>task.delay(CleaveConfig.FollowUpDelay, function()</code> and its matching <code>end)</code>. <strong>Keep</strong> this whole follow-up callback.</li>
+  <li>Below that callback, find the <strong>old second</strong> <code>if hitSucceeded then</code> followed by <code>local targetCharacter = targetPlayer.Character</code>, containing <code>print("[Cleave] target pushed")</code>.</li>
+  <li>Delete the entire <strong>old second push block</strong> through its matching <code>end</code>. Keep the delayed callback and the final <code>end</code> closing Activate. <strong>If Henry's Step 32 is already fixed and passed, don't delete anything again.</strong> Only one place should create <code>CleavePushVelocity</code>: the new helper.</li>
  </ol>
  <p><strong>Check the last lines of the script.</strong> This is a guide to the structure; you are <em>not</em> adding new <code>end</code> lines:</p>
  <div class="codebox"><div class="codehead"><span>Bottom of CleaveService · STRUCTURE CHECK ONLY</span></div><pre>    end)  -- closes the delayed follow-up function
@@ -1419,10 +1419,10 @@ end       -- closes CleaveService.Activate
 return CleaveService</pre></div>
  <p class="tip"><strong>If you started deleting and now have an isolated <code>if targetRoot then</code> near the bottom:</strong> that is leftover old push code. Remove it and its associated old push/attachment lines and unmatched <code>end)</code>. Don't remove the earlier new helper, the follow-up callback, or the function's final <code>end</code>. Ask for a code check if the remaining <code>end</code> lines aren't clear.</p>
  <h3>C · Call the helper after the second hit</h3>
- <ol start="5"><li>Inside the delayed callback from Step 30, find <code>if slashSucceeded then</code>. Directly <strong>after</strong> its <code>print("[Cleave] follow-up slash:", slashDamage)</code>, insert one line (above your Step 31 visual code):</li></ol>
+ <ol start="5"><li>Find <code>print("[Cleave] follow-up slash:", slashDamage)</code> inside <code>if slashSucceeded then</code>. Add the one-line call <strong>immediately beneath that print</strong>, before <code>local targetRoot = grabbedCharacter:FindFirstChild("HumanoidRootPart")</code>. If already present, don't duplicate it.</li></ol>
  <div class="codebox"><div class="codehead"><span>CleaveService · ADD INSIDE if slashSucceeded, BELOW ITS PRINT</span><button type="button" data-copy="c49">COPY</button></div><pre id="c49">throwTarget(targetPlayer, root)</pre></div>
  <h3>Test 32 · Order matters</h3>
- <ol start="6"><li>Two-player test: press <code>2</code> once. Watch for <strong>5 damage → 10 damage → push</strong>. The Output says <code>follow-up slash: 10</code> before <code>throw after slashes</code>.</li><li>Miss, block, dodge, and try against spawn protection: no successful slam should mean no slash and no throw. Check key <code>1</code> still works.</li></ol>
+ <ol start="6"><li>Two-player test, after 3-second spawn protection: key 2 at close range gives HP <strong>100 → 95 → 85</strong>, followed by one throw. The Output line <code>follow-up slash: 10</code> comes before <code>throw after slashes</code>.</li><li>Miss deliberately and try cooldown refusal: no follow-up or throw. Confirm Dismantle on key 1 still works and Output has no red errors.</li></ol>
  <div class="pass"><strong>Pass:</strong> only one throw, after the follow-up. No remaining physics attachments after cleanup.</div>
  <p class="try"><strong>Developer thought:</strong> why is it better to have one <code>throwTarget</code> helper than two copies of the push code?</p>
  <label class="done"><input type="checkbox" data-step="s32"> Step 32 passed in Roblox Studio</label>
@@ -1433,8 +1433,8 @@ return CleaveService</pre></div>
 <div class="stephead"><span class="number">33</span><h2>Make the grab feel like a grab.</h2></div>
 <div class="stepbody">
 <p><strong>Win:</strong> the opponent pauses between the 5-damage slam and the follow-up. This is a temporary hold, not a finished animated grab.</p>
-<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Find the Step 30 <code>if hitSucceeded then</code> block containing <code>local grabbedCharacter = targetPlayer.Character</code>.</li>
-<li><strong>Immediately after</strong> <code>local grabbedCharacter</code>, but <strong>before</strong> its <code>task.delay</code>, insert:</li></ol>
+<ol><li>Stop Play. Open <strong>Services → CleaveService</strong> and search for the exact line <code>local grabbedCharacter = targetPlayer.Character</code> in the lower successful-hit block.</li>
+<li>Paste the first code block <strong>directly BELOW</strong> that line and <strong>ABOVE</strong> <code>task.delay(CleaveConfig.FollowUpDelay, function()</code>. Keep both original lines.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · AFTER grabbedCharacter, BEFORE task.delay</span><button type="button" data-copy="c50">COPY</button></div><pre id="c50">local heldHumanoid = grabbedCharacter
     and grabbedCharacter:FindFirstChildOfClass("Humanoid")
 local oldWalk = heldHumanoid and heldHumanoid.WalkSpeed
@@ -1449,7 +1449,7 @@ if heldHumanoid then
         heldHumanoid.JumpHeight = 0
     end
 end</pre></div>
-<ol start="3"><li>Search for the <strong>whole unique line</strong> <code>task.delay(CleaveConfig.FollowUpDelay, function()</code>. The very next existing line is the comment <code>-- Don&#39;t hit a respawned opponent or keep attacking after death.</code>. Insert the second code block <strong>DIRECTLY BETWEEN that task.delay line and the comment</strong>, before any <code>if</code> or <code>return</code>. Keep the comment and all existing checks. <strong>Do not add another function() or end).</strong></li></ol>
+<ol start="3"><li>Search for the entire unique line <code>task.delay(CleaveConfig.FollowUpDelay, function()</code> (NOT just “function”). The next line should be the comment <code>-- Don't hit a respawned opponent or keep attacking after death.</code>. Paste the second code block <strong>BETWEEN that task.delay line and the comment</strong>, before any <code>if</code> or <code>return</code>. Keep the comment and the original <code>end)</code>; don't create another delayed function.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · FIRST LINES INSIDE THE FOLLOW-UP CALLBACK</span><button type="button" data-copy="c51">COPY</button></div><pre id="c51">-- Release the victim even if the attacker died or the slash is cancelled.
 if heldHumanoid and heldHumanoid.Parent
     and targetPlayer.Character == grabbedCharacter then
@@ -1465,9 +1465,9 @@ end</pre></div>
 <div class="stephead"><span class="number">34</span><h2>Two-second stun and temporary knockdown.</h2></div>
 <div class="stepbody">
 <p><strong>Win:</strong> apply Henry's confirmed <strong>2-second stun</strong> and a <strong>2-second knockdown</strong> after the second hit. This uses <code>PlatformStand</code> as a provisional visual/physics treatment; it is <em>not</em> a joint-based ragdoll rig.</p>
-<ol><li>Stop Play. Open <strong>Services → CleaveConfig</strong>. Replace <code>Stun = 0.8,</code> with:</li></ol>
+<ol><li>Stop Play. In <strong>Services → CleaveConfig</strong>, find the existing <code>Stun = 0.8,</code> line and <strong>replace that one line</strong> with the code below. Do not add a duplicate Stun field.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveConfig · REPLACE THE STUN FIELD ONLY</span><button type="button" data-copy="c52">COPY</button></div><pre id="c52">Stun = 2, -- confirmed by Henry</pre></div>
-<ol start="2"><li>Open <strong>Services → CleaveService</strong>. In the Step 30 delayed follow-up callback find <code>if slashSucceeded then</code>.</li><li><strong>Immediately after</strong> <code>throwTarget(targetPlayer, root)</code>, before or after the visual strokes, insert:</li></ol>
+<ol start="2"><li>In <strong>Services → CleaveService</strong>, search for <code>throwTarget(targetPlayer, root)</code>. It is inside the delayed <code>if slashSucceeded then</code> block.</li><li>Paste the knockdown code <strong>directly AFTER that call</strong> but <strong>BEFORE</strong> <code>local targetRoot = grabbedCharacter:FindFirstChild("HumanoidRootPart")</code>. Keep the four-stroke visual loop. The new block contains its own closing <code>end</code>; do not add an extra one.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · INSIDE if slashSucceeded, AFTER throwTarget</span><button type="button" data-copy="c53">COPY</button></div><pre id="c53">local downHumanoid = grabbedCharacter:FindFirstChildOfClass("Humanoid")
 if downHumanoid and downHumanoid.Health &gt; 0 then
     local endsAt = os.clock() + CleaveConfig.KnockdownDuration
@@ -1495,10 +1495,10 @@ end</pre></div>
 <div class="stephead"><span class="number">35</span><h2>Measure the actual throw distance.</h2></div>
 <div class="stepbody">
 <p><strong>Win:</strong> you can measure whether the throw travels roughly <strong>30 studs</strong>, as Henry specified. The current <code>PushSpeed</code> is a speed, <em>not</em> a promise of how far somebody travels.</p>
-<ol><li>Stop Play. In <strong>Services → CleaveConfig</strong>, find the existing <code>PushSpeed = 38,</code> and <code>PushDuration = 0.16,</code>. <strong>Replace those two values only</strong> with these working physics defaults:</li></ol>
+<ol><li>Stop Play. In <strong>Services → CleaveConfig</strong>, find <code>PushSpeed = 38,</code> and <code>PushDuration = 0.16,</code> (they may be on different lines). <strong>Replace each existing line</strong> with its matching new value; don't create duplicates.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveConfig · CHANGE TWO EXISTING FIELD VALUES</span><button type="button" data-copy="c54">COPY</button></div><pre id="c54">PushSpeed = 100, -- working speed; distance is not guaranteed
 PushDuration = 0.3, -- working force duration</pre></div>
-<ol start="2"><li>In <strong>CleaveService → throwTarget</strong> find <code>if horizontal.Magnitude &lt;= 0.1 then return end</code>. <strong>Directly below it</strong>, add <code>local startPosition = targetRoot.Position</code>.</li><li>At the end of the same <code>throwTarget</code> helper, <strong>after</strong> <code>print("[Cleave] throw after slashes")</code> but <strong>before its closing <code>end</code></strong>, add:</li></ol>
+<ol start="2"><li>In <strong>Services → CleaveService</strong>, find the top-level <code>local function throwTarget(targetPlayer, originRoot)</code>. Inside it, find <code>if horizontal.Magnitude &lt;= 0.1 then return end</code>. Immediately <strong>below that line</strong> add <code>local startPosition = targetRoot.Position</code>.</li><li>Still inside that <strong>same throwTarget helper</strong>, find <code>print("[Cleave] throw after slashes")</code>. Paste the distance code <strong>AFTER the print and BEFORE the helper's final <code>end</code></strong>. Keep that original end.</li></ol>
 <div class="codebox"><div class="codehead"><span>throwTarget · ADD AFTER PRINT, BEFORE FUNCTION END</span><button type="button" data-copy="c55">COPY</button></div><pre id="c55">task.delay(CleaveConfig.PushDuration + 0.15, function()
     if not targetRoot.Parent then return end
     local movement = targetRoot.Position - startPosition
@@ -1516,7 +1516,7 @@ end)</pre></div>
 <div class="stephead"><span class="number">36</span><h2>Give Cleave a proper box hitbox.</h2></div>
 <div class="stepbody">
 <p><strong>Win:</strong> you can <em>preview</em> a rectangular hit area before switching the real attack. Henry specified a box hitbox and an 8-stud range; half-width 4 and half-height 6 are labelled working defaults.</p>
-<ol><li>Stop Play. In <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>CleaveTargeting</code>. Delete its template. Paste this complete module:</li></ol>
+<ol><li>Stop Play. Under <strong>ServerScriptService → Services</strong>, create a <strong>ModuleScript</strong> named <code>CleaveTargeting</code>. Replace <strong>only its default template</strong> with the complete module below. Never overwrite DismantleTargeting.</li></ol>
 <div class="codebox"><div class="codehead"><span>Services → CleaveTargeting · COMPLETE NEW MODULE</span><button type="button" data-copy="c56">COPY</button></div><pre id="c56">local Players = game:GetService("Players")
 local CleaveConfig = require(script.Parent.CleaveConfig)
 local CleaveTargeting = {}
@@ -1565,9 +1565,9 @@ function CleaveTargeting.Find(player, root)
 end
 
 return CleaveTargeting</pre></div>
-<ol start="2"><li>Open <strong>Services → CleaveService</strong>. Add this beside the other <code>require</code> lines:</li></ol>
+<ol start="2"><li>Open <strong>Services → CleaveService</strong> and add the new <code>CleaveTargeting</code> require <strong>with the existing require lines near the top</strong>. Keep the DismantleTargeting require for now.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · ADD AT TOP WITH OTHER REQUIRE LINES</span><button type="button" data-copy="c57">COPY</button></div><pre id="c57">local CleaveTargeting = require(script.Parent.CleaveTargeting)</pre></div>
-<ol start="3"><li>Inside <code>Activate</code>, find <code>local targetPlayer = DismantleTargeting.Find(</code> from Step 23. <strong>Directly above that existing call</strong>, insert:</li></ol>
+<ol start="3"><li>Inside <code>CleaveService.Activate</code>, find <code>local targetPlayer = DismantleTargeting.Find(</code>. Paste the two box-preview lines <strong>immediately ABOVE that call</strong>, leaving its existing arguments unchanged. No real hitbox switch yet.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService.Activate · ADD ABOVE EXISTING TARGET FIND</span><button type="button" data-copy="c58">COPY</button></div><pre id="c58">local boxPreview = CleaveTargeting.Find(player, root)
 print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></div>
 <h3>Test 36</h3><p>Two clients: put Player 2 directly in front within 8 studs: Output should show their name. Put them behind, too far away, or behind a wall: <code>miss</code>. Try about 5 studs to one side and 6 ahead: the existing <em>cone</em> may hit while the narrow <em>box</em> reports a miss. That's intentional while we compare detectors.</p>
@@ -1578,9 +1578,9 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 <div class="stephead"><span class="number">37</span><h2>Switch the real attack to the tested box.</h2></div>
 <div class="stepbody">
 <p><strong>Win:</strong> Cleave uses its own box hitbox; Dismantle keeps its separate long-range targeting.</p>
-<ol><li>Stop Play. Open <strong>Services → CleaveService</strong>. Delete <strong>only the two preview lines</strong> beginning <code>local boxPreview</code> and <code>print("[Cleave] box preview:"</code> from Step 36.</li><li>Find the entire <code>local targetPlayer = DismantleTargeting.Find( ... )</code> call from Step 23. Replace <strong>that whole call, including its old arguments and closing <code>)</code></strong>, with:</li></ol>
+<ol><li>Stop Play. In <strong>Services → CleaveService</strong>, delete exactly the two consecutive preview lines beginning <code>local boxPreview = CleaveTargeting.Find(player, root)</code> and <code>print("[Cleave] box preview:", ...)</code>. Keep the new CleaveTargeting require.</li><li>Find <code>local targetPlayer = DismantleTargeting.Find(</code>. Replace its <strong>entire multi-line call</strong>, including the four argument lines and closing <code>)</code>, with the one line below. Keep the next line <code>local hitSucceeded = false</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CleaveService · REPLACE THE OLD MULTILINE FIND CALL</span><button type="button" data-copy="c59">COPY</button></div><pre id="c59">local targetPlayer = CleaveTargeting.Find(player, root)</pre></div>
-<ol start="3"><li>Remove the now-unused <code>local DismantleTargeting = require(script.Parent.DismantleTargeting)</code> line <strong>from CleaveService only</strong>. Do <strong>not</strong> delete the shared <code>DismantleTargeting</code> ModuleScript—ability <code>1</code> still needs it.</li><li>After a successful test, remove the unused <code>Damage = 15,</code> and <code>HalfConeDegrees = 55,</code> settings <strong>from CleaveConfig only</strong>. Keep <code>SlamDamage</code>, <code>SlashDamage</code>, <code>BoxHalfWidth</code> and <code>BoxHalfHeight</code>.</li></ol>
+<ol start="3"><li><strong>After the new box targeting passes its test</strong>, you may remove the now-unused <code>local DismantleTargeting = require(script.Parent.DismantleTargeting)</code> line from <strong>CleaveService only</strong>. Never delete the shared ModuleScript required by key 1.</li><li>The old <code>Damage = 15</code> and <code>HalfConeDegrees = 55</code> fields in CleaveConfig are now unused. <strong>Leave them for now</strong>; cleanup is optional, not part of this test. Keep <code>SlamDamage</code>, <code>SlashDamage</code>, <code>BoxHalfWidth</code> and <code>BoxHalfHeight</code>.</li></ol>
 <h3>Test 37</h3><p>A target in the box takes 5 then 10 HP, shows the slashes and gets thrown. A target to the side, behind, beyond 8 studs or hidden behind a wall doesn't take damage. Dismantle still works at distance and respects Block. No red errors.</p>
 <div class="pass"><strong>Pass:</strong> Cleave and Dismantle use different targeting rules without breaking either attack.</div><label class="done"><input type="checkbox" data-step="s37"> Step 37 passed in Studio</label></div>
 </section>
@@ -1604,7 +1604,7 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 <label><input type="checkbox"> Dismantle, M1, Heavy, Q, R, F, HP/CE HUD and spawn protection still work</label>
 <label><input type="checkbox"> No red Output errors, abandoned Parts or LinearVelocity attachments</label>
 </div>
-<ol><li>Stop Play. Save a new Roblox place copy named <code>CursedPandemonium_CleaveCombo_Phase2B.rbxl</code>, keeping the Step 27 copy safe.</li><li>Write down the first Studio-only issue you spot—especially ragdoll behaviour, throw distance or multiplayer physics. Fix that before starting another ability.</li></ol>
+<ol><li>Stop Play. Save a new file <code>CursedPandemonium_CleaveCombo_Phase2B.rbxl</code> (keep the earlier Step 27 copy). Run <strong>Test → Server &amp; Clients → 2 players</strong> and work through the checklist; don't rely on solo Play.</li><li>Any failed test gets a short note: what action you tried, what actually happened and the exact Output error (if any). <strong>Fix that before beginning Spiderweb</strong>; don't tick unchecked features as passed.</li></ol>
 <div class="pass"><strong>Pass:</strong> a tested two-hit Cleave with a temporary knockdown. This is still not a custom animated grab or joint-ragdoll rig.</div>
 <p class="try"><strong>Next phase:</strong> Spiderweb Cleave. We'll use the same small-test approach to build a circular area attack.</p><label class="done"><input type="checkbox" data-step="s38"> Step 38 passed in Studio</label></div>
 </section>
@@ -1613,13 +1613,13 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 
 <section class="step" id="s39"><div class="stephead"><span class="number">39</span><h2>Make key 3 reach the server.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> pressing <code>3</code> reaches the server. No attack yet.</p>
-<ol><li>Stop Play. Open <strong>StarterPlayer → StarterPlayerScripts → CombatClient</strong>. Find the Step 17 <code>if input.KeyCode == Enum.KeyCode.Two then</code> block.</li><li><strong>After that block's <code>end</code>, before the <code>end)</code> closing the InputBegan connection</strong>, add:</li></ol>
+<ol><li>Stop Play. In <strong>StarterPlayer → StarterPlayerScripts → CombatClient</strong> search for <code>Enum.KeyCode.Two</code>. Find the complete key-2 block ending in <code>combatAction:FireServer("Cleave")</code> and its <code>end</code>.</li><li>Add the new key-3 block <strong>AFTER that key-2 <code>end</code>, but BEFORE the existing <code>end)</code></strong> that closes InputBegan. Keep the original key 1 and key 2 blocks.</li></ol>
 <div class="codebox"><div class="codehead"><span>CombatClient · ADD AFTER KEY 2 BLOCK</span><button type="button" data-copy="c60">COPY</button></div><pre id="c60">-- Press 3 = Spiderweb Cleave
 if input.KeyCode == Enum.KeyCode.Three then
     print("Spiderweb request sent")
     combatAction:FireServer("Spiderweb")
 end</pre></div>
-<ol start="3"><li>In <strong>ServerScriptService → CombatActionHandler</strong> find <code>elseif action == "Cleave" then</code> and its <code>CleaveService.Activate(player)</code>. Add a sibling branch <strong>after that line, before the action chain's final <code>end</code></strong>:</li></ol>
+<ol start="3"><li>Open <strong>ServerScriptService → CombatActionHandler</strong>. Find <code>elseif action == "Cleave" then</code> and <code>CleaveService.Activate(player)</code>. Add the new Spiderweb <code>elseif</code> directly <strong>AFTER that call, BEFORE the existing <code>end</code></strong> for the action chain. Don't insert another <code>end</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CombatActionHandler · ADD NEW ELSEIF, SAME INDENT AS CLEAVE</span><button type="button" data-copy="c61">COPY</button></div><pre id="c61">elseif action == "Spiderweb" then
     print("[Server] Spiderweb received from", player.Name)</pre></div>
 <p class="tip"><strong>Keep:</strong> the original final <code>end</code> and <code>end)</code>. Don't put another <code>end</code> just after this new branch.</p>
@@ -1627,7 +1627,7 @@ end</pre></div>
 
 <section class="step" id="s40"><div class="stephead"><span class="number">40</span><h2>Give Spiderweb its own settings and service.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> the server uses a new Spiderweb module, separate from Cleave and Dismantle.</p>
-<ol><li>Under <strong>ServerScriptService → Services</strong>, create a new <strong>ModuleScript</strong> named <code>SpiderwebConfig</code>. Delete the default template; enter this entire module:</li></ol>
+<ol><li>Stop Play. In <strong>ServerScriptService → Services</strong>, create a new <strong>ModuleScript</strong> named <code>SpiderwebConfig</code>. Delete the default template in <em>this new module only</em>, and paste the complete code below. Keep CleaveConfig.</li></ol>
 <div class="codebox"><div class="codehead"><span>Services → SpiderwebConfig · COMPLETE NEW MODULE</span><button type="button" data-copy="c62">COPY</button></div><pre id="c62">local SpiderwebConfig = {
     Damage = 17,
     Cost = 35,
@@ -1639,7 +1639,7 @@ end</pre></div>
 }
 
 return SpiderwebConfig</pre></div>
-<ol start="2"><li>In <strong>Services</strong>, create <strong>ModuleScript → SpiderwebService</strong>. Replace its default template entirely:</li></ol>
+<ol start="2"><li>Create another ModuleScript under <strong>Services</strong>, named <code>SpiderwebService</code>. Replace only that new module's template with the second complete code block.</li></ol>
 <div class="codebox"><div class="codehead"><span>Services → SpiderwebService · COMPLETE NEW MODULE</span><button type="button" data-copy="c63">COPY</button></div><pre id="c63">local SpiderwebConfig = require(script.Parent.SpiderwebConfig)
 local SpiderwebService = {}
 
@@ -1650,17 +1650,17 @@ function SpiderwebService.Activate(player)
 end
 
 return SpiderwebService</pre></div>
-<ol start="3"><li>In <strong>CombatActionHandler</strong>, add this beside the other <code>require</code> lines:</li></ol>
+<ol start="3"><li>Open <strong>ServerScriptService → CombatActionHandler</strong>. At the top, locate the existing multi-line <code>local CleaveService = require(...)</code>. Add the SpiderwebService require <strong>after its closing <code>)</code>, before <code>local combatAction = ...</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CombatActionHandler · ADD REQUIRE AT TOP</span><button type="button" data-copy="c64">COPY</button></div><pre id="c64">local SpiderwebService = require(game.ServerScriptService.Services.SpiderwebService)</pre></div>
-<ol start="4"><li>Replace <strong>only the Step 39 print line</strong> under <code>elseif action == "Spiderweb" then</code> with:</li></ol>
+<ol start="4"><li>Lower down in that handler, find <code>elseif action == "Spiderweb" then</code>. Replace <strong>only its Step 39 print line</strong> (<code>print("[Server] Spiderweb received from", player.Name)</code>) with the service call below. Keep the surrounding <code>elseif</code> and closing <code>end</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>CombatActionHandler · REPLACE ONE PRINT LINE ONLY</span><button type="button" data-copy="c65">COPY</button></div><pre id="c65">SpiderwebService.Activate(player)</pre></div>
 <h3>Test 40</h3><p>Press <code>3</code>. Server Output prints <code>[Spiderweb] configured: 17 damage; 35 CE</code>. Change <code>Damage = 17</code> to <code>9</code>, restart and see the print change; <strong>restore 17</strong>. No damage or energy change yet.</p><div class="pass">Pass: the server reads the new config.</div><label class="done"><input type="checkbox" data-step="s40"> Step 40 passed in Roblox Studio</label></div></section>
 
 <section class="step" id="s41"><div class="stephead"><span class="number">41</span><h2>Stop unlimited Spiderweb casts.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> add a 20-second cooldown and reject stunned, protected or dead casters.</p>
-<ol><li>Open <strong>Services → SpiderwebService</strong>. Directly below the existing <code>SpiderwebConfig</code> require, add:</li></ol>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService</strong>, find <code>local SpiderwebConfig = require(script.Parent.SpiderwebConfig)</code> at the top. Add the StateService require <strong>immediately below it</strong>, before <code>local SpiderwebService = {}</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService · ADD REQUIRE BELOW CONFIG</span><button type="button" data-copy="c66">COPY</button></div><pre id="c66">local StateService = require(script.Parent.StateService)</pre></div>
-<ol start="2"><li>Inside <code>function SpiderwebService.Activate(player)</code>, delete <strong>only the temporary three-line configured print statement</strong>. Keep the function header and its closing <code>end</code>; insert:</li></ol>
+<ol start="2"><li>Find <code>function SpiderwebService.Activate(player)</code>. Under it is a temporary <strong>three-line print</strong> starting <code>print("[Spiderweb] configured:",</code> and ending with <code>SpiderwebConfig.Cost, "CE")</code>. Delete that <strong>print statement only</strong> and insert the next code block in its place. Keep the function header, closing <code>end</code> and <code>return SpiderwebService</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · REPLACE CONFIGURED PRINT</span><button type="button" data-copy="c67">COPY</button></div><pre id="c67">local state = StateService.GetState(player)
 local character = player.Character
 local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -1687,7 +1687,7 @@ print("[Spiderweb] accepted")</pre></div>
 
 <section class="step" id="s42"><div class="stephead"><span class="number">42</span><h2>Make each accepted cast cost 35 CE.</h2></div><div class="stepbody">
 <p><strong>Win:</strong> CE drops on accepted casts, not rejected ones.</p>
-<ol><li>In <strong>SpiderwebService.Activate</strong>, find <code>state.Cooldowns.Spiderweb = os.clock() + SpiderwebConfig.Cooldown</code>.</li><li><strong>Directly above that assignment</strong>, after the cooldown rejection, insert:</li></ol>
+<ol><li>Stop Play. In <strong>Services → SpiderwebService</strong>, find <code>state.Cooldowns.Spiderweb = os.clock() + SpiderwebConfig.Cooldown</code>.</li><li>Paste the CE check <strong>immediately ABOVE that cooldown assignment and AFTER the cooldown-refusal block's <code>end</code></strong>. Keep the cooldown assignment and <code>print("[Spiderweb] accepted")</code> below. Never put this code inside the cooldown <code>if</code>.</li></ol>
 <div class="codebox"><div class="codehead"><span>SpiderwebService.Activate · ADD ABOVE COOLDOWN ASSIGNMENT</span><button type="button" data-copy="c68">COPY</button></div><pre id="c68">if state.CE &lt; SpiderwebConfig.Cost then
     print("[Spiderweb] not enough CE:", state.CE)
     return
