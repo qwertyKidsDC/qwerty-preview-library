@@ -1592,7 +1592,7 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 <div class="checkgrid">
 <label><input type="checkbox"> One key-2 press costs 30 CE and starts a 15s cooldown</label>
 <label><input type="checkbox"> HP changes 100 → 95 → 85 on an ordinary successful combo</label>
-<label><input type="checkbox"> Slash damage is designed for 20 against an awakened target (test later, when Awakening exists)</label>
+<p class="tip"><strong>For later:</strong> The 20-damage awakened-target variant is configured, but Awakening has not been built yet. Do not count it as a passed classroom test.</p>
 <label><input type="checkbox"> Holding F cannot block Cleave; correctly timed R Dodge can avoid it</label>
 <label><input type="checkbox"> Box targeting ignores side, behind, too-far and hidden targets</label>
 <label><input type="checkbox"> No delayed slash or throw follows a failed slam</label>
@@ -1601,7 +1601,7 @@ print("[Cleave] box preview:", boxPreview and boxPreview.Name or "miss")</pre></
 <label><input type="checkbox"> Throw occurs after the second hit; horizontal travel is measured</label>
 <label><input type="checkbox"> Knockdown lasts about 2s and recovery is normal</label>
 <label><input type="checkbox"> Respawning during a delayed action leaves the new character unaffected</label>
-<label><input type="checkbox"> Dismantle, M1, Heavy, Q, R, F, HP/CE HUD and spawn protection still work</label>
+<label><input type="checkbox"> Dismantle (1), M1, Dash (Q), Dodge (R), Block (F), HP/CE HUD and spawn protection still work</label>
 <label><input type="checkbox"> No red Output errors, abandoned Parts or LinearVelocity attachments</label>
 </div>
 <ol><li>Stop Play. Save a new file <code>CursedPandemonium_CleaveCombo_Phase2B.rbxl</code> (keep the earlier Step 27 copy). Run <strong>Test → Server &amp; Clients → 2 players</strong> and work through the checklist; don't rely on solo Play.</li><li>Any failed test gets a short note: what action you tried, what actually happened and the exact Output error (if any). <strong>Fix that before beginning Spiderweb</strong>; don't tick unchecked features as passed.</li></ol>
@@ -2031,7 +2031,7 @@ print("[Spiderweb] knockdown:", SpiderwebConfig.RagdollDuration)</pre></div>
 <label><input type="checkbox"> The 1.6s stun/knockdown expires and movement returns</label>
 <label><input type="checkbox"> Cleave still uses its 2s knockdown and 5+10 combo</label>
 <label><input type="checkbox"> Respawn during effects doesn't damage or freeze the new life</label>
-<label><input type="checkbox"> M1, Heavy, Dash, Dodge, Block, HP/CE and respawn still work</label>
+<label><input type="checkbox"> M1, Dash (Q), Dodge (R), Block (F), HP/CE HUD and respawn still work</label>
 <label><input type="checkbox"> No red script errors or abandoned Parts/Attachments/Velocities</label>
 </div>
 <h3>Save the version that passed</h3><ol><li>Stop Play and save a new copy <code>CursedPandemonium_Spiderweb_Phase2C.rbxl</code>, keeping the tested Phase 2B copy. Run <strong>Test → Server &amp; Clients → 2 players</strong>, then three clients if available. Tick only tests you actually observed.</li><li>Record the <strong>exact failed test and Output message</strong> if anything differs (especially launch, physics ownership, walls or temporary knockdown). Don't edit several systems at once; correct the first failure, then rerun the whole test.</li><li>Henry's Spiderweb ability spec says <strong>1.6 seconds</strong> knockdown; the general spec also mentions <strong>4 seconds</strong>. Use 1.6 as the current tested target and ask Henry which duration he wants before changing it. A temporary <code>PlatformStand</code> knockdown is <strong>not</strong> a full limb-ragdoll implementation.</li></ol>
