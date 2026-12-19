@@ -159,6 +159,123 @@ reviseRiddle(2023,'An alchemist has two potions: one is two parts honey to three
 // Avoid the misleading idea that this is a roll to prove the worth of Dan's life.
 Q[39][3]='The Chronarch stands at the threshold of the unwritten year. The golden threads of thirty-nine restored pages spiral around you. The guardian lowers its crown. Beneath it is the face from the silver moon: the Unwritten was the Chronarch all along. “I was afraid of what comes next. You have shown me that change is how a story continues. The last page is yours, Dan. What will you write upon it?”';
 Q[39][6]=['A vow to seek new adventures|Presence|12|The Chronarch smiles and opens a road towards an unknown horizon','A promise to keep learning|Lore|12|The blank page fills with constellations of possibility','A pledge to meet whatever comes next|Might|12|The guardian offers its own crown in respect'];
+
+// Birthday echoes: individually checked, favouring recognisable cultural events,
+// original releases, Australian connections, and memorable science/history.
+function echo(year,fact,url,changes={}){
+ const q=Q.find(x=>x[0]===year);
+ q[4]=fact;q[5]=String(year);SOURCES[year]=url;
+ for(const [key,index] of Object.entries({title:1,story:3,choices:6,failure:7,solution:8})){
+  if(key in changes)q[index]=changes[key];
+ }
+}
+echo(1987,'On 17 December, the original Mega Man game launched in Japan, beginning the long-running robot action series.','https://captown.capcom.com/en/site_topics/3');
+echo(1988,'On 17 December, Final Fantasy II debuted in Japan, the second game in the famous fantasy role-playing series.','https://na.finalfantasy.com/topics/331');
+echo(1989,'On 17 December, The Simpsons premiered as its own television series with a Christmas episode.','https://www.si.edu/object/nmah_2034310');
+echo(1990,'During Dan’s birthday week (14–20 December), Home Alone was the number one film at the US box office.','https://www.boxofficemojo.com/weekly/1990W50/',{
+ title:'The Watchkeeper’s House',
+ story:'The absent watchkeeper has protected the page with an ingenious alarm. Four braziers are named Ash, Ember, Flame and Dawn. The Keeper offers three rules: Ash is lit after Dawn; Dawn is immediately after Ember; Flame is last. Which ritual disables the alarm?'
+});
+echo(1991,'On 11 December, Steven Spielberg’s Hook opened in US cinemas, starring Robin Williams as a grown-up Peter Pan.','https://watch.afi.com/movie/hook',{
+ title:'The Pirate’s Cove',
+ story:'A caravan of stone porters carries a sealed crate containing the page to a ship in a pirate cove. The harbour bridge has collapsed and the tide is rising. The captain calls for help.',
+ choices:['Build a makeshift crossing|Might|12|The porters reach the ship safely','Signal the porters to take the upper path|Presence|11|They follow your call','Race ahead and lower the far drawbridge|Agility|14|The bridge falls into place'],
+ failure:'A crate slips into the shallows. The captain fishes it out and hands you the page, along with a very wet hat.'
+});
+echo(1992,'On 11 December, The Muppet Christmas Carol opened in US cinemas, a puppet-filled retelling of Dickens’s ghost story.','https://movies.disney.com/the-muppet-christmas-carol',{
+ story:'A grey moth the size of a horse feeds on the dreams of sleeping villagers. Its wings reveal haunting visions of past winters and winters yet to come. A stolen page glows in its nest.'
+});
+echo(1993,'On 13 December, NASA completed the first mission to repair the Hubble Space Telescope, allowing it to take sharp images of distant space.','https://science.nasa.gov/mission/hubble/overview/hubble-timeline/hubble-servicing-missions-timeline-full-text/');
+echo(1994,'Earlier in December, Australian band Silverchair’s debut single Tomorrow finished a six-week run at number one in Australia.','https://www.aria.com.au/charts/news/all-the-aria-singles-chart-1s');
+echo(1995,'Michael Jackson’s Earth Song was number one in the UK throughout December, a song about the damage people do to the natural world.','https://www.officialcharts.com/songs/michael-jackson-earth-song/');
+echo(1996,'The Spice Girls’ 2 Become 1 became the UK Christmas number one that December.','https://www.officialcharts.com/chart-news/classic-christmas-number-1s-spice-girls-2-become-1__17230/');
+echo(1997,'On 19 December, James Cameron’s Titanic opened in US cinemas, becoming a worldwide film phenomenon.','https://catalog.afi.com/Catalog/moviedetails/55202',{
+ title:'The Regatta of the Frozen Bay',
+ story:'A harbour guild offers the next page as the prize in a sailing contest. The course runs through a maze of enchanted currents, and your rival captain has a faster boat.',
+ choices:['Haul the mainsheet to catch the strongest wind|Might|13|Your sail fills and you surge ahead','Steer through the narrow channel|Agility|12|You pass the rival boat','Read the tide runes|Lore|12|You find the swiftest current'],
+ failure:'You finish second, but the winning captain offers you the page in honour of your seamanship.'
+});
+echo(1998,'On 18 December, You’ve Got Mail opened in US cinemas, a romantic comedy about two people getting to know each other by email.','https://www.boxofficemojo.com/release/rl894928385/',{
+ title:'The Enchanted Post',
+ story:'A courier offers three sealed letters, red, blue and green. Exactly one label is true. Red says “The page is here.” Blue says “The page is not in red.” Green says “The page is not here.” Which letter contains the page?'
+});
+echo(1999,'On 17 December, Stuart Little opened in US cinemas, a family film about a tiny mouse living in a human-sized world.','https://watch.afi.com/movie/stuart-little',{
+ story:'A guild of inventors races tiny wind-up carriages around a spiral track. You must shrink to the size of a thimble to drive one. The page is attached to the trophy, and your carriage has a loose spring.'
+});
+echo(2000,'Bob the Builder’s Can We Fix It? became the UK Christmas number one that December.','https://www.officialcharts.com/songs/bob-the-builder-can-we-fix-it/');
+echo(2001,'On 19 December, The Lord of the Rings: The Fellowship of the Ring opened in US cinemas, beginning Peter Jackson’s fantasy film trilogy.','https://catalog.afi.com/Catalog/MovieDetails/53926',{
+ title:'The Disputed Heirloom',
+ story:'A merchant and a river goblin each claim ownership of an ancient heirloom. Its hollow case contains the page. The receipt for their original agreement is signed in invisible ink.'
+});
+echo(2002,'On 18 December, The Lord of the Rings: The Two Towers opened in US cinemas, continuing the trilogy.','https://catalog.afi.com/Film/53999-',{
+ title:'The Two Watchtowers',
+ story:'Two watchtowers guard the bridge. Their shared signal organ has three bells: bronze sounds twice, silver three times, gold five times. The password is exactly ten sounds, with exactly three bell strikes. The first and last strikes must use different bells. Which rhythm opens the gate?'
+});
+echo(2003,'On 17 December, The Lord of the Rings: The Return of the King opened in US cinemas, completing the trilogy on Dan’s birthday.','https://www.theonering.net/torwp/2003/09/23/25348-rotk-trailer-online-this-monday-2/');
+echo(2004,'On 17 December, The Aviator began its US cinema release, with Leonardo DiCaprio playing aviation pioneer Howard Hughes.','https://www.boxofficemojo.com/title/tt0338751/');
+echo(2005,'On 14 December, Peter Jackson’s King Kong opened in US cinemas, following his Lord of the Rings trilogy.','https://catalog.afi.com/Film/54475-KING-KONG',{
+ title:'The Giant at the Gate',
+ story:'A towering forest creature has wandered into the city. Frightened councillors want it driven away, but it is guarding an injured cub. The page is tangled in a ceremonial banner near the pair.',
+ choices:['Mediate between the keepers and the council|Presence|12|The gates open to let the pair return home','Study the creature’s tracks|Lore|12|You prove it has come seeking shelter','Lift a fallen barrier to clear the way|Might|14|The creature carries its cub to safety'],
+ failure:'The keeper leads the cub through a side gate. The giant follows, dislodging the banner and the page.'
+});
+echo(2006,'On 15 December, Eragon opened in US cinemas, a fantasy film about a young dragon rider based on the bestselling novel.','https://family.20thcenturystudios.com/movies/eragon',{
+ title:'The Dragon’s Mosaic',
+ story:'An ancient dragon sanctuary holds the Citadel’s second seal: a mosaic of nine gems in three rows. Row one is ruby, emerald, sapphire. Row two is emerald, sapphire, ruby. Row three begins sapphire, then ruby. No gem repeats in a row or column. Which gem completes the mosaic?'
+});
+echo(2007,'On 21 December, National Treasure: Book of Secrets opened in US cinemas, a treasure-hunting adventure starring Nicolas Cage.','https://movies.disney.com/national-treasure-book-of-secrets',{
+ story:'A hidden map leads you beneath a derelict windmill into a treasure vault. Bottled lightning protects the next page inside a sparking mechanism. The current rises with each gust.'
+});
+echo(2008,'On the US Billboard chart dated 13 December, Beyoncé’s Single Ladies (Put a Ring on It) reached number one.','https://www.worldradiohistory.com/Archive-All-Music/Billboard/00s/2008/BB-2008-12-13.pdf#page=53',{
+ title:'The Guild’s Impossible Ring',
+ story:'An eccentric guild awards an enchanted ring for a feat no member has accomplished before. A page lies beneath the ring. The guild offers a locked chest, a tower of stools and a room full of mirror images.',
+ choices:['Open the chest without breaking the seal|Agility|13|The guild declares a new feat','Invent an ingenious use for the mirrors|Lore|12|The judges are astonished','Persuade the guild to award the ring for kindness|Presence|12|The judges create a new tradition']
+});
+echo(2009,'On 18 December, James Cameron’s Avatar opened in US cinemas, bringing audiences to a world of glowing forests.','https://www.20thcenturystudios.com/movies/avatar',{
+ title:'The Luminous Grove',
+ story:'In a bioluminescent grove, four enchanted flowers mark the north, east, south and west. Circuit A lights the north and east; B lights east and south; C lights south and west. Each switch toggles its listed flowers, and all start dark. Which pair lights only north and south?',
+ solution:'A toggles north and east; B toggles east and south. East toggles twice and goes dark. North and south remain lit.'
+});
+echo(2010,'On 10 December, The Chronicles of Narnia: The Voyage of the Dawn Treader opened in US cinemas, a seafaring fantasy adventure.','https://family.20thcenturystudios.com.au/movies/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader');
+echo(2011,'On 16 December, Sherlock Holmes: A Game of Shadows opened in US cinemas, starring Robert Downey Jr. as the famous detective.','https://www.youtube.com/watch?v=r364wcbgwmQ');
+echo(2012,'On 17 December, NASA ended its mission to map the Moon’s gravity by deliberately landing its two GRAIL spacecraft on the lunar surface in planned impacts.','https://science.nasa.gov/resource/grail-impacts-the-moon/');
+echo(2013,'On 13 December, The Hobbit: The Desolation of Smaug opened in US cinemas, the second film in Peter Jackson’s Hobbit trilogy.','https://www.boxofficemojo.com/release/rl2337900033/',{
+ title:'The Sleeping Thorn Dragon',
+ story:'Vines have swallowed a watchtower. A thorn-covered dragon sleeps beneath the roots, stirring whenever anyone speaks above a whisper. A page glimmers between the scales of its wooden chest.'
+});
+echo(2014,'On 17 December, the United States and Cuba announced a historic move towards restoring relations after decades of hostility.','https://obamawhitehouse.archives.gov/the-press-office/2014/12/17/statement-president-cuba-policy-changes-0');
+echo(2015,'On 17 December, Star Wars: The Force Awakens opened in Australian cinemas, returning the space saga to the big screen.','https://www.youtube.com/watch?v=ecH49e_Pw20',{
+ title:'The Awakened Stones',
+ story:'On a floating island, ancient magic awakens four levitating stones of length 1, 2, 3 and 4 metres, one of each. You need to bridge a seven-metre chasm with exactly three stones. The first stone must be the longest of the chosen three; the last must be shorter than the middle. Which bridge fits?'
+});
+echo(2016,'On 15 December, Nintendo launched Super Mario Run for iPhone and iPad, bringing Mario’s platforming adventures to mobile devices.','https://www.nintendo.co.jp/corporate/release/en/2016/161115.html',{
+ story:'An enormous garden maze hides the page in a marble fountain. Its stepping stones leap into new positions whenever a bell rings. A gardener promises the moving paths have a pattern.'
+});
+echo(2017,'On 20 December, Jumanji: Welcome to the Jungle opened in US cinemas, about players drawn into a magical video game.','https://www.boxofficemojo.com/release/rl3095234049/?sortDir=asc',{
+ title:'The Jungle Guardian',
+ story:'Deep in an enchanted jungle, a giant striped reptile guards a fossil arch. It is not hunting you; it is protecting a nest. The page is caught beneath a stone beside the eggs.'
+});
+echo(2018,'On 14 December, Spider-Man: Into the Spider-Verse opened in US cinemas, an animated adventure about heroes from parallel worlds.','https://www.sony.com/en/SonyInfo/IR/library/er/pdf/18q3_supplement.pdf#page=12',{
+ story:'Three parallel worlds meet at the Runebridge. A name is inscribed in a shifting code. A=1, B=2 and so on. Each letter’s value has been increased by two. The inscription is 6–3–16. The bridge asks: “Whom do I recognise?”'
+});
+echo(2019,'On 20 December, Netflix premiered The Witcher, a fantasy series based on the books about a travelling monster hunter.','https://www.youtube.com/watch?v=eb90gqGYP9c');
+echo(2020,'On 21 December, Jupiter and Saturn appeared exceptionally close together in the night sky, in their closest readily visible conjunction in nearly 800 years.','https://www.nasa.gov/blogs/watch-the-skies/2020/12/17/jupiter-saturn-great-conjunction-watch-best-view-since-middle-ages/',{
+ story:'Two cities of brass platforms float above a desert. Once every eight centuries their towers align, but a failing counterweight is pulling one district away from the alignment, along with the page.'
+});
+echo(2021,'On 22 December, The Matrix Resurrections opened in US cinemas, returning to a science-fiction world where reality can be an illusion.','https://www.youtube.com/watch?v=nNpvWBuTfrc',{
+ story:'Reality flickers in a room of illusion. On the one solid stone chessboard, a bishop stands on c1. A sealed stone blocks d2; the rest of the board is empty. You may move the bishop once, diagonally any distance, but cannot jump the blocked square. Which marked square can it reach?'
+});
+echo(2022,'On 18 December, Lionel Messi’s Argentina won the FIFA World Cup, defeating France in a dramatic final decided by penalties.','https://www.fifa.com/en/tournaments/mens/worldcup/qatar2022/articles/france-argentina-lionel-messi-kylian-mbappe-fifa-world-cup-qatar-2022',{
+ title:'The Champions’ Feast',
+ story:'Two mountain villages have gathered at a refuge to celebrate the final of their winter tournament. The food is running low and a blizzard is closing in. A suspicious quartermaster has locked away the page with the supplies.'
+});
+echo(2023,'On 15 December, Wonka opened in US cinemas, a musical fantasy about the young chocolatier.','https://www.youtube.com/watch?v=otNh9bTjXWg');
+echo(2024,'Forty years after its original release, Wham!’s Last Christmas became the UK Christmas number one for a second consecutive year.','https://www.officialcharts.com/chart-news/christmas-number-1-2024-whams-last-christmas-makes-official-chart-history-again-andrew-ridgeley/');
+echo(2025,'On 18 December, Avatar: Fire and Ash opened in Australian cinemas, returning audiences to James Cameron’s science-fiction world.','https://www.20thcenturystudios.com.au/movies/avatar-fire-and-ash');
+Q.find(q=>q[0]===1990)[8]='Ember must be immediately followed by Dawn; Flame must be last, and Ash must follow Dawn. Only Ember → Dawn → Ash → Flame satisfies all three rules and disables the alarm.';
+HINTS[2009]='A flower that is toggled twice returns to darkness.';
+Q.find(q=>q[0]===2012)[4]='On 17 December, NASA deliberately crashed two spacecraft into the Moon after they had finished mapping its gravity.';
+Q.find(q=>q[0]===2016)[6]=['Sketch the moving paths between bell rings|Lore|12|The pattern is revealed','Leap across the stepping stones as they settle|Agility|13|You reach the fountain','Ask the gardener to guide you|Presence|11|The secret path opens'];
 const CLASSES={
  Warden:{symbol:'♜',desc:'A steadfast protector. Strength and endurance.',role:'Fighter / paladin style',talent:'Shield of resolve',stats:{Might:3,Agility:1,Lore:0,Presence:2}},
  Wayfarer:{symbol:'✥',desc:'A nimble explorer. Speed and resourcefulness.',role:'Rogue / ranger style',talent:'Uncanny instinct',stats:{Might:1,Agility:3,Lore:2,Presence:0}},
