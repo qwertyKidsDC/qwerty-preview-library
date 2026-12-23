@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Print specifications | Qwerty Labs</title>
+<style>
+:root{--ink:#020020;--ivory:#F7F4EB;--orange:#FF9029;--blue:#0F6DFC;--green:#92D644;--pink:#F66DC1}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--ivory);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1100px;margin:auto;padding:24px clamp(18px,4vw,56px) 56px}a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.back{display:inline-block;color:var(--green);font-weight:750;margin-bottom:24px}h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:.98;letter-spacing:-.055em;margin:0 0 12px}h2{font-size:clamp(1.65rem,4vw,2.2rem);letter-spacing:-.025em;margin:0 0 12px;line-height:1.12}h3{font-size:1.25rem;margin:20px 0 8px}p{margin:0 0 14px}.lead{color:#d7d5eb;font-size:1.15rem}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.nav a{border:1px solid var(--green);border-radius:6px;padding:7px 12px;color:var(--ivory);text-decoration:none;font-weight:700}.nav a:hover{background:var(--green);color:var(--ink)}
+section{background:var(--ivory);color:var(--ink);border-radius:14px;padding:clamp(17px,3vw,30px);margin:22px 4px 28px 0;box-shadow:5px 5px 0 var(--orange);scroll-margin-top:12px}section:nth-of-type(2n){box-shadow:5px 5px 0 var(--green)}.note{background:#e8e4d8;padding:12px 14px;border-left:4px solid #0F6DFC;border-radius:3px;font-size:.95rem}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c8c5bd;padding:10px 9px}th{font-size:.87rem;text-transform:uppercase;letter-spacing:.04em}td:first-child{font-weight:650;width:43%}td:nth-child(2){font-variant-numeric:tabular-nums}ul,ol{padding-left:1.35rem;margin:10px 0 16px}li+li{margin-top:8px}.checks{list-style:none;padding:0}.checks label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:5px 0}.checks input{accent-color:var(--blue);width:19px;height:19px;flex:none;margin:3px 0}.checks input:checked+span{text-decoration:line-through;color:#5a5864}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.swatch{border:1px solid #aaa;border-radius:8px;overflow:hidden}.colour{height:42px}.swatch p{padding:8px;margin:0;font-size:.9rem}button{font:inherit;font-weight:750;border:2px solid var(--ink);border-radius:6px;background:var(--orange);color:var(--ink);padding:8px 14px;cursor:pointer}footer{font-size:.9rem;color:#d7d5eb}section a{color:#134ba4}
+@media print{body{background:white;color:#111}main{max-width:none;padding:0}section{box-shadow:none!important;border:1px solid #888;break-inside:auto;margin:12px 0}.back,.nav,button{display:none}.lead,footer{color:#333}h1{font-size:2.4rem}tr{break-inside:avoid}h2,h3{break-after:avoid}.colour{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<a class="back" href="./">← Lab operations</a>
+<h1>Print specifications.</h1>
+<p class="lead">QK/Admin · Reference for Affinity exports, signage and print artwork. Updated 23 December 2026.</p>
+<nav class="nav" aria-label="On this page"><a href="#export">PDF export</a><a href="#colour">Colour</a><a href="#sizes">Signage sizes</a><a href="#check">Pre-print checks</a></nav>
+<section id="export"><h2>Affinity · PDF export</h2>
+<p>Choose <strong>File → Export → PDF (for print)</strong>. Start with the settings below, recorded from the entrance-sign export on 23 December 2026.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Preset</td><td>PDF (for print)</td></tr>
+<tr><td>Area</td><td>Whole document</td></tr>
+<tr><td>Rasterise</td><td>Unsupported properties</td></tr>
+<tr><td>Use document resolution</td><td>Off</td></tr>
+<tr><td>Raster DPI</td><td>300</td></tr>
+<tr><td>Downsample images</td><td>Off</td></tr>
+<tr><td>Allow JPEG compression</td><td>On, quality 98 (as shown); optional off for lossless QR and line-art export if file size permits</td></tr>
+<tr><td>Compatibility</td><td>PDF 1.7 (Acrobat 8)</td></tr>
+</tbody></table></div>
+<h3>Scroll further down in Advanced</h3>
+<p>Recommended settings for our CMYK signage workflow; these were not visible in the screenshot. Confirm the supplier’s current product requirements before exporting.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Colour space</td><td>CMYK (or As document if the document is already CMYK)</td></tr>
+<tr><td>ICC profile</td><td>Use document profile: U.S. Web Coated (SWOP) v2 for the current workflow</td></tr>
+<tr><td>Embed ICC profiles</td><td>On</td></tr>
+<tr><td>Convert image colour spaces</td><td>On for CMYK-only delivery</td></tr>
+<tr><td>Honour spot colours</td><td>Off for process-CMYK-only jobs; preserve only printer-requested spots</td></tr>
+<tr><td>Overprint black</td><td>Off for this artwork unless the printer specifies otherwise</td></tr>
+<tr><td>Include bleed</td><td>Only if the chosen product requires it; set the supplier’s exact dimensions first</td></tr>
+<tr><td>Printer marks (crop/trim/registration)</td><td>Off unless specifically requested; the current poster is hand-cut from one sheet</td></tr>
+<tr><td>Fonts</td><td>Convert text to curves in the print copy if required by supplier; otherwise embed all fonts. Keep an editable master.</td></tr>
+<tr><td>Invisible layers</td><td>Off</td></tr>
+</tbody></table></div>
+<p class="note">300 DPI is a rasterisation setting, not a way to restore missing image detail. Check the effective resolution of placed images at their final printed dimensions. Don't flatten the entire PDF unnecessarily.</p>
+<p><a href="https://www.affinity.studio/help/sharing-pdf-presets/">Affinity PDF preset reference</a> · <a href="https://www.easysigns.com.au/">Easy Signs: check the product's current artwork template</a></p></section>
+<section id="colour"><h2>Colour conversion and proofing</h2>
+<ol><li>Keep the original RGB artwork as an editable master. Duplicate it for printing.</li><li>In the print document, convert to CMYK/8 using U.S. Web Coated (SWOP) v2 for the current Qwerty signage workflow. Use <strong>Convert</strong>, not Assign. If the supplier specifies a different ICC profile, use that instead.</li><li>When converting, use the rendering intent that gives the best proof; compare Relative Colorimetric (with Black Point Compensation enabled) and Perceptual. SWOP v2 was preferred in the December 2026 soft-proof tests.</li><li>Check the actual CMYK proof and test print. The RGB palette is a design reference, not a promise of identical printed colour.</li><li>For the December signage, the replacement blue swatch was C94 M57 Y0 K1. The current poster's Ink background swatch in Affinity reads C84 M80 Y57 K76. Confirm the printer accepts its combined ink coverage (297%) for the chosen material.</li></ol>
+<div class="swatches"><div class="swatch"><div class="colour" style="background:#0F6DFC"></div><p>Blue #0F6DFC</p></div><div class="swatch"><div class="colour" style="background:#F66DC1"></div><p>Pink #F66DC1</p></div><div class="swatch"><div class="colour" style="background:#92D644"></div><p>Green #92D644</p></div><div class="swatch"><div class="colour" style="background:#FF9029"></div><p>Orange #FF9029</p></div><div class="swatch"><div class="colour" style="background:#F7F4EB"></div><p>Ivory #F7F4EB</p></div><div class="swatch"><div class="colour" style="background:#020020"></div><p>Ink #020020</p></div></div></section>
+<section id="sizes"><h2>Signage · December 2026</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Dimensions (W × H)</th></tr></thead><tbody>
+<tr><td>Water-resistant poster sheet</td><td>707 × 1000 mm · portrait · one PDF page</td></tr><tr><td>Projecting sign faces × 2</td><td>707 × 326.3 mm artwork panels; cut to the measured existing sign (nominally 650 × 300 mm)</td></tr><tr><td>QR codes × 3</td><td>200 × 200 mm each</td></tr><tr><td>Six Pin × 2</td><td>190 × 127.5 mm · source 796 × 534 px (~106 ppi at print size)</td></tr><tr><td>Blackboard</td><td>430 × 740 mm</td></tr><tr><td>Upstairs main window</td><td>1150 × 1140 mm visual area</td></tr></tbody></table></div><p>Sign panel cut line at 326.3 mm from the top of the poster; QR row begins at 652.6 mm. Print at 100% scale and measure the old projecting sign before final trimming. The sheet contains separate artwork pieces, not multiple PDF pages.</p><p>For artwork that will be hand-cut, keep enough clear paper around each element. A printed transparent area normally appears as the paper colour; it is not a transparent print medium.</p></section>
+<section id="check"><h2>Before sending to print</h2><ul class="checks">
+<li><label><input type="checkbox"><span>Confirm exact finished dimensions, material, bleed, scale and file type with the supplier.</span></label></li>
+<li><label><input type="checkbox"><span>Save the editable master and separate print version.</span></label></li>
+<li><label><input type="checkbox"><span>Inspect placed images at their final size. Aim for 150 ppi or higher for large signage where possible; use supplier requirements as the minimum. Agree any lower-resolution exceptions.</span></label></li>
+<li><label><input type="checkbox"><span>Check wordmarks, colours, spelling and safe trimming margins. Count Six Pin's six legs.</span></label></li>
+<li><label><input type="checkbox"><span>Export the full document; open the PDF independently and confirm page size, page count and no missing or cropped artwork.</span></label></li>
+<li><label><input type="checkbox"><span>Scan every QR code from the exported PDF and from a printed proof; verify the home and camp destinations separately. Preserve the quiet zones.</span></label></li>
+<li><label><input type="checkbox"><span>Confirm the proof shows the expected CMYK colours, including the Ink background and orange text, and inspect readability at the intended viewing distance.</span></label></li>
+<li><label><input type="checkbox"><span>Upload the print PDF and review the supplier's proof before approving production.</span></label></li>
+</ul><button type="button" id="reset">Reset checklist</button></section>
+<footer>Qwerty Labs · Studio operations · Print reference</footer>
+</main><script>document.getElementById('reset').addEventListener('click',()=>document.querySelectorAll('.checks input').forEach(box=>box.checked=false));</script></body></html>
